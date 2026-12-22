@@ -725,6 +725,62 @@
       "category": "Backgrounds",
       "tier": "free",
       "dependencies": []
+    },
+    {
+      "name": "thinking-loader",
+      "title": "Thinking Loader",
+      "description": "The model-is-working chip. Phases roll through, the chip glides to fit, a check draws when done.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "decision-inbox",
+      "title": "Decision Inbox",
+      "description": "Decisions an agent needs from you. Answer one and it confirms, folds away and opens the next.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "progress-tracker",
+      "title": "Progress Tracker",
+      "description": "Onboarding checklist. Checks pop and draw, labels strike through, the bar fills with a shine.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "notification-stack",
+      "title": "Notification Stack",
+      "description": "Notices stacked like cards. Dismiss the front one and the next slides up.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "reaction-bar",
+      "title": "Reaction Bar",
+      "description": "Like, comment, repost, share. Icons pop, counts roll digit by digit, chips glide to fit.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "tool-call-card",
+      "title": "Tool Call Card",
+      "description": "One agent tool call. Live timer while it runs, check pops when done, opens to highlighted JSON.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "description": "Switch with a sliding indicator whose leading edge runs ahead. Drag it, or use the arrow keys.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
     }
   ]
 }

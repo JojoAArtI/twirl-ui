@@ -6,7 +6,7 @@ export type Control =
   | { key: string; label: string; type: "color"; default: string }
   | { key: string; label: string; type: "text"; default: string };
 
-export type Category = "Intros" | "Heroes" | "Text" | "Galleries" | "Sliders" | "Hover" | "Cards" | "Buttons" | "Scroll" | "Interface" | "Navigation" | "Backgrounds";
+export type Category = "Intros" | "Heroes" | "Text" | "Galleries" | "Sliders" | "Hover" | "Cards" | "Buttons" | "Scroll" | "Interface" | "Navigation" | "Backgrounds" | "AI";
 
 export type Entry = {
   name: string;
@@ -638,9 +638,55 @@ export const registry: Entry[] = [
       {key: "drop",label: "Drop",type: "range",min: 0.3,max: 0.8,step: 0.05,default: 0.5},
     ],
   },
+  { name: "thinking-loader", title: "Thinking Loader", category: "AI", tier: "free", exportName: "ThinkingLoader", frame: "center", dependencies: [],
+    description: "The model-is-working chip. Phases roll through, the chip glides to fit, a check draws when done.",
+    controls: [
+      { key: "done", label: "Done", type: "boolean", default: false },
+      { key: "loop", label: "Loop phases", type: "boolean", default: true },
+      { key: "interval", label: "Per phase (ms)", type: "range", min: 600, max: 5000, step: 100, default: 2200 },
+      { key: "size", label: "Size", type: "select", options: ["sm","md"], default: "md" },
+      { key: "variant", label: "Variant", type: "select", options: ["pill","plain"], default: "pill" },
+    ],
+  },
+  { name: "decision-inbox", title: "Decision Inbox", category: "AI", tier: "free", exportName: "DecisionInbox", frame: "center", dependencies: [],
+    description: "Decisions an agent needs from you. Answer one and it confirms, folds away and opens the next.",
+    controls: [],
+  },
+  { name: "progress-tracker", title: "Progress Tracker", category: "AI", tier: "free", exportName: "ProgressTracker", frame: "center", dependencies: [],
+    description: "Onboarding checklist. Checks pop and draw, labels strike through, the bar fills with a shine.",
+    controls: [
+      { key: "title", label: "Title", type: "text", default: "Getting started" },
+      { key: "autoPlay", label: "Auto play", type: "boolean", default: true },
+      { key: "interval", label: "Step (ms)", type: "range", min: 600, max: 5000, step: 100, default: 2200 },
+    ],
+  },
+  { name: "notification-stack", title: "Notification Stack", category: "AI", tier: "free", exportName: "NotificationStack", frame: "center", dependencies: [],
+    description: "Notices stacked like cards. Dismiss the front one and the next slides up.",
+    controls: [],
+  },
+  { name: "reaction-bar", title: "Reaction Bar", category: "AI", tier: "free", exportName: "ReactionBar", frame: "center", dependencies: [],
+    description: "Like, comment, repost, share. Icons pop, counts roll digit by digit, chips glide to fit.",
+    controls: [],
+  },
+  { name: "tool-call-card", title: "Tool Call Card", category: "AI", tier: "free", exportName: "ToolCallCard", frame: "center", dependencies: [],
+    description: "One agent tool call. Live timer while it runs, check pops when done, opens to highlighted JSON.",
+    controls: [
+      { key: "status", label: "Status", type: "select", options: ["running","success","error"], default: "success" },
+      { key: "name", label: "Tool", type: "text", default: "search_web" },
+      { key: "defaultOpen", label: "Open", type: "boolean", default: true },
+    ],
+  },
+  { name: "segmented-control", title: "Segmented Control", category: "AI", tier: "free", exportName: "SegmentedControl", frame: "center", dependencies: [],
+    description: "Switch with a sliding indicator whose leading edge runs ahead. Drag it, or use the arrow keys.",
+    controls: [
+      { key: "variant", label: "Variant", type: "select", options: ["buttons","tray","underline"], default: "buttons" },
+      { key: "size", label: "Size", type: "select", options: ["sm","md","lg"], default: "md" },
+      { key: "fullWidth", label: "Full width", type: "boolean", default: false },
+    ],
+  },
 ];
 
-export const categories: Category[] = ["Intros", "Heroes", "Text", "Galleries", "Sliders", "Hover", "Cards", "Buttons", "Scroll", "Interface", "Navigation", "Backgrounds"];
+export const categories: Category[] = ["Intros", "Heroes", "Text", "Galleries", "Sliders", "Hover", "Cards", "Buttons", "Scroll", "Interface", "Navigation", "Backgrounds", "AI"];
 
 export const SITE = {
   name: "Twirl UI",
