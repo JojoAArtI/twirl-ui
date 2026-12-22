@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rgb-split-image",
+  "type": "registry:component",
+  "title": "RGB Split Image",
+  "description": "Chromatic glitch on hover: red and cyan channels tear apart, a scanline sweeps.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/rgb-split-image.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nexport type RgbSplitImageProps = {\n  src?: string;\n  alt?: string;\n  /** Max channel offset in px. */\n  amount?: number;\n  /** Keep glitching on a loop instead of only on hover. */\n  idle?: boolean;\n  className?: string;\n};\n\nexport function RgbSplitImage({ src = \"/demo/17.webp\", alt = \"\", amount = 10, idle = false, className = \"\" }: RgbSplitImageProps) {\n  const [on, setOn] = useState(false);\n  const active = on || idle;\n  const layer = (blend: string, x: number, tint: string) => (\n    <motion.div\n      aria-hidden\n      className=\"absolute inset-0\"\n      style={{ mixBlendMode: blend as never }}\n      animate={active ? { x: [0, x, -x / 2, x / 3, 0], opacity: 1 } : { x: 0, opacity: 0 }}\n      transition={active ? { duration: 0.6, repeat: Infinity, repeatDelay: idle && !on ? 1.2 : 0.1 } : { duration: 0.3 }}\n    >\n      <img src={src} alt=\"\" className=\"h-full w-full object-cover\" />\n      <div className=\"absolute inset-0\" style={{ background: tint, mixBlendMode: \"multiply\" }} />\n    </motion.div>\n  );\n  return (\n    <div onPointerEnter={() => setOn(true)} onPointerLeave={() => setOn(false)} className={`relative isolate aspect-[3/4] w-full max-w-xs overflow-hidden rounded-[var(--k-radius,6px)] bg-black ${className}`}>\n      <img src={src} alt={alt} className=\"absolute inset-0 h-full w-full object-cover\" />\n      {layer(\"screen\", amount, \"#ff0040\")}\n      {layer(\"screen\", -amount, \"#00e5ff\")}\n      <motion.div aria-hidden className=\"pointer-events-none absolute inset-x-0 h-6 bg-white/20 mix-blend-overlay\" animate={active ? { top: [\"0%\", \"100%\"] } : { top: \"-10%\" }} transition={{ duration: 1.2, repeat: active ? Infinity : 0, ease: \"linear\" }} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "RgbSplitImage"
+  }
+}

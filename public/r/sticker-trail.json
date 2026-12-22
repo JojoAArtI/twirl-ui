@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticker-trail",
+  "type": "registry:component",
+  "title": "Sticker Trail",
+  "description": "Stickers pop out of the cursor, fling past it with a little overshoot, then shrink away.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/sticker-trail.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useRef, useState } from \"react\";\n\nexport type StickerTrailProps = {\n  images?: string[];\n  /** px the cursor travels before a sticker spawns. */\n  threshold?: number;\n  /** Sticker size in px. */\n  size?: number;\n  /** How far a sticker flies past the cursor, as a share of the last move. */\n  overshoot?: number;\n  title?: string;\n  className?: string;\n};\n\nconst IMGS = Array.from({ length: 12 }, (_, i) => `/demo/${String(i + 1).padStart(2, \"0\")}.webp`);\ntype Drop = { id: number; fx: number; fy: number; tx: number; ty: number; r: number; src: string };\n\n/** Stickers pop out of the cursor, fling past it, then shrink away. */\nexport function StickerTrail({ images = IMGS, threshold = 100, size = 120, overshoot = 0.75, title = \"Make a mess\", className = \"\" }: StickerTrailProps) {\n  const [drops, setDrops] = useState<Drop[]>([]);\n  const last = useRef<{ x: number; y: number } | null>(null);\n  const n = useRef(0);\n  function move(e: React.PointerEvent) {\n    const b = e.currentTarget.getBoundingClientRect();\n    const p = { x: e.clientX - b.left, y: e.clientY - b.top };\n    const l = last.current;\n    if (!l) { last.current = p; return; }\n    if (Math.hypot(p.x - l.x, p.y - l.y) < threshold) return;\n    const id = n.current++;\n    const d: Drop = { id, fx: l.x, fy: l.y, tx: p.x + (p.x - l.x) * overshoot, ty: p.y + (p.y - l.y) * overshoot, r: Math.random() * 50 - 25, src: images[id % images.length] };\n    setDrops((all) => [...all.slice(-24), d]);\n    last.current = p;\n  }\n  return (\n    <section onPointerMove={move} onPointerLeave={() => (last.current = null)} className={`relative grid h-[560px] w-full place-items-center overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}>\n      <h2 className=\"pointer-events-none select-none text-center font-serif text-6xl italic tracking-tight text-[var(--k-fg,#111)] md:text-8xl\">{title}</h2>\n      {drops.map((d) => (\n        <motion.img\n          key={d.id}\n          src={d.src}\n          alt=\"\"\n          className=\"pointer-events-none absolute left-0 top-0 rounded-2xl border-[5px] border-white object-cover shadow-[0_10px_30px_rgba(0,0,0,.25)]\"\n          style={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, rotate: d.r }}\n          initial={{ x: d.fx, y: d.fy, scale: 0 }}\n          animate={{ x: d.tx, y: d.ty, scale: [0, 1, 1, 0] }}\n          transition={{ x: { duration: 1, ease: [0.16, 1, 0.3, 1] }, y: { duration: 1, ease: [0.16, 1, 0.3, 1] }, scale: { duration: 1.8, times: [0, 0.55, 0.63, 1], ease: [[0.16, 1, 0.3, 1], \"linear\", [0.65, 0, 0.35, 1]] } }}\n          onAnimationComplete={() => setDrops((all) => all.filter((x) => x.id !== d.id))}\n        />\n      ))}\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "StickerTrail"
+  }
+}

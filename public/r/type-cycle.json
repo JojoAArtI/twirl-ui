@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-cycle",
+  "type": "registry:component",
+  "title": "Type Cycle",
+  "description": "Types a word, holds, erases, types the next. Caret included.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/type-cycle.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { useEffect, useState } from \"react\";\n\nexport type TypeCycleProps = {\n  prefix?: string;\n  /** Comma separated words to type and erase. */\n  words?: string;\n  /** ms per character. */\n  speed?: number;\n  /** ms a word stays before erasing. */\n  hold?: number;\n  /** Highlight the typed word. */\n  highlight?: boolean;\n  className?: string;\n};\n\nexport function TypeCycle({ prefix = \"We design for\", words = \"founders, artists, studios, the curious\", speed = 60, hold = 1400, highlight = true, className = \"\" }: TypeCycleProps) {\n  const list = words.split(\",\").map((w) => w.trim()).filter(Boolean);\n  const [i, setI] = useState(0);\n  const [n, setN] = useState(0);\n  const [del, setDel] = useState(false);\n  useEffect(() => {\n    const word = list[i % list.length] ?? \"\";\n    const done = !del && n === word.length;\n    const t = setTimeout(() => {\n      if (done) return setDel(true);\n      if (del && n === 0) { setDel(false); setI((k) => k + 1); return; }\n      setN((k) => k + (del ? -1 : 1));\n    }, done ? hold : del ? speed / 2 : speed);\n    return () => clearTimeout(t);\n  }, [n, del, i, words, speed, hold]);\n  const word = (list[i % list.length] ?? \"\").slice(0, n);\n  return (\n    <p className={`text-4xl font-medium tracking-tight text-[var(--k-fg,#111)] md:text-6xl ${className}`} aria-live=\"polite\">\n      {prefix}{\" \"}\n      <span className={highlight ? \"bg-[var(--k-accent,#ff5a1f)] px-1 text-[var(--k-ink,#111)]\" : \"font-serif italic\"}>{word}</span>\n      <span aria-hidden className=\"ml-0.5 inline-block w-[0.08em] animate-pulse bg-current align-[-0.1em]\" style={{ height: \"0.9em\" }} />\n    </p>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "TypeCycle"
+  }
+}

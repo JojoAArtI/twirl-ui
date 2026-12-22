@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-up",
+  "type": "registry:component",
+  "title": "Count Up",
+  "description": "Animated number that counts when it scrolls into view.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/count-up.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { animate, useInView } from \"motion/react\";\nimport { useEffect, useRef } from \"react\";\n\nexport type CountUpProps = {\n  to?: number;\n  from?: number;\n  /** Seconds. */\n  duration?: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  /** Use locale separators like 12,400. */\n  separators?: boolean;\n  className?: string;\n};\n\nexport function CountUp({\n  to = 12400,\n  from = 0,\n  duration = 2,\n  decimals = 0,\n  prefix = \"\",\n  suffix = \"+\",\n  separators = true,\n  className = \"\",\n}: CountUpProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true });\n  useEffect(() => {\n    if (!inView) return;\n    const fmt = (v: number) =>\n      prefix + (separators ? v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : v.toFixed(decimals)) + suffix;\n    // Write straight to the DOM: no re-render per frame. The span keeps a single text child so React and this stay in sync.\n    const c = animate(from, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => { if (ref.current) ref.current.textContent = fmt(v); } });\n    return () => c.stop();\n  }, [inView, to, from, duration, decimals, prefix, suffix, separators]);\n  return <span ref={ref} className={`font-semibold tabular-nums tracking-tight text-[var(--k-fg,#111)] text-6xl ${className}`}>{`${prefix}${from}${suffix}`}</span>;\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "CountUp"
+  }
+}

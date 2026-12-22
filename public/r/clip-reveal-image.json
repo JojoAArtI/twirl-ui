@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clip-reveal-image",
+  "type": "registry:component",
+  "title": "Clip Reveal Image",
+  "description": "Image wipes in from any side with a counter-zoom when it enters view.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/clip-reveal-image.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport type { RefObject } from \"react\";\n\nexport type ClipRevealImageProps = {\n  src?: string;\n  alt?: string;\n  direction?: \"up\" | \"down\" | \"left\" | \"right\" | \"center\";\n  /** Counter-zoom the image while it reveals. */\n  zoom?: boolean;\n  duration?: number;\n  container?: RefObject<HTMLElement | null>;\n  className?: string;\n};\n\nconst from = { up: \"inset(100% 0 0 0)\", down: \"inset(0 0 100% 0)\", left: \"inset(0 0 0 100%)\", right: \"inset(0 100% 0 0)\", center: \"inset(50% 50% 50% 50%)\" };\n\nexport function ClipRevealImage({ src = \"/demo/14.webp\", alt = \"\", direction = \"up\", zoom = true, duration = 1.3, container, className = \"\" }: ClipRevealImageProps) {\n  return (\n    <motion.div\n      className={`relative aspect-[4/5] w-full max-w-sm overflow-hidden ${className}`}\n      initial={{ clipPath: from[direction] }}\n      whileInView={{ clipPath: \"inset(0% 0% 0% 0%)\" }}\n      viewport={{ once: false, amount: 0.4, root: container }}\n      transition={{ duration, ease: [0.76, 0, 0.24, 1] }}\n    >\n      <motion.img src={src} alt={alt} className=\"h-full w-full object-cover\" initial={{ scale: zoom ? 1.4 : 1 }} whileInView={{ scale: 1 }} viewport={{ once: false, amount: 0.4, root: container }} transition={{ duration: duration + 0.3, ease: [0.22, 1, 0.36, 1] }} />\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "ClipRevealImage"
+  }
+}

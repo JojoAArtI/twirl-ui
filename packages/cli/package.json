@@ -1,0 +1,11 @@
+{
+  "name": "kinetic-ui",
+  "version": "0.1.0",
+  "description": "Add Kinetic UI animated React components to your project.",
+  "type": "module",
+  "bin": { "kinetic-ui": "bin/kinetic.mjs" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" },
+  "keywords": ["react", "tailwind", "motion", "components", "ui", "animation", "shadcn"],
+  "license": "MIT"
+}

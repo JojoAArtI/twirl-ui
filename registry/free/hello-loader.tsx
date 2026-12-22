@@ -1,0 +1,70 @@
+"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState, type ReactNode } from "react";
+
+export type HelloLoaderProps = {
+  words?: string[];
+  /** ms per word. */
+  interval?: number;
+  /** Curved bottom edge on exit. */
+  curve?: boolean;
+  loop?: boolean;
+  children?: ReactNode;
+  className?: string;
+};
+
+export function HelloLoader({
+  words = ["Hello", "Bonjour", "Ciao", "Olà", "やあ", "Hallo", "Hej", "नमस्ते"],
+  interval = 220,
+  curve = true,
+  loop = false,
+  children,
+  className = "",
+}: HelloLoaderProps) {
+  const [i, setI] = useState(0);
+  const [done, setDone] = useState(false);
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    setI(0); setDone(false);
+    let n = 0;
+    const t = setInterval(() => {
+      n++;
+      if (n >= words.length) { clearInterval(t); setDone(true); return; }
+      setI(n);
+    }, n === 0 ? interval * 4 : interval);
+    return () => clearInterval(t);
+  }, [run, interval, words.length]);
+
+  useEffect(() => {
+    if (done && loop) { const t = setTimeout(() => setRun((r) => r + 1), 2600); return () => clearTimeout(t); }
+  }, [done, loop]);
+
+  return (
+    <section className={`relative isolate h-[560px] w-full overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}>
+      <div className="grid h-full place-items-center">
+        {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--k-fg,#111)] md:text-8xl">Welcome in.</h2>}
+      </div>
+      <AnimatePresence>
+        {!done && (
+          <motion.div
+            key={run}
+            className="absolute inset-0 z-10 grid place-items-center bg-[var(--k-ink,#111)]"
+            initial={{ y: 0 }}
+            exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.2 } }}
+          >
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 text-4xl font-medium text-[var(--k-paper,#f1eee6)] md:text-6xl">
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--k-paper,#f1eee6)]" />
+              {words[i]}
+            </motion.p>
+            {curve && (
+              <svg className="absolute left-0 top-full h-[120px] w-full" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+                <path d="M0 0 Q50 10 100 0 Z" fill="var(--k-ink,#111)" />
+              </svg>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

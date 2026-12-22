@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-reveal-text",
+  "type": "registry:component",
+  "title": "Block Reveal Text",
+  "description": "Two colored blocks wipe across each line; the words appear in their wake.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/block-reveal-text.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useInView } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport type BlockRevealTextProps = {\n  /** Lines separated by \"|\". */\n  text?: string;\n  /** First block color. */\n  color?: string;\n  /** Second block color. */\n  color2?: string;\n  /** Seconds between lines. */\n  stagger?: number;\n  className?: string;\n};\n\n/** Each line is wiped in by two colored blocks; the text appears as they pass. */\nexport function BlockRevealText({ text = \"Ordinary is|the one thing|we refuse to make.\", color = \"#ff5a1f\", color2 = \"#111111\", stagger = 0.12, className = \"\" }: BlockRevealTextProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { once: true, amount: 0.4 });\n  return (\n    <div ref={ref} className={`text-5xl font-semibold leading-[1.05] tracking-tighter text-[var(--k-fg,#111)] md:text-7xl ${className}`}>\n      {text.split(\"|\").map((line, i) => (\n        <div key={i} className=\"relative w-fit\">\n          <motion.span className=\"block\" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ delay: i * stagger + 0.5, duration: 0 }}>{line}</motion.span>\n          {[color, color2].map((c, k) => (\n            <motion.span\n              key={k}\n              aria-hidden\n              className=\"absolute inset-0\"\n              style={{ background: c }}\n              initial={{ clipPath: \"inset(0 100% 0 0)\" }}\n              animate={inView ? { clipPath: [\"inset(0 100% 0 0)\", \"inset(0 0% 0 0)\", \"inset(0 0 0 100%)\"] } : {}}\n              transition={{ delay: i * stagger + k * 0.15, duration: 1, times: [0, 0.5, 1], ease: [0.76, 0, 0.24, 1] }}\n            />\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "BlockRevealText"
+  }
+}

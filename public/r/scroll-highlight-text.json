@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-highlight-text",
+  "type": "registry:component",
+  "title": "Scroll Highlight Text",
+  "description": "A paragraph that lights up word by word as you read down the page.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/scroll-highlight-text.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useScroll, useTransform, type MotionValue } from \"motion/react\";\nimport { useRef, type RefObject } from \"react\";\n\nexport type ScrollHighlightTextProps = {\n  text?: string;\n  /** Opacity of words not reached yet. */\n  dim?: number;\n  /** Reached words get the accent color instead of full ink. */\n  accent?: boolean;\n  container?: RefObject<HTMLElement | null>;\n  className?: string;\n};\n\nfunction Word({ w, p, range, dim, accent }: { w: string; p: MotionValue<number>; range: [number, number]; dim: number; accent: boolean }) {\n  const opacity = useTransform(p, range, [dim, 1]);\n  const color = useTransform(p, range, [\"var(--k-fg,#111)\", accent ? \"var(--k-accent,#ff5a1f)\" : \"var(--k-fg,#111)\"]);\n  return <motion.span style={{ opacity, color }} className=\"inline-block whitespace-pre\">{w + \" \"}</motion.span>;\n}\n\nexport function ScrollHighlightText({\n  text = \"We build interfaces that feel alive. Every hover, every scroll, every transition is a small promise that someone cared about the details.\",\n  dim = 0.15,\n  accent = false,\n  container,\n  className = \"\",\n}: ScrollHighlightTextProps) {\n  const ref = useRef<HTMLParagraphElement>(null);\n  const { scrollYProgress } = useScroll({ target: ref, container, offset: [\"start 0.85\", \"end 0.35\"] });\n  const words = text.split(\" \");\n  return (\n    <p ref={ref} aria-label={text} className={`mx-auto max-w-4xl px-6 py-24 text-4xl font-medium leading-[1.15] tracking-tight md:text-6xl ${className}`}>\n      {words.map((w, i) => <Word key={i} w={w} p={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} dim={dim} accent={accent} />)}\n    </p>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "ScrollHighlightText"
+  }
+}

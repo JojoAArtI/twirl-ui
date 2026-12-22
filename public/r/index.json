@@ -1,0 +1,730 @@
+{
+  "name": "kinetic-ui",
+  "homepage": "https://kinetic-ui.dev",
+  "items": [
+    {
+      "name": "counter-loader",
+      "title": "Counter Loader",
+      "description": "Giant 0–100 counter on a color field, then images wipe up and the title lands.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "curtain-preloader",
+      "title": "Curtain Preloader",
+      "description": "Line-by-line story text over stacked photos. Click and the curtains peel away one by one.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "hello-loader",
+      "title": "Hello Loader",
+      "description": "Greetings in eight languages flash by, then the panel lifts with a curved edge.",
+      "category": "Intros",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "name-collapse",
+      "title": "Name Collapse",
+      "description": "A studio name folds into its initial while a number rolls in beside it.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "capsule-loader",
+      "title": "Capsule Loader",
+      "description": "Pill progress bar that floods with ink. The label inverts as it fills.",
+      "category": "Intros",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "grid-dive",
+      "title": "Grid Dive",
+      "description": "A tilted wall of images ripples in, then the camera dives into the center.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "mosaic-burst",
+      "title": "Mosaic Burst",
+      "description": "Tiles pop in at random, dim, and one hero image bursts open to full bleed.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "gallery-collapse",
+      "title": "Gallery Collapse",
+      "description": "Thumbnails spread wide, snap into a filmstrip, then merge into one frame.",
+      "category": "Intros",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "zoom-frame-intro",
+      "title": "Zoom Frame Intro",
+      "description": "A tiny frame flips through images, then expands to fill the screen.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "split-logo-reveal",
+      "title": "Split Logo Reveal",
+      "description": "Wordmark letters rise, split apart and a window of images opens between them.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "hero-expand-intro",
+      "title": "Hero Expand Intro",
+      "description": "Loader bar sweeps, a tilted row of photos glides in, the outer ones fly off and the middle opens into the hero.",
+      "category": "Intros",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "aurora-hero",
+      "title": "Aurora Hero",
+      "description": "Drifting color blobs with film grain behind a headline that blurs in.",
+      "category": "Heroes",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "particle-hero",
+      "title": "Particle Hero",
+      "description": "Canvas particle network that scatters away from the cursor.",
+      "category": "Heroes",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "orbit-hero",
+      "title": "Orbit Hero",
+      "description": "Tilted 3D orbital rings with glowing satellites. Pure CSS 3D.",
+      "category": "Heroes",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "halftone-image",
+      "title": "Halftone Image",
+      "description": "Any photo rendered as a live dot matrix. Dots swell around the cursor.",
+      "category": "Heroes",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "ascii-image",
+      "title": "ASCII Image",
+      "description": "A photo rebuilt from characters that ripple out from the center, then settle into color. The cursor scrambles them.",
+      "category": "Heroes",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "word-window",
+      "title": "Word Window",
+      "description": "A window opens inside a word and flips through photos.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "text-vortex",
+      "title": "Text Vortex",
+      "description": "Concentric rings of type spinning in opposite directions around a pulsing core.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "photo-stack-word",
+      "title": "Photo Stack Word",
+      "description": "A shuffling stack of photos sits inside a heavy wordmark, with a ticking counter.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "letter-scatter",
+      "title": "Letter Scatter",
+      "description": "Letters fly to the corners and snap back together on a loop.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "echo-type",
+      "title": "Echo Type",
+      "description": "A word echoes outward from the center into a pulsing grid.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "stripe-marquee",
+      "title": "Stripe Marquee",
+      "description": "Tilted rows of giant type sliding in opposite directions, every other row inverted.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "inline-image-text",
+      "title": "Inline Image Text",
+      "description": "A sentence with photos tucked between words. Words light up as it scrolls in.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "image-type",
+      "title": "Image Type",
+      "description": "Huge display type filled with a slowly panning photo.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "velocity-marquee",
+      "title": "Velocity Marquee",
+      "description": "Marquee rows that speed up, reverse and skew with your scroll velocity.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "title": "Text Reveal",
+      "description": "Staggered word or letter entrance. Four effects. Optional on-scroll trigger.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "title": "Scramble Text",
+      "description": "Decoder-style text that scrambles between phrases. Replays on hover.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "count-up",
+      "title": "Count Up",
+      "description": "Animated number that counts when it scrolls into view.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "odometer",
+      "title": "Odometer",
+      "description": "Rolling mechanical digits. Each column spins to its number with a stagger.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "type-cycle",
+      "title": "Type Cycle",
+      "description": "Types a word, holds, erases, types the next. Caret included.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "proximity-type",
+      "title": "Proximity Type",
+      "description": "Letters swell, stretch and thicken as your cursor gets close.",
+      "category": "Text",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "block-reveal-text",
+      "title": "Block Reveal Text",
+      "description": "Two colored blocks wipe across each line; the words appear in their wake.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "folder-fan",
+      "title": "Folder Fan",
+      "description": "Tabbed folders. Hover one and its photos spring out in a fan while the rest go quiet.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "image-ring",
+      "title": "Image Ring",
+      "description": "Photos fly from a stack into a slowly turning 3D ring.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "ribbon-carousel",
+      "title": "Ribbon Carousel",
+      "description": "Cards wrapped around a 3D cylinder. Auto spins, drag to throw it.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "card-fan",
+      "title": "Card Fan",
+      "description": "A shuffling deck between two lines of text, then it fans open. Hover to toggle.",
+      "category": "Galleries",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "blur-morph-slideshow",
+      "title": "Blur Morph Slideshow",
+      "description": "Full-bleed slideshow where each photo melts into the next through blur and scale.",
+      "category": "Galleries",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "accordion-gallery",
+      "title": "Accordion Gallery",
+      "description": "Panels that stretch open on hover. Horizontal or vertical.",
+      "category": "Galleries",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "drag-gallery",
+      "title": "Drag Gallery",
+      "description": "An infinite-feeling canvas of photos you drag around, with a fisheye lens.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "index-grid",
+      "title": "Index Grid",
+      "description": "Mono project index with a linked photo grid. Hover any row or image to focus it.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "parallax-columns",
+      "title": "Parallax Columns",
+      "description": "Image columns drifting at different speeds as you scroll.",
+      "category": "Galleries",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "image-compare",
+      "title": "Image Compare",
+      "description": "Before/after slider. Drag, click or use arrow keys. Horizontal or vertical.",
+      "category": "Galleries",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "page-flip-book",
+      "title": "Page Flip Book",
+      "description": "A sketchbook spread that riffles open, then turns page by page in 3D. Click, arrows or keys.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "desk-modes",
+      "title": "Desk Modes",
+      "description": "A desk of photos that reshuffles between messy, tidy and stacked layouts.",
+      "category": "Galleries",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "card-slider",
+      "title": "Card Slider",
+      "description": "Draggable, momentum-snapping carousel with focus scaling and keyboard support.",
+      "category": "Sliders",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "marquee",
+      "title": "Marquee",
+      "description": "Seamless infinite scroller in any direction. CSS only.",
+      "category": "Sliders",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "depth-slider",
+      "title": "Depth Slider",
+      "description": "Wheel or drag: the front card peels up and away in 3D while the next rises out of the depth.",
+      "category": "Sliders",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "image-trail",
+      "title": "Image Trail",
+      "description": "Move the cursor and photos drop behind it, then fall away.",
+      "category": "Hover",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "custom-cursor",
+      "title": "Custom Cursor",
+      "description": "Blend-mode cursor that grows and shows a label over anything with data-cursor.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "hover-reveal-list",
+      "title": "Hover Reveal List",
+      "description": "Big type list. A preview image chases the cursor and tilts with velocity.",
+      "category": "Hover",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "cursor-reveal",
+      "title": "Cursor Reveal",
+      "description": "A spring lens follows the cursor and reveals a hidden layer. Hold to widen it.",
+      "category": "Hover",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "rgb-split-image",
+      "title": "RGB Split Image",
+      "description": "Chromatic glitch on hover: red and cyan channels tear apart, a scanline sweeps.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "sticker-trail",
+      "title": "Sticker Trail",
+      "description": "Stickers pop out of the cursor, fling past it with a little overshoot, then shrink away.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "title": "Spotlight Card",
+      "description": "Cursor-tracking radial glow plus a lit border. Zero re-renders.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "tilt-card",
+      "title": "Tilt Card",
+      "description": "Spring-loaded 3D tilt with depth layers and moving glare.",
+      "category": "Cards",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "beam-border",
+      "title": "Beam Border",
+      "description": "A light beam that laps the card edge. Single or dual.",
+      "category": "Cards",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "paper-fold",
+      "title": "Paper Fold",
+      "description": "A letter folded in thirds that opens one fold at a time, in real 3D, with grain and crease shading.",
+      "category": "Cards",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "roll-link",
+      "title": "Roll Link",
+      "description": "Letters roll up one by one on hover to reveal a second color.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "fill-button",
+      "title": "Fill Button",
+      "description": "Color floods in from exactly where the cursor enters, and drains out where it leaves.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "magnetic-button",
+      "title": "Magnetic Button",
+      "description": "Pulls toward the cursor with spring physics. The label lags for parallax.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "shimmer-button",
+      "title": "Shimmer Button",
+      "description": "A light sweep loops across the surface. Three variants, three sizes.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "pinned-panels",
+      "title": "Pinned Panels",
+      "description": "Full-bleed photo panels that pin and stack as you scroll. Pure CSS sticky.",
+      "category": "Scroll",
+      "tier": "pro",
+      "dependencies": []
+    },
+    {
+      "name": "horizontal-scroll",
+      "title": "Horizontal Scroll",
+      "description": "Scroll down, the gallery moves sideways. Pinned while it travels.",
+      "category": "Scroll",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "scroll-stack",
+      "title": "Scroll Stack",
+      "description": "Sticky cards that stack and recede as you scroll.",
+      "category": "Scroll",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "clip-reveal-image",
+      "title": "Clip Reveal Image",
+      "description": "Image wipes in from any side with a counter-zoom when it enters view.",
+      "category": "Scroll",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "scroll-highlight-text",
+      "title": "Scroll Highlight Text",
+      "description": "A paragraph that lights up word by word as you read down the page.",
+      "category": "Scroll",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "orbit-cards",
+      "title": "Orbit Cards",
+      "description": "Cards ride a huge invisible wheel as you scroll. The lead card swings in and opens to fill the frame.",
+      "category": "Scroll",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "pill-nav",
+      "title": "Pill Nav",
+      "description": "Tab bar with a spring indicator that follows hover. Pill, underline or invert.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "title": "Toast Stack",
+      "description": "Stacked notifications that fan open on hover and swipe away.",
+      "category": "Interface",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "flip-countdown",
+      "title": "Flip Countdown",
+      "description": "Split-flap countdown to any date. Each digit flips on change.",
+      "category": "Interface",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "description": "Magnifying dock. Icons grow with distance from the cursor, springy and smooth.",
+      "category": "Interface",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "menu-overlay",
+      "title": "Menu Overlay",
+      "description": "Full-screen menu that wipes down, staggers huge links and previews an image per link.",
+      "category": "Navigation",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "curtain-transition",
+      "title": "Curtain Transition",
+      "description": "Page transition: columns drop, the next page name flashes, columns lift.",
+      "category": "Navigation",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "push-menu",
+      "title": "Push Menu",
+      "description": "The whole page drops and shrinks into a card, uncovering a menu whose words rise from masks.",
+      "category": "Navigation",
+      "tier": "pro",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "grid-background",
+      "title": "Grid Background",
+      "description": "Grid, dot or line pattern with vignette and accent glow.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "dot-field",
+      "title": "Dot Field",
+      "description": "A grid of dots that scatter from the cursor and spring home.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    }
+  ]
+}

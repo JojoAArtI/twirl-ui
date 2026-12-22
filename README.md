@@ -1,0 +1,191 @@
+# Kinetic UI
+
+76 animated React components: preloaders, image intros, kinetic type, galleries, hover and scroll scenes.
+Copy and paste them, install them with `npx`, or hand an AI tool a ready-made prompt.
+
+Built with React, Tailwind CSS and [Motion](https://motion.dev). Every component is a single file you own.
+
+## Install
+
+```bash
+npx kinetic-ui@latest init                 # adds styles/kinetic.css (theme tokens + keyframes)
+npx kinetic-ui@latest add hello-loader     # adds components/kinetic/hello-loader.tsx
+npx kinetic-ui@latest list                 # everything available
+```
+
+Already use shadcn? Free components work with its CLI too:
+
+```bash
+npx shadcn@latest add https://kinetic-ui.dev/r/aurora-hero.json
+```
+
+Then import the theme once in your global CSS:
+
+```css
+@import "./styles/kinetic.css";
+```
+
+## Theming
+
+Every component reads the same CSS variables, with fallbacks built in. Change these and the whole kit follows:
+
+```css
+:root {
+  --k-bg: #f1eee6;      /* paper */
+  --k-surface: #e6e2d7;
+  --k-fg: #111110;      /* ink */
+  --k-ink: #111110;
+  --k-paper: #f1eee6;
+  --k-accent: #ff5a1f;
+  --k-accent-2: #2440ff;
+  --k-accent-3: #1f7a52;
+  --k-radius: 6px;
+}
+```
+
+Light by default. Add `class="dark"` to `<html>` for the dark palette.
+
+Demo images point at `/demo/*.webp`. Pass your own through the `images` / `src` props, or copy `public/demo` while you prototype.
+
+Light by default. Add `class="dark"` to `<html>` for the dark palette.
+
+Demo images point at `/demo/*.webp`. Pass your own through the `images` / `src` props, or copy `public/demo` while you prototype.
+
+## Accessibility
+
+CSS animations already respect `prefers-reduced-motion`. For the Motion-driven ones, wrap your app once:
+
+```tsx
+import { MotionConfig } from "motion/react";
+
+<MotionConfig reducedMotion="user">
+  <App />
+</MotionConfig>
+```
+
+The theme also ships a visible `:focus-visible` ring in your accent color.
+
+## Components
+
+| Component | Category | Tier |
+| --- | --- | --- |
+| Counter Loader | Intros | Pro |
+| Curtain Preloader | Intros | Pro |
+| Hello Loader | Intros | Free |
+| Name Collapse | Intros | Pro |
+| Capsule Loader | Intros | Free |
+| Grid Dive | Intros | Pro |
+| Mosaic Burst | Intros | Pro |
+| Gallery Collapse | Intros | Free |
+| Zoom Frame Intro | Intros | Pro |
+| Split Logo Reveal | Intros | Pro |
+| Hero Expand Intro | Intros | Pro |
+| Aurora Hero | Heroes | Free |
+| Particle Hero | Heroes | Pro |
+| Orbit Hero | Heroes | Pro |
+| Halftone Image | Heroes | Pro |
+| ASCII Image | Heroes | Free |
+| Word Window | Text | Free |
+| Text Vortex | Text | Pro |
+| Photo Stack Word | Text | Pro |
+| Letter Scatter | Text | Free |
+| Echo Type | Text | Free |
+| Stripe Marquee | Text | Free |
+| Inline Image Text | Text | Pro |
+| Image Type | Text | Free |
+| Velocity Marquee | Text | Pro |
+| Text Reveal | Text | Free |
+| Scramble Text | Text | Pro |
+| Count Up | Text | Free |
+| Odometer | Text | Free |
+| Type Cycle | Text | Free |
+| Proximity Type | Text | Pro |
+| Block Reveal Text | Text | Free |
+| Folder Fan | Galleries | Pro |
+| Image Ring | Galleries | Pro |
+| Ribbon Carousel | Galleries | Pro |
+| Card Fan | Galleries | Free |
+| Blur Morph Slideshow | Galleries | Free |
+| Accordion Gallery | Galleries | Free |
+| Drag Gallery | Galleries | Pro |
+| Index Grid | Galleries | Pro |
+| Parallax Columns | Galleries | Free |
+| Image Compare | Galleries | Free |
+| Page Flip Book | Galleries | Pro |
+| Desk Modes | Galleries | Pro |
+| Card Slider | Sliders | Pro |
+| Marquee | Sliders | Free |
+| Depth Slider | Sliders | Pro |
+| Image Trail | Hover | Pro |
+| Custom Cursor | Hover | Free |
+| Hover Reveal List | Hover | Pro |
+| Cursor Reveal | Hover | Pro |
+| RGB Split Image | Hover | Free |
+| Sticker Trail | Hover | Free |
+| Spotlight Card | Cards | Free |
+| Tilt Card | Cards | Pro |
+| Beam Border | Cards | Pro |
+| Paper Fold | Cards | Pro |
+| Roll Link | Buttons | Free |
+| Fill Button | Buttons | Free |
+| Magnetic Button | Buttons | Free |
+| Shimmer Button | Buttons | Free |
+| Pinned Panels | Scroll | Pro |
+| Horizontal Scroll | Scroll | Pro |
+| Scroll Stack | Scroll | Pro |
+| Clip Reveal Image | Scroll | Free |
+| Scroll Highlight Text | Scroll | Free |
+| Orbit Cards | Scroll | Pro |
+| Pill Nav | Interface | Free |
+| Toast Stack | Interface | Pro |
+| Flip Countdown | Interface | Pro |
+| Dock | Interface | Pro |
+| Menu Overlay | Navigation | Pro |
+| Curtain Transition | Navigation | Pro |
+| Push Menu | Navigation | Pro |
+| Grid Background | Backgrounds | Free |
+| Dot Field | Backgrounds | Free |
+
+Each one has live controls, a code view, a usage snippet that updates as you tweak, and a **Copy prompt** button on the docs site.
+
+## Pro
+
+Pro components install through the same CLI with a license key:
+
+```bash
+export KINETIC_LICENSE=your-key
+npx kinetic-ui@latest add card-slider
+```
+
+## Develop
+
+```bash
+npm install
+npm run dev        # docs site on http://localhost:5173
+npm run registry   # rebuild public/r/*.json
+npm run build      # registry + type-check + production build
+```
+
+Test the CLI against your local site:
+
+```bash
+KINETIC_REGISTRY=http://localhost:5173 node packages/cli/bin/kinetic.mjs add marquee
+```
+
+### Repo layout
+
+```
+registry/
+  meta.ts          catalog: names, controls, tiers, prompt + install helpers
+  kinetic.css      theme tokens and keyframes shipped to users
+  free/*.tsx       free component sources (MIT, public)
+  pro/*.tsx        pro sources (gitignored, keep in a private repo)
+scripts/build-registry.mjs   writes public/r (free) and pro-dist/r (pro)
+packages/cli/                the `kinetic-ui` npx package
+src/                         docs site
+```
+
+## License
+
+Free components and tooling: [MIT](./LICENSE).
+Pro components: commercial license, see [LICENSE-PRO.md](./LICENSE-PRO.md).

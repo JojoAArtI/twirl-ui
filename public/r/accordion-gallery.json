@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-gallery",
+  "type": "registry:component",
+  "title": "Accordion Gallery",
+  "description": "Panels that stretch open on hover. Horizontal or vertical.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/accordion-gallery.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nexport type AccordionItem = { title: string; image: string };\nexport type AccordionGalleryProps = {\n  items?: AccordionItem[];\n  /** Flex weight of the open panel. */\n  openWeight?: number;\n  vertical?: boolean;\n  className?: string;\n};\n\nconst ITEMS: AccordionItem[] = [\n  { title: \"Figures\", image: \"/demo/01.webp\" },\n  { title: \"Persona\", image: \"/demo/09.webp\" },\n  { title: \"Chromatic\", image: \"/demo/14.webp\" },\n  { title: \"Kinetics\", image: \"/demo/17.webp\" },\n  { title: \"Mythos\", image: \"/demo/22.webp\" },\n];\n\nexport function AccordionGallery({ items = ITEMS, openWeight = 5, vertical = false, className = \"\" }: AccordionGalleryProps) {\n  const [open, setOpen] = useState(0);\n  return (\n    <div className={`flex h-[480px] w-full gap-2 ${vertical ? \"flex-col\" : \"\"} ${className}`}>\n      {items.map((it, i) => (\n        <motion.button\n          key={i}\n          onPointerEnter={() => setOpen(i)}\n          onFocus={() => setOpen(i)}\n          animate={{ flexGrow: open === i ? openWeight : 1 }}\n          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}\n          className=\"relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[var(--k-radius,6px)] text-left\"\n        >\n          <img src={it.image} alt=\"\" className=\"absolute inset-0 h-full w-full object-cover\" />\n          <div className=\"absolute inset-0 bg-gradient-to-t from-black/60 to-transparent\" />\n          <span className=\"absolute left-4 top-4 font-mono text-xs text-white/80\">{String(i + 1).padStart(2, \"0\")}</span>\n          <motion.span className=\"absolute bottom-4 left-4 whitespace-nowrap text-3xl font-semibold tracking-tight text-white\" animate={{ opacity: open === i ? 1 : 0, y: open === i ? 0 : 20 }} transition={{ duration: 0.4, delay: open === i ? 0.25 : 0 }}>\n            {it.title}\n          </motion.span>\n        </motion.button>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "AccordionGallery"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-cursor",
+  "type": "registry:component",
+  "title": "Custom Cursor",
+  "description": "Blend-mode cursor that grows and shows a label over anything with data-cursor.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://kinetic-ui.dev/r/kinetic-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/kinetic/custom-cursor.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useMotionValue, useSpring } from \"motion/react\";\nimport { useState, type ReactNode } from \"react\";\n\nexport type CustomCursorProps = {\n  /** Cursor size in px. Grows over elements with data-cursor. */\n  size?: number;\n  /** Invert whatever is underneath. */\n  blend?: boolean;\n  /** Spring stiffness of the trailing ring. */\n  stiffness?: number;\n  children?: ReactNode;\n  className?: string;\n};\n\nexport function CustomCursor({ size = 20, blend = true, stiffness = 260, children, className = \"\" }: CustomCursorProps) {\n  const x = useMotionValue(-100), y = useMotionValue(-100);\n  const sx = useSpring(x, { stiffness, damping: 24 }), sy = useSpring(y, { stiffness, damping: 24 });\n  const [label, setLabel] = useState<string | null>(null);\n  return (\n    <div\n      className={`relative h-[480px] w-full cursor-none overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        x.set(e.clientX - r.left); y.set(e.clientY - r.top);\n        setLabel((e.target as HTMLElement).closest<HTMLElement>(\"[data-cursor]\")?.dataset.cursor ?? null);\n      }}\n      onPointerLeave={() => { x.set(-100); y.set(-100); }}\n    >\n      {children ?? (\n        <div className=\"grid h-full place-items-center\">\n          <div className=\"flex gap-10 text-6xl font-semibold tracking-tighter text-[var(--k-fg,#111)] md:text-8xl\">\n            <span data-cursor=\"View\">Work</span>\n            <span data-cursor=\"Read\">About</span>\n            <span data-cursor=\"Say hi\">Contact</span>\n          </div>\n        </div>\n      )}\n      <motion.div\n        aria-hidden\n        className={`pointer-events-none absolute left-0 top-0 grid place-items-center rounded-full ${blend ? \"bg-white mix-blend-difference\" : \"bg-[var(--k-accent,#ff5a1f)]\"}`}\n        style={{ x: sx, y: sy, translateX: \"-50%\", translateY: \"-50%\" }}\n        animate={{ width: label ? size * 5 : size, height: label ? size * 5 : size }}\n        transition={{ type: \"spring\", stiffness: 300, damping: 22 }}\n      >\n        {label && <span className=\"text-xs font-semibold uppercase tracking-wider text-black\">{label}</span>}\n      </motion.div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "CustomCursor"
+  }
+}

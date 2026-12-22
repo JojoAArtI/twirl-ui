@@ -1,0 +1,39 @@
+/* Kinetic UI theme. Import once in your global CSS: @import "./styles/kinetic.css";
+   Light is the default. Add class="dark" (or data-theme="dark") on <html> for dark. */
+:root {
+  --k-bg: #f1eee6;        /* paper */
+  --k-surface: #e6e2d7;
+  --k-fg: #111110;        /* ink */
+  --k-muted: #6b665c;
+  --k-border: rgba(17, 17, 16, 0.12);
+  --k-ink: #111110;       /* always dark, for image overlays */
+  --k-paper: #f1eee6;     /* always light */
+  --k-accent: #ff5a1f;    /* signal orange */
+  --k-accent-2: #2440ff;  /* klein blue */
+  --k-accent-3: #1f7a52;  /* court green */
+  --k-radius: 6px;
+  --k-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --k-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark, [data-theme="dark"] {
+  --k-bg: #0d0d0c;
+  --k-surface: #181816;
+  --k-fg: #efece4;
+  --k-muted: #8a857a;
+  --k-border: rgba(239, 236, 228, 0.12);
+}
+
+@keyframes k-marquee { to { transform: translateX(calc(-50% - var(--k-gap, 0px) / 2)); } }
+@keyframes k-marquee-y { to { transform: translateY(calc(-50% - var(--k-gap, 0px) / 2)); } }
+@keyframes k-shimmer { to { background-position: -200% 0; } }
+@keyframes k-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="k-marquee"], [style*="k-shimmer"], [style*="k-spin"] { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Visible keyboard focus everywhere, in the accent color. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 2px;
+}

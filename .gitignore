@@ -1,0 +1,6 @@
+node_modules
+dist
+# Pro sources and their built registry stay out of the public repo.
+registry/pro/
+pro-dist/
+.env*
