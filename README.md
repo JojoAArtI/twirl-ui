@@ -1,6 +1,6 @@
-# Kinetic UI
+# Twirl UI
 
-76 animated React components: preloaders, image intros, kinetic type, galleries, hover and scroll scenes.
+76 animated React components: preloaders, image intros, animated type, galleries, hover and scroll scenes.
 Copy and paste them, install them with `npx`, or hand an AI tool a ready-made prompt.
 
 Built with React, Tailwind CSS and [Motion](https://motion.dev). Every component is a single file you own.
@@ -8,21 +8,21 @@ Built with React, Tailwind CSS and [Motion](https://motion.dev). Every component
 ## Install
 
 ```bash
-npx kinetic-ui@latest init                 # adds styles/kinetic.css (theme tokens + keyframes)
-npx kinetic-ui@latest add hello-loader     # adds components/kinetic/hello-loader.tsx
-npx kinetic-ui@latest list                 # everything available
+npx twirl-ui@latest init                 # adds styles/twirl.css (theme tokens + keyframes)
+npx twirl-ui@latest add hello-loader     # adds components/twirl/hello-loader.tsx
+npx twirl-ui@latest list                 # everything available
 ```
 
 Already use shadcn? Free components work with its CLI too:
 
 ```bash
-npx shadcn@latest add https://kinetic-ui.dev/r/aurora-hero.json
+npx shadcn@latest add https://twirlui.vercel.app/r/aurora-hero.json
 ```
 
 Then import the theme once in your global CSS:
 
 ```css
-@import "./styles/kinetic.css";
+@import "./styles/twirl.css";
 ```
 
 ## Theming
@@ -31,15 +31,15 @@ Every component reads the same CSS variables, with fallbacks built in. Change th
 
 ```css
 :root {
-  --k-bg: #f1eee6;      /* paper */
-  --k-surface: #e6e2d7;
-  --k-fg: #111110;      /* ink */
-  --k-ink: #111110;
-  --k-paper: #f1eee6;
-  --k-accent: #ff5a1f;
-  --k-accent-2: #2440ff;
-  --k-accent-3: #1f7a52;
-  --k-radius: 6px;
+  --twirl-bg: #f1eee6;      /* paper */
+  --twirl-surface: #e6e2d7;
+  --twirl-fg: #111110;      /* ink */
+  --twirl-ink: #111110;
+  --twirl-paper: #f1eee6;
+  --twirl-accent: #ff5a1f;
+  --twirl-accent-2: #2440ff;
+  --twirl-accent-3: #1f7a52;
+  --twirl-radius: 6px;
 }
 ```
 
@@ -153,8 +153,8 @@ Each one has live controls, a code view, a usage snippet that updates as you twe
 Pro components install through the same CLI with a license key:
 
 ```bash
-export KINETIC_LICENSE=your-key
-npx kinetic-ui@latest add card-slider
+export TWIRL_LICENSE=your-key
+npx twirl-ui@latest add card-slider
 ```
 
 ## Develop
@@ -169,7 +169,7 @@ npm run build      # registry + type-check + production build
 Test the CLI against your local site:
 
 ```bash
-KINETIC_REGISTRY=http://localhost:5173 node packages/cli/bin/kinetic.mjs add marquee
+TWIRL_REGISTRY=http://localhost:5173 node packages/cli/bin/twirl.mjs add marquee
 ```
 
 ### Repo layout
@@ -177,11 +177,11 @@ KINETIC_REGISTRY=http://localhost:5173 node packages/cli/bin/kinetic.mjs add mar
 ```
 registry/
   meta.ts          catalog: names, controls, tiers, prompt + install helpers
-  kinetic.css      theme tokens and keyframes shipped to users
+  twirl.css      theme tokens and keyframes shipped to users
   free/*.tsx       free component sources (MIT, public)
   pro/*.tsx        pro sources (gitignored, keep in a private repo)
 scripts/build-registry.mjs   writes public/r (free) and pro-dist/r (pro)
-packages/cli/                the `kinetic-ui` npx package
+packages/cli/                the `twirl-ui` npx package
 src/                         docs site
 ```
 

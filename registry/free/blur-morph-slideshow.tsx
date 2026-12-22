@@ -18,7 +18,7 @@ export function BlurMorphSlideshow({ images = IMGS, interval = 2.4, blur = 24, c
   const [i, setI] = useState(0);
   useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % images.length), interval * 1000); return () => clearInterval(t); }, [images.length, interval]);
   return (
-    <section className={`relative h-[560px] w-full overflow-hidden bg-[var(--k-ink,#111)] ${className}`}>
+    <section className={`relative h-[560px] w-full overflow-hidden bg-[var(--twirl-ink,#111)] ${className}`}>
       <AnimatePresence initial={false}>
         <motion.img
           key={i}

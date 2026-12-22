@@ -19,7 +19,7 @@ export function BlockRevealText({ text = "Ordinary is|the one thing|we refuse to
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   return (
-    <div ref={ref} className={`text-5xl font-semibold leading-[1.05] tracking-tighter text-[var(--k-fg,#111)] md:text-7xl ${className}`}>
+    <div ref={ref} className={`text-5xl font-semibold leading-[1.05] tracking-tighter text-[var(--twirl-fg,#111)] md:text-7xl ${className}`}>
       {text.split("|").map((line, i) => (
         <div key={i} className="relative w-fit">
           <motion.span className="block" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ delay: i * stagger + 0.5, duration: 0 }}>{line}</motion.span>

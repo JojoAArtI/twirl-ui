@@ -14,7 +14,7 @@ export type ScrollHighlightTextProps = {
 
 function Word({ w, p, range, dim, accent }: { w: string; p: MotionValue<number>; range: [number, number]; dim: number; accent: boolean }) {
   const opacity = useTransform(p, range, [dim, 1]);
-  const color = useTransform(p, range, ["var(--k-fg,#111)", accent ? "var(--k-accent,#ff5a1f)" : "var(--k-fg,#111)"]);
+  const color = useTransform(p, range, ["var(--twirl-fg,#111)", accent ? "var(--twirl-accent,#ff5a1f)" : "var(--twirl-fg,#111)"]);
   return <motion.span style={{ opacity, color }} className="inline-block whitespace-pre">{w + " "}</motion.span>;
 }
 

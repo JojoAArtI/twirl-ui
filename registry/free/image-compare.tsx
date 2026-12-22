@@ -28,7 +28,7 @@ export function ImageCompare({ before = "/demo/21.webp", after = "/demo/03.webp"
       onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
       onPointerMove={move}
       onPointerUp={() => (drag.current = false)}
-      className={`relative aspect-[4/3] w-full max-w-2xl touch-none select-none overflow-hidden rounded-[var(--k-radius,6px)] ${vertical ? "cursor-row-resize" : "cursor-col-resize"} ${className}`}
+      className={`relative aspect-[4/3] w-full max-w-2xl touch-none select-none overflow-hidden rounded-[var(--twirl-radius,6px)] ${vertical ? "cursor-row-resize" : "cursor-col-resize"} ${className}`}
     >
       <img src={after} alt="After" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
       <img src={before} alt="Before" draggable={false} className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: vertical ? `inset(0 0 ${100 - p}% 0)` : `inset(0 ${100 - p}% 0 0)` }} />
@@ -40,7 +40,7 @@ export function ImageCompare({ before = "/demo/21.webp", after = "/demo/03.webp"
         aria-valuemin={0}
         aria-valuemax={100}
         onKeyDown={(e) => { if (/Arrow(Left|Up)/.test(e.key)) setP((v) => Math.max(0, v - 5)); if (/Arrow(Right|Down)/.test(e.key)) setP((v) => Math.min(100, v + 5)); }}
-        className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[var(--k-accent,#ff5a1f)] text-sm font-bold text-[var(--k-ink,#111)] shadow-lg"
+        className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[var(--twirl-accent,#ff5a1f)] text-sm font-bold text-[var(--twirl-ink,#111)] shadow-lg"
         style={vertical ? { top: `${p}%`, left: "50%" } : { left: `${p}%`, top: "50%" }}
       >
         {vertical ? "↕" : "↔"}

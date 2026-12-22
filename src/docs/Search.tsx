@@ -34,8 +34,8 @@ export function Search() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="label flex items-center gap-3 rounded-full border border-[var(--k-border)] px-3 py-1.5 text-[var(--k-muted)] hover:text-[var(--k-fg)]">
-        Search <kbd className="rounded border border-[var(--k-border)] px-1 font-mono text-[10px]">⌘K</kbd>
+      <button onClick={() => setOpen(true)} className="label flex items-center gap-3 rounded-full border border-[var(--twirl-border)] px-3 py-1.5 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]">
+        Search <kbd className="rounded border border-[var(--twirl-border)] px-1 font-mono text-[10px]">⌘K</kbd>
       </button>
       <AnimatePresence>
         {open && (
@@ -43,7 +43,7 @@ export function Search() {
             <motion.div
               role="dialog"
               aria-label="Search components"
-              className="mx-auto w-full max-w-xl overflow-hidden rounded-[var(--k-radius)] border border-[var(--k-border)] bg-[var(--k-bg)] shadow-2xl"
+              className="mx-auto w-full max-w-xl overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)] shadow-2xl"
               initial={{ y: -20, scale: 0.97 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: -10, scale: 0.98 }}
@@ -59,23 +59,23 @@ export function Search() {
                   if (e.key === "Enter") go(i);
                 }}
                 placeholder={`Search ${registry.length} components… try “loader”, “scroll”, “pro”`}
-                className="w-full border-b border-[var(--k-border)] bg-transparent px-5 py-4 text-lg outline-none placeholder:text-[var(--k-muted)]"
+                className="w-full border-b border-[var(--twirl-border)] bg-transparent px-5 py-4 text-lg outline-none placeholder:text-[var(--twirl-muted)]"
               />
               <ul className="max-h-[50vh] overflow-y-auto p-2">
                 {hits.map((e, n) => (
                   <li key={e.name}>
-                    <button onPointerEnter={() => setI(n)} onClick={() => go(n)} className={`flex w-full items-center gap-3 rounded-[calc(var(--k-radius)-2px)] px-3 py-2.5 text-left ${n === i ? "bg-[var(--k-fg)] text-[var(--k-bg)]" : ""}`}>
+                    <button onPointerEnter={() => setI(n)} onClick={() => go(n)} className={`flex w-full items-center gap-3 rounded-[calc(var(--twirl-radius)-2px)] px-3 py-2.5 text-left ${n === i ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : ""}`}>
                       <span className="flex-1">
                         <span className="font-medium">{e.title}</span>
-                        <span className={`ml-2 text-xs ${n === i ? "opacity-60" : "text-[var(--k-muted)]"}`}>{e.category}</span>
+                        <span className={`ml-2 text-xs ${n === i ? "opacity-60" : "text-[var(--twirl-muted)]"}`}>{e.category}</span>
                       </span>
                       <Badge tier={e.tier} />
                     </button>
                   </li>
                 ))}
-                {!hits.length && <li className="px-3 py-6 text-center text-sm text-[var(--k-muted)]">Nothing matches “{q}”.</li>}
+                {!hits.length && <li className="px-3 py-6 text-center text-sm text-[var(--twirl-muted)]">Nothing matches “{q}”.</li>}
               </ul>
-              <p className="label flex gap-4 border-t border-[var(--k-border)] px-5 py-2.5 !text-[10px] text-[var(--k-muted)]"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p>
+              <p className="label flex gap-4 border-t border-[var(--twirl-border)] px-5 py-2.5 !text-[10px] text-[var(--twirl-muted)]"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p>
             </motion.div>
           </motion.div>
         )}

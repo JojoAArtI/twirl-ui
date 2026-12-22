@@ -15,7 +15,7 @@ const ITEMS: AccordionItem[] = [
   { title: "Figures", image: "/demo/01.webp" },
   { title: "Persona", image: "/demo/09.webp" },
   { title: "Chromatic", image: "/demo/14.webp" },
-  { title: "Kinetics", image: "/demo/17.webp" },
+  { title: "Spin Cycle", image: "/demo/17.webp" },
   { title: "Mythos", image: "/demo/22.webp" },
 ];
 
@@ -30,7 +30,7 @@ export function AccordionGallery({ items = ITEMS, openWeight = 5, vertical = fal
           onFocus={() => setOpen(i)}
           animate={{ flexGrow: open === i ? openWeight : 1 }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          className="relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[var(--k-radius,6px)] text-left"
+          className="relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[var(--twirl-radius,6px)] text-left"
         >
           <img src={it.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

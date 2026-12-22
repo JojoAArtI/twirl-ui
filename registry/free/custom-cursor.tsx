@@ -19,7 +19,7 @@ export function CustomCursor({ size = 20, blend = true, stiffness = 260, childre
   const [label, setLabel] = useState<string | null>(null);
   return (
     <div
-      className={`relative h-[480px] w-full cursor-none overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}
+      className={`relative h-[480px] w-full cursor-none overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         x.set(e.clientX - r.left); y.set(e.clientY - r.top);
@@ -29,7 +29,7 @@ export function CustomCursor({ size = 20, blend = true, stiffness = 260, childre
     >
       {children ?? (
         <div className="grid h-full place-items-center">
-          <div className="flex gap-10 text-6xl font-semibold tracking-tighter text-[var(--k-fg,#111)] md:text-8xl">
+          <div className="flex gap-10 text-6xl font-semibold tracking-tighter text-[var(--twirl-fg,#111)] md:text-8xl">
             <span data-cursor="View">Work</span>
             <span data-cursor="Read">About</span>
             <span data-cursor="Say hi">Contact</span>
@@ -38,7 +38,7 @@ export function CustomCursor({ size = 20, blend = true, stiffness = 260, childre
       )}
       <motion.div
         aria-hidden
-        className={`pointer-events-none absolute left-0 top-0 grid place-items-center rounded-full ${blend ? "bg-white mix-blend-difference" : "bg-[var(--k-accent,#ff5a1f)]"}`}
+        className={`pointer-events-none absolute left-0 top-0 grid place-items-center rounded-full ${blend ? "bg-white mix-blend-difference" : "bg-[var(--twirl-accent,#ff5a1f)]"}`}
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
         animate={{ width: label ? size * 5 : size, height: label ? size * 5 : size }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}

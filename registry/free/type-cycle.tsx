@@ -31,9 +31,9 @@ export function TypeCycle({ prefix = "We design for", words = "founders, artists
   }, [n, del, i, words, speed, hold]);
   const word = (list[i % list.length] ?? "").slice(0, n);
   return (
-    <p className={`text-4xl font-medium tracking-tight text-[var(--k-fg,#111)] md:text-6xl ${className}`} aria-live="polite">
+    <p className={`text-4xl font-medium tracking-tight text-[var(--twirl-fg,#111)] md:text-6xl ${className}`} aria-live="polite">
       {prefix}{" "}
-      <span className={highlight ? "bg-[var(--k-accent,#ff5a1f)] px-1 text-[var(--k-ink,#111)]" : "font-serif italic"}>{word}</span>
+      <span className={highlight ? "bg-[var(--twirl-accent,#ff5a1f)] px-1 text-[var(--twirl-ink,#111)]" : "font-serif italic"}>{word}</span>
       <span aria-hidden className="ml-0.5 inline-block w-[0.08em] animate-pulse bg-current align-[-0.1em]" style={{ height: "0.9em" }} />
     </p>
   );

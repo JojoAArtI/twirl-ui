@@ -41,25 +41,25 @@ export function HelloLoader({
   }, [done, loop]);
 
   return (
-    <section className={`relative isolate h-[560px] w-full overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}>
+    <section className={`relative isolate h-[560px] w-full overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
       <div className="grid h-full place-items-center">
-        {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--k-fg,#111)] md:text-8xl">Welcome in.</h2>}
+        {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--twirl-fg,#111)] md:text-8xl">Welcome in.</h2>}
       </div>
       <AnimatePresence>
         {!done && (
           <motion.div
             key={run}
-            className="absolute inset-0 z-10 grid place-items-center bg-[var(--k-ink,#111)]"
+            className="absolute inset-0 z-10 grid place-items-center bg-[var(--twirl-ink,#111)]"
             initial={{ y: 0 }}
             exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.2 } }}
           >
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 text-4xl font-medium text-[var(--k-paper,#f1eee6)] md:text-6xl">
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--k-paper,#f1eee6)]" />
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 text-4xl font-medium text-[var(--twirl-paper,#f1eee6)] md:text-6xl">
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-paper,#f1eee6)]" />
               {words[i]}
             </motion.p>
             {curve && (
               <svg className="absolute left-0 top-full h-[120px] w-full" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
-                <path d="M0 0 Q50 10 100 0 Z" fill="var(--k-ink,#111)" />
+                <path d="M0 0 Q50 10 100 0 Z" fill="var(--twirl-ink,#111)" />
               </svg>
             )}
           </motion.div>

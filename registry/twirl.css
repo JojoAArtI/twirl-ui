@@ -1,0 +1,39 @@
+/* Twirl UI theme. Import once in your global CSS: @import "./styles/twirl.css";
+   Light is the default. Add class="dark" (or data-theme="dark") on <html> for dark. */
+:root {
+  --twirl-bg: #f1eee6;        /* paper */
+  --twirl-surface: #e6e2d7;
+  --twirl-fg: #111110;        /* ink */
+  --twirl-muted: #6b665c;
+  --twirl-border: rgba(17, 17, 16, 0.12);
+  --twirl-ink: #111110;       /* always dark, for image overlays */
+  --twirl-paper: #f1eee6;     /* always light */
+  --twirl-accent: #ff5a1f;    /* signal orange */
+  --twirl-accent-2: #2440ff;  /* klein blue */
+  --twirl-accent-3: #1f7a52;  /* court green */
+  --twirl-radius: 6px;
+  --twirl-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --twirl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark, [data-theme="dark"] {
+  --twirl-bg: #0d0d0c;
+  --twirl-surface: #181816;
+  --twirl-fg: #efece4;
+  --twirl-muted: #8a857a;
+  --twirl-border: rgba(239, 236, 228, 0.12);
+}
+
+@keyframes twirl-marquee { to { transform: translateX(calc(-50% - var(--twirl-gap, 0px) / 2)); } }
+@keyframes twirl-marquee-y { to { transform: translateY(calc(-50% - var(--twirl-gap, 0px) / 2)); } }
+@keyframes twirl-shimmer { to { background-position: -200% 0; } }
+@keyframes twirl-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="twirl-marquee"], [style*="twirl-shimmer"], [style*="twirl-spin"] { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Visible keyboard focus everywhere, in the accent color. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--twirl-accent);
+  outline-offset: 2px;
+}

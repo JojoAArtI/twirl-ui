@@ -31,7 +31,7 @@ export const registry: Entry[] = [
       { key: "layout", label: "Layout", type: "select", options: ["giant","corner"], default: "giant" },
       { key: "duration", label: "Count (s)", type: "range", min: 0.8, max: 6, step: 0.2, default: 2.4 },
       { key: "color", label: "Background", type: "color", default: "#ff5a1f" },
-      { key: "title", label: "Title", type: "text", default: "Studio Kinetic" },
+      { key: "title", label: "Title", type: "text", default: "Studio Twirl" },
       { key: "loop", label: "Loop", type: "boolean", default: true },
     ],
   },
@@ -188,7 +188,7 @@ export const registry: Entry[] = [
   { name: "stripe-marquee", title: "Stripe Marquee", category: "Text", tier: "free", exportName: "StripeMarquee", frame: "full", dependencies: [],
     description: "Tilted rows of giant type sliding in opposite directions, every other row inverted.",
     controls: [
-      { key: "text", label: "Text", type: "text", default: "Kinetic" },
+      { key: "text", label: "Text", type: "text", default: "Twirl" },
       { key: "rows", label: "Rows", type: "range", min: 1, max: 6, step: 1, default: 3 },
       { key: "duration", label: "Loop (s)", type: "range", min: 6, max: 60, step: 1, default: 18 },
       { key: "tilt", label: "Tilt", type: "range", min: -15, max: 15, step: 1, default: -4 },
@@ -634,7 +634,7 @@ export const registry: Entry[] = [
   { name: "push-menu", title: "Push Menu", category: "Navigation", tier: "pro", exportName: "PushMenu", frame: "full", dependencies: motion, isNew: true,
     description: "The whole page drops and shrinks into a card, uncovering a menu whose words rise from masks.",
     controls: [
-      {key: "brand",label: "Brand",type: "text",default: "Kinetic"},
+      {key: "brand",label: "Brand",type: "text",default: "Twirl"},
       {key: "drop",label: "Drop",type: "range",min: 0.3,max: 0.8,step: 0.05,default: 0.5},
     ],
   },
@@ -643,10 +643,10 @@ export const registry: Entry[] = [
 export const categories: Category[] = ["Intros", "Heroes", "Text", "Galleries", "Sliders", "Hover", "Cards", "Buttons", "Scroll", "Interface", "Navigation", "Backgrounds"];
 
 export const SITE = {
-  name: "Kinetic UI",
-  url: "https://kinetic-ui.dev",
-  cli: "kinetic-ui",
-  github: "https://github.com/your-username/kinetic-ui",
+  name: "Twirl UI",
+  url: "https://twirlui.vercel.app",
+  cli: "twirl-ui",
+  github: "https://github.com/JojoAArtI/twirl-ui",
 };
 
 export function installCmd(e: Entry) {
@@ -665,13 +665,13 @@ export function aiPrompt(e: Entry, props: Record<string, unknown>) {
   return [
     `Add the "${e.title}" component from ${SITE.name} to my React + Tailwind project.`,
     ``,
-    `1. Run: ${installCmd(e)}${e.tier === "pro" ? "  (needs KINETIC_LICENSE set in the environment)" : ""}`,
-    `   It writes components/kinetic/${e.name}.tsx${e.dependencies.length ? ` and installs ${e.dependencies.join(", ")}` : ""}.`,
-    `2. Import it: import { ${e.exportName} } from "@/components/kinetic/${e.name}";`,
+    `1. Run: ${installCmd(e)}${e.tier === "pro" ? "  (needs TWIRL_LICENSE set in the environment)" : ""}`,
+    `   It writes components/twirl/${e.name}.tsx${e.dependencies.length ? ` and installs ${e.dependencies.join(", ")}` : ""}.`,
+    `2. Import it: import { ${e.exportName} } from "@/components/twirl/${e.name}";`,
     `3. Use it with these props: <${e.exportName} ${changed} />`,
     ``,
     `What it is: ${e.description}`,
-    `Theme: it reads CSS variables --k-bg, --k-surface, --k-fg, --k-ink, --k-paper, --k-accent, --k-accent-2, --k-accent-3, --k-radius (light by default, add class="dark" on <html> for dark). Define them in my global CSS to match my brand, with fallbacks already built in.`,
+    `Theme: it reads CSS variables --twirl-bg, --twirl-surface, --twirl-fg, --twirl-ink, --twirl-paper, --twirl-accent, --twirl-accent-2, --twirl-accent-3, --twirl-radius (light by default, add class="dark" on <html> for dark). Define them in my global CSS to match my brand, with fallbacks already built in.`,
     `Demo images point at /demo/*.webp. Replace them with my own images via the images/src props.`,
     `Wrap the app in <MotionConfig reducedMotion="user"> (from motion/react) if it isn't already, so OS reduced-motion settings are respected.`,
     `Keep it accessible: respect prefers-reduced-motion and keep keyboard focus styles.`,

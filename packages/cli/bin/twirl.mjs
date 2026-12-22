@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Kinetic UI CLI. Zero dependencies: Node 18+ fetch and fs only.
+// Twirl UI CLI. Zero dependencies: Node 18+ fetch and fs only.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { execSync } from "node:child_process";
 
-const REGISTRY = (process.env.KINETIC_REGISTRY || "https://kinetic-ui.dev").replace(/\/$/, "");
+const REGISTRY = (process.env.TWIRL_REGISTRY || "https://twirlui.vercel.app").replace(/\/$/, "");
 // shortcut: pro endpoint just checks a bearer key; swap for your real license server (Lemon Squeezy, Dodo, Stripe) before launch.
-const PRO_API = (process.env.KINETIC_PRO_API || `${REGISTRY}/api/pro`).replace(/\/$/, "");
-const LICENSE = process.env.KINETIC_LICENSE;
+const PRO_API = (process.env.TWIRL_PRO_API || `${REGISTRY}/api/pro`).replace(/\/$/, "");
+const LICENSE = process.env.TWIRL_LICENSE;
 
 const c = { dim: (s) => `\x1b[2m${s}\x1b[0m`, green: (s) => `\x1b[32m${s}\x1b[0m`, red: (s) => `\x1b[31m${s}\x1b[0m`, violet: (s) => `\x1b[35m${s}\x1b[0m` };
 const args = process.argv.slice(2);
@@ -15,7 +15,7 @@ const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? ar
 const has = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? (args.splice(i, 1), true) : false; };
 
 const base = existsSync("src") ? "src" : ".";
-const outDir = flag("path") || join(base, "components", "kinetic");
+const outDir = flag("path") || join(base, "components", "twirl");
 const overwrite = has("overwrite");
 const [cmd, ...names] = args;
 
@@ -51,23 +51,23 @@ function install(deps) {
 }
 
 async function init() {
-  const theme = await get(`${REGISTRY}/r/kinetic-theme.json`);
-  write(join(base, "styles", "kinetic.css"), theme.files[0].content);
-  console.log(`\nImport it once in your global CSS:\n  ${c.violet(`@import "./styles/kinetic.css";`)}\nThen tweak --k-accent and friends to match your brand.`);
+  const theme = await get(`${REGISTRY}/r/twirl-theme.json`);
+  write(join(base, "styles", "twirl.css"), theme.files[0].content);
+  console.log(`\nImport it once in your global CSS:\n  ${c.violet(`@import "./styles/twirl.css";`)}\nThen tweak --twirl-accent and friends to match your brand.`);
 }
 
 async function add() {
-  if (!names.length) return console.log("Usage: kinetic-ui add <component...>");
+  if (!names.length) return console.log("Usage: twirl-ui add <component...>");
   const index = await get(`${REGISTRY}/r/index.json`);
   const deps = [];
-  if (!existsSync(join(base, "styles", "kinetic.css"))) await init();
+  if (!existsSync(join(base, "styles", "twirl.css"))) await init();
   for (const name of names) {
     const meta = index.items.find((i) => i.name === name);
-    if (!meta) { console.log(c.red(`✗ ${name}: not found. Run "kinetic-ui list".`)); process.exitCode = 1; continue; }
+    if (!meta) { console.log(c.red(`✗ ${name}: not found. Run "twirl-ui list".`)); process.exitCode = 1; continue; }
     let item;
     try {
       if (meta.tier === "pro") {
-        if (!LICENSE) { console.log(c.red(`✗ ${name} is Pro. Set KINETIC_LICENSE=<your key> and retry.`)); process.exitCode = 1; continue; }
+        if (!LICENSE) { console.log(c.red(`✗ ${name} is Pro. Set TWIRL_LICENSE=<your key> and retry.`)); process.exitCode = 1; continue; }
         item = await get(`${PRO_API}/r/${name}.json`, { Authorization: `Bearer ${LICENSE}` });
       } else {
         item = await get(`${REGISTRY}/r/${name}.json`);
@@ -91,7 +91,7 @@ async function list() {
 
 const cmds = { init, add, list };
 if (!cmds[cmd]) {
-  console.log(`${c.violet("Kinetic UI")}\n\n  kinetic-ui init            add theme tokens\n  kinetic-ui add <names...>  add components\n  kinetic-ui list            show all components\n\nOptions: --path <dir>  --overwrite\nEnv: KINETIC_LICENSE (pro), KINETIC_REGISTRY (custom host)`);
+  console.log(`${c.violet("Twirl UI")}\n\n  twirl-ui init            add theme tokens\n  twirl-ui add <names...>  add components\n  twirl-ui list            show all components\n\nOptions: --path <dir>  --overwrite\nEnv: TWIRL_LICENSE (pro), TWIRL_REGISTRY (custom host)`);
 } else {
   cmds[cmd]().catch((e) => { console.error(c.red(e.message)); process.exit(1); });
 }

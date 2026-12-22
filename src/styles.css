@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../registry/kinetic.css";
+@import "../registry/twirl.css";
 @source "../registry";
 @source "../registry/pro/*.tsx"; /* gitignored, so name it explicitly */
 
@@ -11,9 +11,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html, body { background: var(--k-bg); color: var(--k-fg); transition: background .4s, color .4s; }
+html, body { background: var(--twirl-bg); color: var(--twirl-fg); transition: background .4s, color .4s; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--k-accent); color: var(--k-ink); }
+::selection { background: var(--twirl-accent); color: var(--twirl-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

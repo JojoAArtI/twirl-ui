@@ -1,4 +1,4 @@
-# Kinetic UI Pro License
+# Twirl UI Pro License
 
 A Pro or Team license lets the licensed person (or up to 10 people on Team) use Pro
 components in unlimited personal and commercial projects, including client work.

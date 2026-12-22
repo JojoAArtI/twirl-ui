@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export type AuroraHeroProps = {
   title?: ReactNode;
   subtitle?: ReactNode;
-  /** Three blob colors. Defaults to the Kinetic accent tokens. */
+  /** Three blob colors. Defaults to the Twirl accent tokens. */
   colors?: [string, string, string];
   /** Seconds per drift loop. Lower is faster. */
   speed?: number;
@@ -19,7 +19,7 @@ export type AuroraHeroProps = {
 export function AuroraHero({
   title = "Interfaces that move.",
   subtitle = "Motion-first components for people who care how things feel.",
-  colors = ["var(--k-accent,#ff5a1f)", "var(--k-accent-2,#2440ff)", "var(--k-accent-3,#1f7a52)"],
+  colors = ["var(--twirl-accent,#ff5a1f)", "var(--twirl-accent-2,#2440ff)", "var(--twirl-accent-3,#1f7a52)"],
   speed = 14,
   blur = 90,
   grain = true,
@@ -33,7 +33,7 @@ export function AuroraHero({
     { x: ["15%", "45%", "5%", "15%"], y: ["45%", "35%", "10%", "45%"] },
   ];
   return (
-    <section className={`relative isolate flex min-h-[520px] w-full items-center overflow-hidden bg-[var(--k-bg,#f1eee6)] px-6 py-24 ${className}`}>
+    <section className={`relative isolate flex min-h-[520px] w-full items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] px-6 py-24 ${className}`}>
       <div className="absolute inset-0 -z-10" style={{ filter: `blur(${blur}px)` }}>
         {paths.map((p, i) => (
           <motion.div
@@ -56,7 +56,7 @@ export function AuroraHero({
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl font-bold tracking-tight text-[var(--k-fg,#111)] md:text-7xl"
+          className="text-5xl font-bold tracking-tight text-[var(--twirl-fg,#111)] md:text-7xl"
         >
           {title}
         </motion.h1>
@@ -64,7 +64,7 @@ export function AuroraHero({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl text-lg text-[var(--k-fg,#111)]/70"
+          className="max-w-xl text-lg text-[var(--twirl-fg,#111)]/70"
         >
           {subtitle}
         </motion.p>

@@ -40,7 +40,7 @@ export function TextReveal({
       initial="hidden"
       {...trigger}
       transition={{ staggerChildren: stagger }}
-      className={`text-4xl font-semibold tracking-tight text-[var(--k-fg,#111)] md:text-6xl ${className}`}
+      className={`text-4xl font-semibold tracking-tight text-[var(--twirl-fg,#111)] md:text-6xl ${className}`}
     >
       {parts.map((p, i) => (
         <span key={i} aria-hidden className={`inline-block ${effect === "rise" ? "overflow-hidden align-bottom" : ""}`}>

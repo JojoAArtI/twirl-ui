@@ -1,4 +1,4 @@
-# Original procedural demo art for Kinetic. Portraits 01-18 (color, editorial shapes), landscapes 19-24 (mono mountains).
+# Original procedural demo art for Twirl. Portraits 01-18 (color, editorial shapes), landscapes 19-24 (mono mountains).
 import sys, os, math, random
 import numpy as np, cv2
 

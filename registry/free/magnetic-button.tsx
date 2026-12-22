@@ -35,7 +35,7 @@ export function MagneticButton({ children = "Hover me", strength = 0.4, stiffnes
       onPointerLeave={reset}
       onClick={onClick}
       style={{ x, y }}
-      className={`relative inline-flex h-14 items-center justify-center rounded-full border border-[var(--k-fg)]/10 bg-[var(--k-fg)]/[0.04] px-8 font-medium text-[var(--k-fg,#111)] backdrop-blur transition-colors hover:border-[var(--k-accent,#ff5a1f)]/60 hover:bg-[var(--k-accent,#ff5a1f)]/15 ${className}`}
+      className={`relative inline-flex h-14 items-center justify-center rounded-full border border-[var(--twirl-fg)]/10 bg-[var(--twirl-fg)]/[0.04] px-8 font-medium text-[var(--twirl-fg,#111)] backdrop-blur transition-colors hover:border-[var(--twirl-accent,#ff5a1f)]/60 hover:bg-[var(--twirl-accent,#ff5a1f)]/15 ${className}`}
     >
       <motion.span style={{ x: tx, y: ty }} className="relative">{children}</motion.span>
     </motion.button>

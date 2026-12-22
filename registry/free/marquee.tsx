@@ -16,7 +16,7 @@ export type MarqueeProps = {
 const demo = ["Aurora", "Nebula", "Vertex", "Quanta", "Helix", "Orbit", "Lumen", "Pulse"];
 
 export function Marquee({
-  items = demo.map((d) => <span key={d} className="text-2xl font-semibold text-[var(--k-fg)]/40">{d}</span>),
+  items = demo.map((d) => <span key={d} className="text-2xl font-semibold text-[var(--twirl-fg)]/40">{d}</span>),
   direction = "left",
   duration = 30,
   gap = 48,
@@ -32,13 +32,13 @@ export function Marquee({
   return (
     <div
       className={`group flex overflow-hidden ${vertical ? "h-80 flex-col" : "w-full"} ${className}`}
-      style={{ maskImage: fade ? mask : undefined, WebkitMaskImage: fade ? mask : undefined, ["--k-gap" as string]: `${gap}px` }}
+      style={{ maskImage: fade ? mask : undefined, WebkitMaskImage: fade ? mask : undefined, ["--twirl-gap" as string]: `${gap}px` }}
     >
       <div
         className={`flex shrink-0 ${vertical ? "flex-col" : ""} ${pauseOnHover ? "group-hover:[animation-play-state:paused]" : ""}`}
         style={{
           gap,
-          animation: `${vertical ? "k-marquee-y" : "k-marquee"} ${duration}s linear infinite ${reverse ? "reverse" : "normal"}`,
+          animation: `${vertical ? "twirl-marquee-y" : "twirl-marquee"} ${duration}s linear infinite ${reverse ? "reverse" : "normal"}`,
         }}
       >
         {/* Two copies so the loop is seamless. */}

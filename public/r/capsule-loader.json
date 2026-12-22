@@ -8,13 +8,13 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://kinetic-ui.dev/r/kinetic-theme.json"
+    "https://twirlui.vercel.app/r/twirl-theme.json"
   ],
   "files": [
     {
-      "path": "components/kinetic/capsule-loader.tsx",
+      "path": "components/twirl/capsule-loader.tsx",
       "type": "registry:component",
-      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nexport type CapsuleLoaderProps = {\n  label?: string;\n  /** Seconds to fill. */\n  duration?: number;\n  /** Fill color. */\n  color?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  loop?: boolean;\n  className?: string;\n};\n\nconst sizes = { sm: \"h-10 w-32 text-xs\", md: \"h-14 w-44 text-sm\", lg: \"h-20 w-64 text-base\" };\n\nexport function CapsuleLoader({ label = \"Capsule\", duration = 1.8, color = \"var(--k-fg,#111)\", size = \"md\", loop = true, className = \"\" }: CapsuleLoaderProps) {\n  const [run, setRun] = useState(0);\n  useEffect(() => {\n    if (!loop) return;\n    const t = setTimeout(() => setRun((r) => r + 1), duration * 1000 + 1400);\n    return () => clearTimeout(t);\n  }, [run, loop, duration]);\n  return (\n    <div className={`relative isolate overflow-hidden rounded-full bg-[var(--k-fg,#111)]/[0.08] font-medium ${sizes[size]} ${className}`} role=\"progressbar\" aria-label={label}>\n      <motion.div\n        key={run}\n        className=\"absolute inset-y-0 left-0 rounded-full\"\n        style={{ background: color }}\n        initial={{ width: \"0%\" }}\n        animate={{ width: \"100%\" }}\n        transition={{ duration, ease: [0.65, 0, 0.35, 1] }}\n      />\n      <span className=\"absolute inset-0 grid place-items-center text-white mix-blend-difference\">{label}</span>\n    </div>\n  );\n}\n"
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nexport type CapsuleLoaderProps = {\n  label?: string;\n  /** Seconds to fill. */\n  duration?: number;\n  /** Fill color. */\n  color?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  loop?: boolean;\n  className?: string;\n};\n\nconst sizes = { sm: \"h-10 w-32 text-xs\", md: \"h-14 w-44 text-sm\", lg: \"h-20 w-64 text-base\" };\n\nexport function CapsuleLoader({ label = \"Capsule\", duration = 1.8, color = \"var(--twirl-fg,#111)\", size = \"md\", loop = true, className = \"\" }: CapsuleLoaderProps) {\n  const [run, setRun] = useState(0);\n  useEffect(() => {\n    if (!loop) return;\n    const t = setTimeout(() => setRun((r) => r + 1), duration * 1000 + 1400);\n    return () => clearTimeout(t);\n  }, [run, loop, duration]);\n  return (\n    <div className={`relative isolate overflow-hidden rounded-full bg-[var(--twirl-fg,#111)]/[0.08] font-medium ${sizes[size]} ${className}`} role=\"progressbar\" aria-label={label}>\n      <motion.div\n        key={run}\n        className=\"absolute inset-y-0 left-0 rounded-full\"\n        style={{ background: color }}\n        initial={{ width: \"0%\" }}\n        animate={{ width: \"100%\" }}\n        transition={{ duration, ease: [0.65, 0, 0.35, 1] }}\n      />\n      <span className=\"absolute inset-0 grid place-items-center text-white mix-blend-difference\">{label}</span>\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {

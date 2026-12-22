@@ -35,5 +35,5 @@ export function CountUp({
     const c = animate(from, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => { if (ref.current) ref.current.textContent = fmt(v); } });
     return () => c.stop();
   }, [inView, to, from, duration, decimals, prefix, suffix, separators]);
-  return <span ref={ref} className={`font-semibold tabular-nums tracking-tight text-[var(--k-fg,#111)] text-6xl ${className}`}>{`${prefix}${from}${suffix}`}</span>;
+  return <span ref={ref} className={`font-semibold tabular-nums tracking-tight text-[var(--twirl-fg,#111)] text-6xl ${className}`}>{`${prefix}${from}${suffix}`}</span>;
 }

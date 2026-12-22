@@ -3,20 +3,20 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { registry, SITE } from "../registry/meta.ts";
 
-const themeCss = readFileSync("registry/kinetic.css", "utf8");
+const themeCss = readFileSync("registry/twirl.css", "utf8");
 const out = (dir) => (mkdirSync(dir, { recursive: true }), dir);
 const pub = out("public/r");
 const pro = out("pro-dist/r");
 
 const theme = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
-  name: "kinetic-theme",
+  name: "twirl-theme",
   type: "registry:file",
-  title: "Kinetic theme",
-  description: "Design tokens and keyframes used by every Kinetic component.",
-  files: [{ path: "styles/kinetic.css", type: "registry:file", target: "styles/kinetic.css", content: themeCss }],
+  title: "Twirl theme",
+  description: "Design tokens and keyframes used by every Twirl component.",
+  files: [{ path: "styles/twirl.css", type: "registry:file", target: "styles/twirl.css", content: themeCss }],
 };
-writeFileSync(`${pub}/kinetic-theme.json`, JSON.stringify(theme, null, 2));
+writeFileSync(`${pub}/twirl-theme.json`, JSON.stringify(theme, null, 2));
 
 let built = 0, skipped = [];
 for (const e of registry) {
@@ -29,8 +29,8 @@ for (const e of registry) {
     title: e.title,
     description: e.description,
     dependencies: e.dependencies,
-    registryDependencies: [`${SITE.url}/r/kinetic-theme.json`],
-    files: [{ path: `components/kinetic/${e.name}.tsx`, type: "registry:component", content: readFileSync(src, "utf8") }],
+    registryDependencies: [`${SITE.url}/r/twirl-theme.json`],
+    files: [{ path: `components/twirl/${e.name}.tsx`, type: "registry:component", content: readFileSync(src, "utf8") }],
     meta: { tier: e.tier, exportName: e.exportName },
   };
   writeFileSync(`${e.tier === "free" ? pub : pro}/${e.name}.json`, JSON.stringify(item, null, 2));
@@ -38,7 +38,7 @@ for (const e of registry) {
 }
 
 writeFileSync(`${pub}/index.json`, JSON.stringify({
-  name: "kinetic-ui",
+  name: "twirl-ui",
   homepage: SITE.url,
   items: registry.map(({ name, title, description, category, tier, dependencies }) => ({ name, title, description, category, tier, dependencies })),
 }, null, 2));

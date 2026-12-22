@@ -1,11 +1,30 @@
 {
-  "name": "kinetic-ui",
+  "name": "twirl-ui",
   "version": "0.1.0",
-  "description": "Add Kinetic UI animated React components to your project.",
+  "description": "Add Twirl UI animated React components to your project.",
   "type": "module",
-  "bin": { "kinetic-ui": "bin/kinetic.mjs" },
-  "files": ["bin"],
-  "engines": { "node": ">=18" },
-  "keywords": ["react", "tailwind", "motion", "components", "ui", "animation", "shadcn"],
-  "license": "MIT"
+  "bin": {
+    "twirl-ui": "bin/twirl.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "tailwind",
+    "motion",
+    "components",
+    "ui",
+    "animation",
+    "shadcn"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JojoAArtI/twirl-ui.git"
+  },
+  "homepage": "https://twirlui.vercel.app"
 }

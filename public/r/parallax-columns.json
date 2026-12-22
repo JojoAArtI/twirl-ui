@@ -8,11 +8,11 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://kinetic-ui.dev/r/kinetic-theme.json"
+    "https://twirlui.vercel.app/r/twirl-theme.json"
   ],
   "files": [
     {
-      "path": "components/kinetic/parallax-columns.tsx",
+      "path": "components/twirl/parallax-columns.tsx",
       "type": "registry:component",
       "content": "\"use client\";\nimport { motion, useScroll, useTransform, type MotionValue } from \"motion/react\";\nimport { useRef, type RefObject } from \"react\";\n\nexport type ParallaxColumnsProps = {\n  images?: string[];\n  columns?: number;\n  /** Max travel in px for the fastest column. */\n  intensity?: number;\n  container?: RefObject<HTMLElement | null>;\n  className?: string;\n};\n\nconst IMGS = Array.from({ length: 16 }, (_, i) => `/demo/${String(i + 1).padStart(2, \"0\")}.webp`);\n\nfunction Col({ imgs, p, dist }: { imgs: string[]; p: MotionValue<number>; dist: number }) {\n  const y = useTransform(p, [0, 1], [0, dist]);\n  return (\n    <motion.div style={{ y }} className=\"flex flex-col gap-3\">\n      {imgs.map((s, i) => <img key={i} src={s} alt=\"\" className=\"aspect-[3/4] w-full rounded-[3px] object-cover\" />)}\n    </motion.div>\n  );\n}\n\nexport function ParallaxColumns({ images = IMGS, columns = 4, intensity = 320, container, className = \"\" }: ParallaxColumnsProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({ target: ref, container, offset: [\"start end\", \"end start\"] });\n  const per = Math.ceil(images.length / columns);\n  return (\n    <div ref={ref} className={`grid h-[900px] gap-3 overflow-hidden px-3 ${className}`} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>\n      {Array.from({ length: columns }, (_, c) => (\n        <div key={c} className={c % 2 ? \"-mt-[40%]\" : \"\"}>\n          <Col imgs={images.slice(c * per, c * per + per)} p={scrollYProgress} dist={(c % 2 ? 1 : -1) * intensity * (0.5 + (c % 3) * 0.3)} />\n        </div>\n      ))}\n    </div>\n  );\n}\n"
     }

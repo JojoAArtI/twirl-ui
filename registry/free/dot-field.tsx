@@ -14,7 +14,7 @@ export type DotFieldProps = {
   className?: string;
 };
 
-export function DotField({ spacing = 22, radius = 1.6, color = "var(--k-fg,#111)", strength = 60, highlight = true, children, className = "" }: DotFieldProps) {
+export function DotField({ spacing = 22, radius = 1.6, color = "var(--twirl-fg,#111)", strength = 60, highlight = true, children, className = "" }: DotFieldProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!, ctx = c.getContext("2d")!;
@@ -23,7 +23,7 @@ export function DotField({ spacing = 22, radius = 1.6, color = "var(--k-fg,#111)
     let dots: { x: number; y: number; ox: number; oy: number; vx: number; vy: number }[] = [];
     const m = { x: -9999, y: -9999 };
     const css = getComputedStyle(c);
-    const fill = css.color, accent = css.getPropertyValue("--k-accent").trim() || "#ff5a1f";
+    const fill = css.color, accent = css.getPropertyValue("--twirl-accent").trim() || "#ff5a1f";
     function size() {
       const dpr = Math.min(devicePixelRatio, 2);
       w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -54,10 +54,10 @@ export function DotField({ spacing = 22, radius = 1.6, color = "var(--k-fg,#111)
     return () => { io.disconnect(); cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener("pointermove", mv); host.removeEventListener("pointerleave", lv); };
   }, [spacing, radius, strength, highlight, color]);
   return (
-    <section className={`relative isolate h-[480px] w-full overflow-hidden bg-[var(--k-bg,#f1eee6)] ${className}`}>
+    <section className={`relative isolate h-[480px] w-full overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
       <canvas ref={ref} aria-hidden className="absolute inset-0 -z-10 h-full w-full" style={{ color }} />
       <div className="pointer-events-none grid h-full place-items-center">
-        {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--k-fg,#111)] md:text-8xl">Push the <span className="font-serif font-normal italic">field</span></h2>}
+        {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--twirl-fg,#111)] md:text-8xl">Push the <span className="font-serif font-normal italic">field</span></h2>}
       </div>
     </section>
   );

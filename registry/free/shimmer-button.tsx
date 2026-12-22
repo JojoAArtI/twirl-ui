@@ -13,9 +13,9 @@ export type ShimmerButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const sizes = { sm: "h-9 px-4 text-sm", md: "h-11 px-6 text-sm", lg: "h-14 px-8 text-base" };
 const variants = {
-  solid: "bg-[var(--k-accent,#ff5a1f)] text-[var(--k-fg)] shadow-[0_0_40px_-10px_var(--k-accent,#ff5a1f)]",
-  outline: "border border-[var(--k-fg)]/15 bg-[var(--k-fg)]/[0.03] text-[var(--k-fg,#111)]",
-  ghost: "bg-transparent text-[var(--k-fg,#111)] hover:bg-[var(--k-fg)]/5",
+  solid: "bg-[var(--twirl-accent,#ff5a1f)] text-[var(--twirl-fg)] shadow-[0_0_40px_-10px_var(--twirl-accent,#ff5a1f)]",
+  outline: "border border-[var(--twirl-fg)]/15 bg-[var(--twirl-fg)]/[0.03] text-[var(--twirl-fg,#111)]",
+  ghost: "bg-transparent text-[var(--twirl-fg,#111)] hover:bg-[var(--twirl-fg)]/5",
 };
 
 export function ShimmerButton({
@@ -30,7 +30,7 @@ export function ShimmerButton({
 }: ShimmerButtonProps) {
   return (
     <button
-      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden font-medium transition-transform duration-300 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--k-accent,#ff5a1f)] ${rounded ? "rounded-full" : "rounded-[var(--k-radius,6px)]"} ${sizes[size]} ${variants[variant]} ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden font-medium transition-transform duration-300 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--twirl-accent,#ff5a1f)] ${rounded ? "rounded-full" : "rounded-[var(--twirl-radius,6px)]"} ${sizes[size]} ${variants[variant]} ${className}`}
       {...props}
     >
       <span
@@ -39,7 +39,7 @@ export function ShimmerButton({
         style={{
           background: `linear-gradient(110deg, transparent 35%, ${shimmer} 50%, transparent 65%)`,
           backgroundSize: "200% 100%",
-          animation: `k-shimmer ${speed}s linear infinite`,
+          animation: `twirl-shimmer ${speed}s linear infinite`,
           mixBlendMode: "overlay",
         }}
       />

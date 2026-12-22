@@ -1,6 +1,6 @@
 {
-  "name": "kinetic-ui",
-  "homepage": "https://kinetic-ui.dev",
+  "name": "twirl-ui",
+  "homepage": "https://twirlui.vercel.app",
   "items": [
     {
       "name": "counter-loader",

@@ -28,7 +28,7 @@ export function RgbSplitImage({ src = "/demo/17.webp", alt = "", amount = 10, id
     </motion.div>
   );
   return (
-    <div onPointerEnter={() => setOn(true)} onPointerLeave={() => setOn(false)} className={`relative isolate aspect-[3/4] w-full max-w-xs overflow-hidden rounded-[var(--k-radius,6px)] bg-black ${className}`}>
+    <div onPointerEnter={() => setOn(true)} onPointerLeave={() => setOn(false)} className={`relative isolate aspect-[3/4] w-full max-w-xs overflow-hidden rounded-[var(--twirl-radius,6px)] bg-black ${className}`}>
       <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
       {layer("screen", amount, "#ff0040")}
       {layer("screen", -amount, "#00e5ff")}

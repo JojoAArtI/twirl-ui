@@ -35,10 +35,10 @@ export function Odometer({ value = 2026, duration = 1.2, auto = true, pad = 4, p
   }, [auto, pad, duration]);
   const digits = String(Math.max(0, Math.round(v))).padStart(pad, "0").split("").map(Number);
   return (
-    <span className={`inline-flex items-baseline text-8xl font-semibold tabular-nums tracking-tighter text-[var(--k-fg,#111)] md:text-[10rem] ${className}`} aria-label={`${prefix}${v}${suffix}`}>
+    <span className={`inline-flex items-baseline text-8xl font-semibold tabular-nums tracking-tighter text-[var(--twirl-fg,#111)] md:text-[10rem] ${className}`} aria-label={`${prefix}${v}${suffix}`}>
       {prefix && <span aria-hidden>{prefix}</span>}
       {digits.map((d, i) => <Digit key={digits.length - i} d={d} duration={duration} delay={(digits.length - i) * 0.06} />)}
-      {suffix && <span aria-hidden className="ml-1 text-[0.4em] text-[var(--k-accent,#ff5a1f)]">{suffix}</span>}
+      {suffix && <span aria-hidden className="ml-1 text-[0.4em] text-[var(--twirl-accent,#ff5a1f)]">{suffix}</span>}
     </span>
   );
 }

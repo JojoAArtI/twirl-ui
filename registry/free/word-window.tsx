@@ -23,7 +23,7 @@ export function WordWindow({ word = "Aurela", at = 3, images = IMGS, interval = 
     return () => clearInterval(t);
   }, [images.length, interval]);
   return (
-    <h2 className={`flex items-center text-7xl font-medium tracking-tight text-[var(--k-fg,#111)] md:text-9xl ${className}`} aria-label={word}>
+    <h2 className={`flex items-center text-7xl font-medium tracking-tight text-[var(--twirl-fg,#111)] md:text-9xl ${className}`} aria-label={word}>
       <span aria-hidden>{word.slice(0, at)}</span>
       <motion.span
         aria-hidden

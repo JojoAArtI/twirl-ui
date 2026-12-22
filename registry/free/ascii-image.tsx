@@ -93,8 +93,8 @@ export function AsciiImage({ image = "/demo/07.webp", columns = 90, charset = " 
     return () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); c.removeEventListener("pointermove", mv); c.removeEventListener("pointerleave", lv); };
   }, [image, columns, charset, color, interactive]);
   return (
-    <section className={`relative h-[560px] w-full overflow-hidden bg-[var(--k-ink,#111)] ${className}`}>
-      <canvas ref={ref} className="absolute inset-0 h-full w-full text-[var(--k-paper,#f1eee6)]" role="img" aria-label="ASCII rendering of a photo" />
+    <section className={`relative h-[560px] w-full overflow-hidden bg-[var(--twirl-ink,#111)] ${className}`}>
+      <canvas ref={ref} className="absolute inset-0 h-full w-full text-[var(--twirl-paper,#f1eee6)]" role="img" aria-label="ASCII rendering of a photo" />
     </section>
   );
 }

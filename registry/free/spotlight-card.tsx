@@ -14,7 +14,7 @@ export type SpotlightCardProps = {
 
 export function SpotlightCard({
   children,
-  color = "var(--k-accent,#ff5a1f)",
+  color = "var(--twirl-accent,#ff5a1f)",
   size = 320,
   borderGlow = true,
   className = "",
@@ -30,7 +30,7 @@ export function SpotlightCard({
     <div
       ref={ref}
       onPointerMove={move}
-      className={`group relative overflow-hidden rounded-[var(--k-radius,6px)] border border-[var(--k-fg)]/[0.08] bg-[var(--k-surface,#e6e2d7)] p-8 ${className}`}
+      className={`group relative overflow-hidden rounded-[var(--twirl-radius,6px)] border border-[var(--twirl-fg)]/[0.08] bg-[var(--twirl-surface,#e6e2d7)] p-8 ${className}`}
     >
       <div
         aria-hidden
@@ -53,9 +53,9 @@ export function SpotlightCard({
       <div className="relative">
         {children ?? (
           <>
-            <div className="mb-4 h-10 w-10 rounded-xl bg-[var(--k-fg)]/5 ring-1 ring-[var(--k-fg)]/10" />
-            <h3 className="text-lg font-semibold text-[var(--k-fg,#111)]">Spotlight card</h3>
-            <p className="mt-2 text-sm text-[var(--k-muted,#8b8b97)]">Move your cursor across. The glow tracks it with zero re-renders.</p>
+            <div className="mb-4 h-10 w-10 rounded-xl bg-[var(--twirl-fg)]/5 ring-1 ring-[var(--twirl-fg)]/10" />
+            <h3 className="text-lg font-semibold text-[var(--twirl-fg,#111)]">Spotlight card</h3>
+            <p className="mt-2 text-sm text-[var(--twirl-muted,#8b8b97)]">Move your cursor across. The glow tracks it with zero re-renders.</p>
           </>
         )}
       </div>
