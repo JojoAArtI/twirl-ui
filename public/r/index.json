@@ -309,6 +309,22 @@
       ]
     },
     {
+      "name": "number-ticker",
+      "title": "Number Ticker",
+      "description": "Odometer digits that roll to the new value, formatted with Intl.NumberFormat.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "blur-text-reveal",
+      "title": "Blur Text Reveal",
+      "description": "Words or letters rise out of a soft blur one after another as they scroll in.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
       "name": "folder-fan",
       "title": "Folder Fan",
       "description": "Tabbed folders. Hover one and its photos spring out in a fan while the rest go quiet.",
@@ -513,6 +529,14 @@
       ]
     },
     {
+      "name": "side-folder",
+      "title": "Side Folder",
+      "description": "Glassy folder on its side. Hover and the pocket swings open as documents slide out.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
       "name": "spotlight-card",
       "title": "Spotlight Card",
       "description": "Cursor-tracking radial glow plus a lit border. Zero re-renders.",
@@ -547,6 +571,70 @@
       "dependencies": [
         "motion"
       ]
+    },
+    {
+      "name": "testimonial-wall",
+      "title": "Testimonial Wall",
+      "description": "Columns of quotes scrolling up and down at different speeds. Hover holds a column.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "team-invite",
+      "title": "Team Invite",
+      "description": "A cursor drags a teammate into an empty slot and the dashed line turns solid.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "logo-cluster",
+      "title": "Logo Cluster",
+      "description": "Logos bounce out of a center disc, then the ring turns slowly.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "frost-cloud",
+      "title": "Frost Cloud",
+      "description": "Frosted cloud with eyes that floats, blinks and follows the pointer. Click it.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "tab-overload",
+      "title": "Tab Overload",
+      "description": "Three overlapping browser windows. The highlight follows the one you hover.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "ghosted-chat",
+      "title": "Ghosted Chat",
+      "description": "Unanswered messages arrive one by one, marked Read. Hover for the reply.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "lead-sourcing",
+      "title": "Lead Sourcing",
+      "description": "A center tile linked to two apps, with a colored shine running along the line.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "enrichment-orbit",
+      "title": "Enrichment Orbit",
+      "description": "Comets circle two rings while data nodes orbit, staying upright.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": []
     },
     {
       "name": "roll-link",
@@ -639,6 +727,14 @@
       "dependencies": [
         "motion"
       ]
+    },
+    {
+      "name": "logo-marquee",
+      "title": "Logo Marquee",
+      "description": "Endless trusted-by strip. Hover eases it to a stop, drag scrubs it with inertia.",
+      "category": "Scroll",
+      "tier": "free",
+      "dependencies": []
     },
     {
       "name": "pill-nav",
@@ -778,6 +874,46 @@
       "name": "segmented-control",
       "title": "Segmented Control",
       "description": "Switch with a sliding indicator whose leading edge runs ahead. Drag it, or use the arrow keys.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "shimmer-loader",
+      "title": "Shimmer Loader",
+      "description": "Thinking label with a light band running through the letters. Ships a synced Skeleton too.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "model-wheel",
+      "title": "Model Wheel",
+      "description": "AI model names on a 3D drum that ticks to the next one. Flick it to spin.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "integration-beam",
+      "title": "Integration Beam",
+      "description": "Tools wired to your product with light pulses running along curved beams. Click a tool to pause it.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "agent-team",
+      "title": "Agent Team",
+      "description": "A prompt types itself, then lines branch out to three agents that pop in with their tools.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "layer-stack",
+      "title": "Layer Stack",
+      "description": "Isometric stack where the chosen entry lifts its layer out in color.",
       "category": "AI",
       "tier": "free",
       "dependencies": []

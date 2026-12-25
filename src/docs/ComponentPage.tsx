@@ -3,6 +3,9 @@ import { aiPrompt, installCmd, registry, shadcnCmd, type Control, type Entry } f
 import { defaults, getComponent, getSource } from "./lib";
 import { Badge, Code, CopyButton, PreviewBoundary, Tabs } from "./ui";
 
+// Illustrations size to their container, so give them a sensible width
+const WIDE = new Set(["integration-beam", "agent-team", "layer-stack", "team-invite", "logo-cluster", "frost-cloud", "tab-overload", "ghosted-chat", "lead-sourcing", "enrichment-orbit", "side-folder", "model-wheel"]);
+
 function ControlInput({ c, value, onChange }: { c: Control; value: unknown; onChange: (v: unknown) => void }) {
   const base = "w-full rounded-md border border-[var(--twirl-border)] bg-transparent px-2 py-1.5 text-sm outline-none focus:border-[var(--twirl-accent)]";
   switch (c.type) {
@@ -72,7 +75,7 @@ export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Ent
       className={`grid place-items-center overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-10 ${height}`}
       style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--twirl-accent) 10%, transparent), transparent 60%), var(--twirl-surface)" }}
     >
-      <div className={`flex w-full justify-center ${entry.name === "spotlight-card" || entry.name === "beam-border" ? "mx-auto max-w-sm" : ""}`}><C {...props} /></div>
+      <div className={`flex w-full justify-center ${entry.name === "spotlight-card" || entry.name === "beam-border" ? "mx-auto max-w-sm" : WIDE.has(entry.name) ? "mx-auto max-w-xl" : ""}`}><C {...props} /></div>
     </div>
   );
 }
