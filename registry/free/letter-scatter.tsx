@@ -19,7 +19,7 @@ export function LetterScatter({ text = "PD7", spread = 0.8, hold = 1.6, classNam
   useEffect(() => { const el = box.current!; const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight })); ro.observe(el); return () => ro.disconnect(); }, []);
   const targets = useMemo(() => Array.from(text).map(() => ({ x: Math.random() - 0.5, y: Math.random() - 0.5 })), [text, spread]);
   return (
-    <section ref={box} className={`relative grid h-[480px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`} aria-label={text}>
+    <section ref={box} className={`relative grid h-[480px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`} aria-label={text}>
       <div className="relative flex gap-2">
         {Array.from(text).map((c, i) => (
           <motion.span

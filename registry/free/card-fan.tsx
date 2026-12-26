@@ -25,7 +25,7 @@ export function CardFan({ images = IMGS, left = "In a future", right = "not too 
   }, [delay, images.length]);
   const mid = (images.length - 1) / 2;
   return (
-    <section onPointerEnter={() => setFanned((f) => !f)} className={`relative grid h-[480px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <section onPointerEnter={() => setFanned((f) => !f)} className={`relative grid h-[480px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       <motion.span className="absolute left-[12%] text-sm text-[var(--twirl-fg,#111)]" animate={{ x: fanned ? -40 : 0, opacity: fanned ? 0 : 1 }}>{left}</motion.span>
       <motion.span className="absolute right-[12%] text-sm text-[var(--twirl-fg,#111)]" animate={{ x: fanned ? 40 : 0, opacity: fanned ? 0 : 1 }}>{right}</motion.span>
       <div className="relative h-[180px] w-[130px]">

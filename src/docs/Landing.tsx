@@ -1,264 +1,223 @@
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { Suspense, useState } from "react";
+import { Suspense, useState, type CSSProperties, type PointerEvent } from "react";
 import { categories, registry, SITE, type Entry } from "../../registry/meta";
-import { WordWindow } from "../../registry/free/word-window";
-import { StripeMarquee } from "../../registry/free/stripe-marquee";
-import { RollLink } from "../../registry/free/roll-link";
+import { GooeyText } from "../../registry/free/gooey-text";
+import { InkHero } from "../../registry/free/ink-hero";
+import { InkDrip } from "../../registry/free/ink-drip";
 import { FillButton } from "../../registry/free/fill-button";
-import { TextReveal } from "../../registry/free/text-reveal";
-import { CountUp } from "../../registry/free/count-up";
 import { defaults, getComponent } from "./lib";
-import { Badge, Code, Lazy, Section } from "./ui";
+import { Badge, Code, CopyButton, Lazy, PreviewBoundary, Section } from "./ui";
 
-const thumb = (e: Entry) => {
-  // Use a demo image that matches the component vibe for the index hover preview.
-  const n = (registry.indexOf(e) % 24) + 1;
-  return `/demo/${String(n).padStart(2, "0")}.webp`;
-};
+const BIG = "text-[clamp(44px,8vw,120px)]";
 
 /** Scaled live render of a component. Mounted only when on screen. */
 function Live({ entry, scale = 0.5, className = "" }: { entry: Entry; scale?: number; className?: string }) {
   const C = getComponent(entry);
   const pct = `${100 / scale}%`;
   return (
-    <Lazy className={`relative overflow-hidden bg-[var(--twirl-surface)] ${className}`} fallback={<div className="h-full w-full" />}>
+    <Lazy className={`relative overflow-hidden bg-[var(--twirl-surface)] ${className}`}>
       {C ? (
-        <div className="pointer-events-none absolute left-0 top-0 grid origin-top-left place-items-center" style={{ width: pct, height: pct, transform: `scale(${scale})` }}>
-          <div className={entry.frame === "center" ? "" : "w-full"}><Suspense fallback={null}><C {...defaults(entry)} /></Suspense></div>
+        <div inert className="pointer-events-none absolute left-0 top-0 grid origin-top-left place-items-center" style={{ width: pct, height: pct, transform: `scale(${scale})` }}>
+          <div className={entry.frame === "center" ? "" : "w-full"}><PreviewBoundary><Suspense fallback={null}><C {...defaults(entry)} /></Suspense></PreviewBoundary></div>
         </div>
       ) : (
-        <img src={thumb(entry)} alt="" className="h-full w-full object-cover" />
+        // Pro sources are not in the public build, so show a painting instead.
+        <img src={`/demo/${String((registry.indexOf(entry) % 24) + 1).padStart(2, "0")}.webp`} alt="" className="h-full w-full object-cover" />
       )}
     </Lazy>
   );
 }
 
-const SHOWCASE = ["curtain-preloader", "grid-dive", "folder-fan", "cursor-reveal", "text-vortex", "curtain-transition", "counter-loader", "ribbon-carousel"];
+/** Live preview that floats beside the cursor while a row is hovered. */
+function useFloatingPreview() {
+  const [hover, setHover] = useState<Entry | null>(null);
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 250, damping: 25 }), sy = useSpring(y, { stiffness: 250, damping: 25 });
+  const onPointerMove = (e: PointerEvent) => {
+    x.set(Math.min(e.clientX + 24, innerWidth - 340));
+    y.set(Math.min(Math.max(e.clientY - 110, 80), innerHeight - 230));
+  };
+  const node = (
+    <AnimatePresence>
+      {hover && (
+        <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[210px] w-[316px] overflow-hidden rounded-[var(--twirl-radius)] shadow-2xl ring-1 ring-[var(--twirl-border)] md:block" style={{ x: sx, y: sy }} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}>
+          <Live key={hover.name} entry={hover} scale={0.4} className="h-full w-full" />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+  return { setHover, onPointerMove, node };
+}
+
+// Free components only: the public build has no pro sources to run.
+const SHOWCASE = ["card-fan", "ascii-image", "agent-team", "blur-morph-slideshow", "letter-scatter", "integration-beam", "dot-field", "image-compare"];
 
 function Showcase() {
-  const items = SHOWCASE.map((n) => registry.find((e) => e.name === n)!).filter(Boolean);
+  const items = registry.filter((e) => SHOWCASE.includes(e.name)).sort((a, b) => SHOWCASE.indexOf(a.name) - SHOWCASE.indexOf(b.name));
   const [i, setI] = useState(0);
   const e = items[i];
-  const C = getComponent(e);
+  const C = getComponent(e)!;
   return (
-    <div className="grid gap-px overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-border)] lg:grid-cols-[280px_1fr]">
-      <ol className="bg-[var(--twirl-bg)]">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12">
+      <ul className="flex gap-x-5 gap-y-1 overflow-x-auto pb-2 lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0">
         {items.map((it, k) => (
-          <li key={it.name}>
-            <button onClick={() => setI(k)} className={`flex w-full items-baseline gap-4 border-b border-[var(--twirl-border)] px-5 py-4 text-left transition ${k === i ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "hover:bg-[var(--twirl-surface)]"}`}>
-              <span className="font-mono text-[11px] opacity-60">0{k + 1}</span>
-              <span className="text-xl font-medium tracking-tight">{it.title}</span>
-              {it.tier === "pro" && <span className="label ml-auto !text-[9px] text-[var(--twirl-accent)]">Pro</span>}
-            </button>
+          <li key={it.name} className="shrink-0">
+            <button aria-pressed={k === i} onClick={() => setI(k)} className={`text-left text-2xl font-extrabold tracking-[-0.03em] transition-[color,translate] duration-300 lg:text-[34px] lg:leading-[1.25] ${k === i ? "text-[var(--twirl-fg)] lg:translate-x-3" : "text-[var(--twirl-muted)]/70 hover:text-[var(--twirl-fg)]"}`}>{it.title}</button>
           </li>
         ))}
-        <a href={`#/c/${e.name}`} className="label flex items-center justify-between px-5 py-4 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]">Open & customize <span>→</span></a>
-      </ol>
-      <div className="relative min-h-[560px] bg-[var(--twirl-bg)]">
-        <AnimatePresence mode="wait">
-          <motion.div key={e.name} className="absolute inset-0 flex items-center" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
-            {C ? <Suspense fallback={null}><C {...defaults(e)} loop /></Suspense> : <img src={thumb(e)} alt="" className="h-full w-full object-cover" />}
-          </motion.div>
-        </AnimatePresence>
+      </ul>
+      <div className="min-w-0">
+        <div className="relative h-[440px] overflow-hidden rounded-[calc(var(--twirl-radius)*1.75)] bg-[var(--twirl-surface)] md:h-[600px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={e.name} className="absolute inset-0 grid place-items-center overflow-hidden" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+              <div style={{ "--twirl-bg": "var(--twirl-surface)" } as CSSProperties} className={e.frame === "center" ? "w-full max-w-xl px-6 [&>*]:mx-auto" : "w-full"}><PreviewBoundary><Suspense fallback={null}><C {...defaults(e)} /></Suspense></PreviewBoundary></div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <p className="max-w-xl text-[var(--twirl-muted)]">{e.description}</p>
+          <a href={`#/c/${e.name}`} className="font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Customize it</a>
+        </div>
       </div>
     </div>
   );
 }
 
+// The most visual free component in each category.
+const FACE = ["hello-loader", "ascii-image", "letter-scatter", "card-fan", "marquee", "rgb-split-image", "spotlight-card", "fill-button", "clip-reveal-image", "pill-nav", "dot-field", "agent-team"];
+
+function Categories() {
+  const { setHover, onPointerMove, node } = useFloatingPreview();
+  return (
+    <div onPointerMove={onPointerMove} onPointerLeave={() => setHover(null)}>
+      <ul className="text-center">
+        {categories.map((cat) => {
+          const all = registry.filter((e) => e.category === cat);
+          const first = all.find((e) => FACE.includes(e.name)) ?? all[0];
+          return (
+            <li key={cat}>
+              <a href={`#/c/${first.name}`} onPointerEnter={() => setHover(first)} className="group inline-flex items-start justify-center">
+                <GooeyText as="p" trigger="scrub" text={cat} className={`${BIG} !leading-[1.04] transition-colors duration-300 group-hover:text-[var(--twirl-accent)]`} />
+                <span className="ml-2 mt-[0.6em] text-sm font-semibold text-[var(--twirl-muted)]">{all.length}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      {node}
+    </div>
+  );
+}
+
+const PEEK = 14;
+const byNew = [...registry].sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
+
 function IndexList() {
   const [filter, setFilter] = useState<string>("All");
-  const [hover, setHover] = useState<Entry | null>(null);
-  const x = useMotionValue(0), y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 250, damping: 25 }), sy = useSpring(y, { stiffness: 250, damping: 25 });
-  const shown = registry.filter((e) => filter === "All" || e.category === filter || (filter === "Free" && e.tier === "free") || (filter === "Pro" && e.tier === "pro"));
+  const [all, setAll] = useState(false);
+  const { setHover, onPointerMove, node } = useFloatingPreview();
+  const shown = byNew.filter((e) => filter === "All" || e.category === filter || (filter === "New" && e.isNew) || filter.toLowerCase() === e.tier);
+  const rows = all ? shown : shown.slice(0, PEEK);
   return (
-    <div onPointerMove={(ev) => { x.set(ev.clientX + 24); y.set(ev.clientY - 120); }}>
+    <div onPointerMove={onPointerMove}>
       <div className="flex flex-wrap gap-2">
-        {["All", "Free", "Pro", ...categories].map((c) => (
-          <button key={c} onClick={() => setFilter(c)} className={`label rounded-full border px-3 py-1.5 transition ${filter === c ? "border-[var(--twirl-fg)] bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "border-[var(--twirl-border)] text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
-            {c}
-          </button>
+        {["All", "New", "Free", "Pro", ...categories].map((c) => (
+          <button key={c} aria-pressed={filter === c} onClick={() => { setFilter(c); setAll(false); }} className={`label rounded-full px-4 py-2 transition ${filter === c ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "bg-[var(--twirl-surface)] hover:bg-[var(--twirl-border)]"}`}>{c}</button>
         ))}
       </div>
-      <ul className="mt-8 border-t border-[var(--twirl-border)]" onPointerLeave={() => setHover(null)}>
-        {shown.map((e) => (
+      <ul className="mt-8" onPointerLeave={() => setHover(null)}>
+        {rows.map((e) => (
           <li key={e.name}>
-            <a href={`#/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[48px_1fr_auto] items-baseline gap-4 border-b border-[var(--twirl-border)] py-4 transition-colors md:grid-cols-[64px_1fr_180px_120px]">
-              <span className="font-mono text-xs text-[var(--twirl-muted)]">{String(registry.indexOf(e) + 1).padStart(2, "0")}</span>
-              <span className="text-2xl font-medium tracking-tight transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 md:text-4xl">
-                {e.title}
-                {e.isNew && <sup className="label ml-2 !text-[9px] text-[var(--twirl-accent-3)]">New</sup>}
-              </span>
+            <a href={`#/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[var(--twirl-border)] py-3.5 md:grid-cols-[1fr_180px_70px]">
+              <span className="text-2xl font-extrabold tracking-[-0.03em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 md:text-4xl">{e.title}</span>
               <span className="label hidden text-[var(--twirl-muted)] md:block">{e.category}</span>
               <span className="justify-self-end"><Badge tier={e.tier} /></span>
             </a>
           </li>
         ))}
       </ul>
-      <AnimatePresence>
-        {hover && (
-          <motion.div
-            className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[200px] w-[300px] overflow-hidden rounded-[var(--twirl-radius)] shadow-2xl md:block"
-            style={{ x: sx, y: sy }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-          >
-            <Live key={hover.name} entry={hover} scale={0.375} className="h-full w-full" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!all && shown.length > PEEK && (
+        <div className="mt-10 text-center"><FillButton variant="solid" size="lg" onClick={() => setAll(true)}>Show all {shown.length}</FillButton></div>
+      )}
+      {node}
     </div>
   );
 }
 
+const card = "rounded-[calc(var(--twirl-radius)*1.75)]";
+
 export function Landing() {
   const free = registry.filter((e) => e.tier === "free").length;
-  const pro = registry.length - free;
-  const fresh = registry.filter((e) => e.isNew).slice(0, 6);
+  const install = `npx ${SITE.cli}@latest add gooey-text`;
+  const request = `${SITE.github}/issues/new?title=${encodeURIComponent("Pro access")}`;
 
   return (
     <>
-      {/* Hero */}
-      <Section className="pb-10 pt-12 md:pt-20">
-        <div className="label flex flex-wrap justify-between gap-2 text-[var(--twirl-muted)]">
-          <span>Vol. 02 — Motion components for React</span>
-          <span>{registry.length} components · {free} free · {pro} pro</span>
-        </div>
-        <div className="mt-8 font-semibold leading-[0.82] tracking-[-0.06em]" style={{ fontSize: "clamp(72px, 17vw, 260px)" }}>
-          <span className="flex flex-wrap items-center">
-            <WordWindow word="Twirl" at={3} windowWidth={1.2} className="!text-[1em] !font-semibold !tracking-[-0.06em]" />
-          </span>
-          <span className="font-serif font-normal italic tracking-[-0.03em] text-[var(--twirl-accent)]">interfaces</span>
-        </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <p className="max-w-xl text-lg leading-relaxed text-[var(--twirl-muted)]">
-            Preloaders, image intros, animated type, galleries and scroll scenes, built like a studio site and packaged like a library. Copy the code, run one npx command, or paste a prompt into your AI editor.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={`#/c/${registry[0].name}`}><FillButton variant="solid" size="lg">Browse the index</FillButton></a>
-            <a href={SITE.github} target="_blank" rel="noreferrer"><FillButton size="lg">Star on GitHub</FillButton></a>
+      <section className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-6 pb-16 text-center">
+        <InkHero as="h1" text={"Interfaces\nthat melt"} className="text-[clamp(62px,16.5vw,250px)]" />
+        <p className="mt-4 max-w-xl text-balance text-lg leading-relaxed text-[var(--twirl-muted)] md:text-xl">
+          {registry.length} animated React components. Copy the code, run one command, or hand the prompt to your AI editor.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <FillButton variant="solid" size="lg" onClick={() => { location.hash = "#/c/ink-hero"; }}>Browse components</FillButton>
+          <div className="flex h-16 items-center gap-3 rounded-full bg-[var(--twirl-surface)] pl-6 pr-3 font-mono text-[13px]">
+            <span className="hidden sm:inline">{install}</span><span className="sm:hidden">npx {SITE.cli}@latest</span>
+            <CopyButton text={install} className="!border-0 bg-[var(--twirl-bg)]" />
           </div>
         </div>
-        <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[var(--twirl-border)] px-4 py-2 font-mono text-sm">
-          <span className="text-[var(--twirl-accent)]">$</span> npx {SITE.cli}@latest add curtain-preloader
-        </div>
+      </section>
+
+      <InkDrip src="/art/concert.webp" alt="Baroque painting of musicians crowded around a table, singing and playing lutes" />
+
+      <Section className="py-[18vh]">
+        <GooeyText as="p" trigger="scrub" className="max-w-[18em] text-[clamp(30px,5vw,76px)]" text="Text that condenses like ink. Photos that fan out like cards. Agents that show their work. Each one is a single file, and it is yours the second you copy it." />
       </Section>
 
-      <StripeMarquee text="Twirl" rows={3} tilt={-3} className="!h-[340px]" />
+      <Section className="pb-[18vh]"><Showcase /></Section>
 
-      {/* Showcase */}
-      <Section className="py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-3xl text-5xl font-semibold leading-[0.95] tracking-tighter md:text-7xl">
-            Intros that make people <span className="font-serif font-normal italic">stop scrolling.</span>
-          </h2>
-          <p className="label text-[var(--twirl-muted)]">(01) Showcase — live, not video</p>
-        </div>
-        <Showcase />
-      </Section>
-
-      {/* Stats */}
-      <Section className="grid gap-px border-y border-[var(--twirl-border)] bg-[var(--twirl-border)] !px-0 sm:grid-cols-3">
-        {[
-          { to: registry.length, label: "Components", suffix: "" },
-          { to: registry.reduce((n, e) => n + e.controls.length, 0), label: "Live controls", suffix: "+" },
-          { to: 0, label: "Runtime deps besides Motion", suffix: "" },
-        ].map((s) => (
-          <div key={s.label} className="bg-[var(--twirl-bg)] px-6 py-10">
-            <p className="text-7xl font-semibold tracking-tighter md:text-8xl"><CountUp to={s.to} suffix={s.suffix} /></p>
-            <p className="label mt-2 text-[var(--twirl-muted)]">{s.label}</p>
+      <InkDrip src="/art/night.webp" alt="Painting of a columned house among trees at night" className="[&_img]:brightness-75">
+        <div className="mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-10 md:pb-16">
+          <GooeyText text="One command. Your code." className={`${BIG} max-w-[9em] !text-[var(--twirl-paper)]`} />
+          <div className="mt-8 grid gap-3 lg:grid-cols-2">
+            <Code lang="bash" code={`npx ${SITE.cli}@latest add gooey-text card-fan`} />
+            <Code lang="bash" code={`npx shadcn@latest add ${SITE.url}/r/gooey-text.json`} />
           </div>
-        ))}
-      </Section>
+        </div>
+      </InkDrip>
 
-      {/* New */}
-      <Section className="py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-5xl font-semibold tracking-tighter md:text-7xl">Fresh <span className="font-serif font-normal italic">drops</span></h2>
-          <p className="label text-[var(--twirl-muted)]">(02) New this volume</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {fresh.map((e) => (
-            <a key={e.name} href={`#/c/${e.name}`} className="group block">
-              <Live entry={e} scale={0.5} className="aspect-[4/3] rounded-[var(--twirl-radius)] transition duration-500 group-hover:rounded-[calc(var(--twirl-radius)*4)]" />
-              <div className="mt-3 flex items-baseline justify-between">
-                <p className="text-xl font-medium tracking-tight">{e.title}</p>
-                <Badge tier={e.tier} />
-              </div>
-              <p className="mt-1 text-sm text-[var(--twirl-muted)]">{e.description}</p>
-            </a>
-          ))}
-        </div>
-      </Section>
+      <Section className="py-[16vh]"><Categories /></Section>
 
-      {/* Index */}
-      <Section className="py-24" id="index">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-5xl font-semibold tracking-tighter md:text-7xl">The <span className="font-serif font-normal italic">index</span></h2>
-          <p className="label text-[var(--twirl-muted)]">(03) Hover a row for a live preview</p>
-        </div>
+      <Section className="scroll-mt-24 pb-[16vh]" id="index">
+        <GooeyText text="All of it" className={`mb-10 ${BIG}`} />
         <IndexList />
       </Section>
 
-      {/* Install */}
-      <section className="bg-[var(--twirl-ink)] py-24 text-[var(--twirl-paper)]">
-        <Section className="grid gap-12 lg:grid-cols-2">
-          <div className="min-w-0">
-            <p className="label text-[var(--twirl-paper)]/50">(04) Three ways in</p>
-            <TextReveal text="Install it your way." effect="rise" className="mt-4 !text-left text-5xl font-semibold tracking-tighter !text-[var(--twirl-paper)] md:text-7xl" />
-            <ol className="mt-10 space-y-6">
-              {[
-                ["CLI", "Our zero-dependency CLI copies the file, the theme and installs what is missing."],
-                ["shadcn", "Every free component is a shadcn registry item. Works with your existing setup."],
-                ["Copy prompt", "One click gives your AI editor everything: install, props, theme, a11y rules."],
-              ].map(([t, d], k) => (
-                <li key={t} className="grid grid-cols-[40px_1fr] gap-4 border-t border-white/15 pt-4">
-                  <span className="font-mono text-xs text-white/50">0{k + 1}</span>
-                  <div><p className="text-xl font-medium">{t}</p><p className="mt-1 text-sm text-white/60">{d}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="min-w-0 space-y-3 self-end">
-            <Code lang="bash" code={`# set up the theme once\nnpx ${SITE.cli}@latest init\n\n# add components\nnpx ${SITE.cli}@latest add hello-loader word-window card-fan`} />
-            <Code lang="bash" code={`npx shadcn@latest add ${SITE.url}/r/hello-loader.json`} />
-            <Code lang="bash" code={`# pro components\nexport TWIRL_LICENSE=your-key\nnpx ${SITE.cli}@latest add curtain-preloader folder-fan`} />
-          </div>
-        </Section>
-      </section>
-
-      {/* Pricing */}
-      <Section className="py-24" id="pricing">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-5xl font-semibold tracking-tighter md:text-7xl">Pay once. <span className="font-serif font-normal italic">Ship forever.</span></h2>
-          <p className="label text-[var(--twirl-muted)]">(05) Pricing</p>
-        </div>
-        <div className="grid gap-px overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-border)] md:grid-cols-3">
+      <Section className="scroll-mt-24 pb-[16vh]" id="pricing">
+        <GooeyText text="Pay once." className={BIG} />
+        <GooeyText as="p" text="Ship forever." delay={0.2} className={`mb-12 ${BIG}`} />
+        <div className="grid gap-4 md:grid-cols-3">
           {[
-            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI + shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", hi: false },
-            { name: "Pro", price: "$49", note: "one-time, 1 developer", items: [`All ${registry.length} components`, "Every future drop", "Private CLI access", "Unlimited projects"], cta: "Get Pro", hi: true },
-            { name: "Team", price: "$149", note: "one-time, up to 10 devs", items: ["Everything in Pro", "Shared license key", "Priority requests", "Invoice billing"], cta: "Get Team", hi: false },
+            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI and shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", href: "#/c/ink-hero", hi: false },
+            { name: "Pro", price: "$49", note: "One-time, 1 developer", items: [`All ${registry.length} components`, "Every future drop", "Private CLI access", "Unlimited projects"], cta: "Request access", href: request, hi: true },
+            { name: "Team", price: "$149", note: "One-time, up to 10 developers", items: ["Everything in Pro", "Shared license key", "Priority requests", "Invoice billing"], cta: "Request access", href: request, hi: false },
           ].map((p) => (
-            <div key={p.name} className={`flex flex-col p-8 ${p.hi ? "bg-[var(--twirl-accent)] text-[var(--twirl-ink)]" : "bg-[var(--twirl-bg)]"}`}>
-              <p className="label">{p.name}</p>
-              <p className="mt-6 text-7xl font-semibold tracking-tighter">{p.price}</p>
-              <p className={`mt-1 text-sm ${p.hi ? "opacity-70" : "text-[var(--twirl-muted)]"}`}>{p.note}</p>
-              <ul className="mt-8 flex-1 space-y-2 text-sm">
-                {p.items.map((it) => <li key={it} className={`border-t pt-2 ${p.hi ? "border-black/15" : "border-[var(--twirl-border)]"}`}>{it}</li>)}
-              </ul>
-              {/* shortcut: no checkout wired yet, hook up Lemon Squeezy / Stripe before launch */}
-              <button className={`mt-8 rounded-full py-3 text-sm font-medium transition ${p.hi ? "bg-[var(--twirl-ink)] text-[var(--twirl-paper)] hover:opacity-90" : "border border-[var(--twirl-fg)] hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]"}`}>{p.cta}</button>
+            <div key={p.name} className={`flex flex-col p-8 ${card} ${p.hi ? "bg-[var(--twirl-accent)] text-[var(--twirl-ink)]" : "bg-[var(--twirl-surface)]"}`}>
+              <h3 className="text-2xl font-extrabold tracking-[-0.03em]">{p.name}</h3>
+              <p className="mt-6 text-7xl font-extrabold tracking-[-0.04em]">{p.price}</p>
+              <p className={`mt-1 ${p.hi ? "" : "text-[var(--twirl-muted)]"}`}>{p.note}</p>
+              <ul className="mt-8 flex-1 space-y-2">{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              {/* shortcut: requests go to GitHub issues, swap for a checkout link once payments are live */}
+              <a href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={`mt-8 rounded-full py-4 text-center font-semibold transition hover:opacity-85 ${p.hi ? "bg-[var(--twirl-ink)] text-[var(--twirl-paper)]" : "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]"}`}>{p.cta}</a>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* Outro */}
-      <Section className="flex flex-col items-start gap-6 border-t border-[var(--twirl-border)] py-24">
-        <p className="label text-[var(--twirl-muted)]">Got an idea for a component?</p>
-        <RollLink href={SITE.github} size="xl">Let's make it move →</RollLink>
-      </Section>
+      <InkDrip src="/art/parasol.webp" alt="Monet's painting of a woman with a green parasol and a boy on a windy hill" />
+      <section className="flex min-h-[80svh] flex-col items-center justify-center overflow-hidden px-6 text-center">
+        <InkHero text={"Now make\nit move"} className="text-[clamp(56px,13vw,200px)]" />
+        <a href={SITE.github} target="_blank" rel="noreferrer" className="mt-6 text-lg font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Star it on GitHub</a>
+      </section>
     </>
   );
 }

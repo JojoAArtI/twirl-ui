@@ -1,6 +1,6 @@
 # Twirl UI
 
-76 animated React components: preloaders, image intros, animated type, galleries, hover and scroll scenes.
+103 animated React components: liquid type, preloaders, image intros, galleries, scroll scenes and AI agent UI.
 Copy and paste them, install them with `npx`, or hand an AI tool a ready-made prompt.
 
 Built with React, Tailwind CSS and [Motion](https://motion.dev). Every component is a single file you own.
@@ -31,25 +31,26 @@ Every component reads the same CSS variables, with fallbacks built in. Change th
 
 ```css
 :root {
-  --twirl-bg: #f1eee6;      /* paper */
-  --twirl-surface: #e6e2d7;
-  --twirl-fg: #111110;      /* ink */
-  --twirl-ink: #111110;
-  --twirl-paper: #f1eee6;
+  --twirl-bg: #f6f6f6;      /* page */
+  --twirl-surface: #ebebeb;
+  --twirl-fg: #1a1a1a;      /* ink */
+  --twirl-muted: #666666;
+  --twirl-ink: #1a1a1a;     /* always dark */
+  --twirl-paper: #f6f6f6;   /* always light */
   --twirl-accent: #ff5a1f;
   --twirl-accent-2: #2440ff;
   --twirl-accent-3: #1f7a52;
-  --twirl-radius: 6px;
+  --twirl-radius: 16px;
 }
 ```
 
 Light by default. Add `class="dark"` to `<html>` for the dark palette.
 
-Demo images point at `/demo/*.webp`. Pass your own through the `images` / `src` props, or copy `public/demo` while you prototype.
+Demo images load from the docs site so every component works right after install. Pass your own through the `images` / `src` props before you ship.
 
 Light by default. Add `class="dark"` to `<html>` for the dark palette.
 
-Demo images point at `/demo/*.webp`. Pass your own through the `images` / `src` props, or copy `public/demo` while you prototype.
+Demo images load from the docs site so every component works right after install. Pass your own through the `images` / `src` props before you ship.
 
 ## Accessibility
 
@@ -85,6 +86,7 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Orbit Hero | Heroes | Pro |
 | Halftone Image | Heroes | Pro |
 | ASCII Image | Heroes | Free |
+| Ink Hero | Heroes | Free |
 | Word Window | Text | Free |
 | Text Vortex | Text | Pro |
 | Photo Stack Word | Text | Pro |
@@ -101,6 +103,9 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Type Cycle | Text | Free |
 | Proximity Type | Text | Pro |
 | Block Reveal Text | Text | Free |
+| Number Ticker | Text | Free |
+| Blur Text Reveal | Text | Free |
+| Gooey Text | Text | Free |
 | Folder Fan | Galleries | Pro |
 | Image Ring | Galleries | Pro |
 | Ribbon Carousel | Galleries | Pro |
@@ -122,10 +127,19 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Cursor Reveal | Hover | Pro |
 | RGB Split Image | Hover | Free |
 | Sticker Trail | Hover | Free |
+| Side Folder | Hover | Free |
 | Spotlight Card | Cards | Free |
 | Tilt Card | Cards | Pro |
 | Beam Border | Cards | Pro |
 | Paper Fold | Cards | Pro |
+| Testimonial Wall | Cards | Free |
+| Team Invite | Cards | Free |
+| Logo Cluster | Cards | Free |
+| Frost Cloud | Cards | Free |
+| Tab Overload | Cards | Free |
+| Ghosted Chat | Cards | Free |
+| Lead Sourcing | Cards | Free |
+| Enrichment Orbit | Cards | Free |
 | Roll Link | Buttons | Free |
 | Fill Button | Buttons | Free |
 | Magnetic Button | Buttons | Free |
@@ -136,6 +150,8 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Clip Reveal Image | Scroll | Free |
 | Scroll Highlight Text | Scroll | Free |
 | Orbit Cards | Scroll | Pro |
+| Logo Marquee | Scroll | Free |
+| Ink Drip | Scroll | Free |
 | Pill Nav | Interface | Free |
 | Toast Stack | Interface | Pro |
 | Flip Countdown | Interface | Pro |
@@ -145,6 +161,18 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Push Menu | Navigation | Pro |
 | Grid Background | Backgrounds | Free |
 | Dot Field | Backgrounds | Free |
+| Thinking Loader | AI | Free |
+| Decision Inbox | AI | Free |
+| Progress Tracker | AI | Free |
+| Notification Stack | AI | Free |
+| Reaction Bar | AI | Free |
+| Tool Call Card | AI | Free |
+| Segmented Control | AI | Free |
+| Shimmer Loader | AI | Free |
+| Model Wheel | AI | Free |
+| Integration Beam | AI | Free |
+| Agent Team | AI | Free |
+| Layer Stack | AI | Free |
 
 Each one has live controls, a code view, a usage snippet that updates as you tweak, and a **Copy prompt** button on the docs site.
 

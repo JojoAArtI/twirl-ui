@@ -30,7 +30,7 @@ export function GridBackground({
   }[pattern];
   const mask = "radial-gradient(ellipse at center, #000 30%, transparent 75%)";
   return (
-    <div className={`relative isolate flex min-h-[360px] w-full items-center justify-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <div className={`relative isolate flex min-h-[360px] w-full items-center justify-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       <div
         aria-hidden
         className="absolute inset-0 -z-10"

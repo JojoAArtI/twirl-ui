@@ -34,7 +34,7 @@ export function StickerTrail({ images = IMGS, threshold = 100, size = 120, overs
     last.current = p;
   }
   return (
-    <section onPointerMove={move} onPointerLeave={() => (last.current = null)} className={`relative grid h-[560px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <section onPointerMove={move} onPointerLeave={() => (last.current = null)} className={`relative grid h-[560px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       <h2 className="pointer-events-none select-none text-center font-serif text-6xl italic tracking-tight text-[var(--twirl-fg,#111)] md:text-8xl">{title}</h2>
       {drops.map((d) => (
         <motion.img

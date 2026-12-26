@@ -31,7 +31,3 @@ export function find(name: string) {
 export async function copy(text: string) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
-
-export function useHashRoute() {
-  return location.hash.replace(/^#\/?/, "");
-}

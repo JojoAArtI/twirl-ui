@@ -22,6 +22,8 @@ let built = 0, skipped = [];
 for (const e of registry) {
   const src = `registry/${e.tier}/${e.name}.tsx`;
   if (!existsSync(src)) { skipped.push(e.name); continue; }
+  // Demo images live on the docs site; absolute URLs keep defaults working in other projects.
+  const content = readFileSync(src, "utf8").replace(/(["'`])\/demo\//g, `$1${SITE.url}/demo/`);
   const item = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: e.name,
@@ -30,7 +32,7 @@ for (const e of registry) {
     description: e.description,
     dependencies: e.dependencies,
     registryDependencies: [`${SITE.url}/r/twirl-theme.json`],
-    files: [{ path: `components/twirl/${e.name}.tsx`, type: "registry:component", content: readFileSync(src, "utf8") }],
+    files: [{ path: `components/twirl/${e.name}.tsx`, type: "registry:component", content }],
     meta: { tier: e.tier, exportName: e.exportName },
   };
   writeFileSync(`${e.tier === "free" ? pub : pro}/${e.name}.json`, JSON.stringify(item, null, 2));

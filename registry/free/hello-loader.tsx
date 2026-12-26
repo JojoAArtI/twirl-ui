@@ -41,7 +41,7 @@ export function HelloLoader({
   }, [done, loop]);
 
   return (
-    <section className={`relative isolate h-[560px] w-full overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <section className={`relative isolate h-[560px] w-full overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       <div className="grid h-full place-items-center">
         {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--twirl-fg,#111)] md:text-8xl">Welcome in.</h2>}
       </div>
@@ -53,8 +53,8 @@ export function HelloLoader({
             initial={{ y: 0 }}
             exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.2 } }}
           >
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 text-4xl font-medium text-[var(--twirl-paper,#f1eee6)] md:text-6xl">
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-paper,#f1eee6)]" />
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 text-4xl font-medium text-[var(--twirl-paper,#f6f6f6)] md:text-6xl">
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-paper,#f6f6f6)]" />
               {words[i]}
             </motion.p>
             {curve && (

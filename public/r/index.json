@@ -157,6 +157,16 @@
       "dependencies": []
     },
     {
+      "name": "ink-hero",
+      "title": "Ink Hero",
+      "description": "A liquid headline. A droplet chases the cursor, fuses with the letters and bleeds color into them. Click to splash.",
+      "category": "Heroes",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "word-window",
       "title": "Word Window",
       "description": "A window opens inside a word and flips through photos.",
@@ -323,6 +333,16 @@
       "category": "Text",
       "tier": "free",
       "dependencies": []
+    },
+    {
+      "name": "gooey-text",
+      "title": "Gooey Text",
+      "description": "Words condense out of a blur into solid ink. Play it on view, on mount, or scrub it with the scroll.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "folder-fan",
@@ -735,6 +755,16 @@
       "category": "Scroll",
       "tier": "free",
       "dependencies": []
+    },
+    {
+      "name": "ink-drip",
+      "title": "Ink Drip",
+      "description": "The section above melts over an image. Drips stretch as you scroll and fuse where they meet.",
+      "category": "Scroll",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "pill-nav",

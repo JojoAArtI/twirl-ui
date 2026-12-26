@@ -54,7 +54,7 @@ export function DotField({ spacing = 22, radius = 1.6, color = "var(--twirl-fg,#
     return () => { io.disconnect(); cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener("pointermove", mv); host.removeEventListener("pointerleave", lv); };
   }, [spacing, radius, strength, highlight, color]);
   return (
-    <section className={`relative isolate h-[480px] w-full overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <section className={`relative isolate h-[480px] w-full overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       <canvas ref={ref} aria-hidden className="absolute inset-0 -z-10 h-full w-full" style={{ color }} />
       <div className="pointer-events-none grid h-full place-items-center">
         {children ?? <h2 className="text-6xl font-semibold tracking-tighter text-[var(--twirl-fg,#111)] md:text-8xl">Push the <span className="font-serif font-normal italic">field</span></h2>}

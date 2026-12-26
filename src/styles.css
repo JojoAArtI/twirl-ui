@@ -19,7 +19,8 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-.label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.label { font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+* { scrollbar-width: thin; scrollbar-color: var(--twirl-border) transparent; }
 
 /* sugar-high code colors (code blocks are always dark) */
 .sh { --sh-class:#ffb38a; --sh-identifier:#efece4; --sh-sign:#8a857a; --sh-property:#9fb0ff; --sh-entity:#ff8a5c; --sh-jsxliterals:#efece4; --sh-string:#8fd6a8; --sh-keyword:#ff5a1f; --sh-comment:#5c5850; }

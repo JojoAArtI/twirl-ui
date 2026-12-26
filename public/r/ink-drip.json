@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-drip",
+  "type": "registry:component",
+  "title": "Ink Drip",
+  "description": "The section above melts over an image. Drips stretch as you scroll and fuse where they meet.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/ink-drip.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from \"motion/react\";\nimport { useId, useRef, type RefObject } from \"react\";\n\nexport type InkDripProps = {\n  /** Image the ink runs over. */\n  src?: string;\n  alt?: string;\n  /** Ink color. Match it to the section above. */\n  color?: string;\n  /** Number of drips across the width. */\n  drips?: number;\n  /** Longest drip in px. */\n  length?: number;\n  /** Any CSS height. */\n  height?: string;\n  /** Scroll container, for use inside an overflow element. */\n  container?: RefObject<HTMLElement | null>;\n  className?: string;\n  children?: React.ReactNode;\n};\n\n// Fixed pseudo-random so server and client agree.\nconst rand = (n: number) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };\n\nfunction Drip({ i, count, length, progress, color }: { i: number; count: number; length: number; progress: MotionValue<number>; color: string }) {\n  const w = 100 / count;\n  const reach = length * (0.15 + 0.85 * rand(i + 1));\n  const y = useTransform(progress, [0, 1], [-length, -length + reach]);\n  return <motion.span className=\"absolute top-10 rounded-full\" style={{ y, left: `${i * w + w * 0.12 * rand(i + 40)}%`, width: `${w * (0.55 + 0.35 * rand(i + 80))}%`, height: length, background: color }} />;\n}\n\n/** The section above melts over an image. Drips stretch as you scroll and fuse where they meet. */\nexport function InkDrip({ src = \"https://twirlui.vercel.app/demo/21.webp\", alt = \"\", color = \"var(--twirl-bg,#f6f6f6)\", drips = 18, length = 260, height = \"100svh\", container, className = \"\", children }: InkDripProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const id = `drip${useId().replace(/\\W/g, \"\")}`;\n  const reduced = useReducedMotion();\n  const { scrollYProgress } = useScroll({ target: ref, container, offset: [\"start end\", \"end start\"] });\n  const run = useSpring(useTransform(scrollYProgress, [0.05, 0.6], reduced ? [0.6, 0.6] : [0, 1]), { stiffness: 60, damping: 18 });\n  const y = useTransform(scrollYProgress, [0, 1], reduced ? [\"0%\", \"0%\"] : [\"-8%\", \"8%\"]);\n  return (\n    <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={{ height }}>\n      <motion.img src={src} alt={alt} className=\"absolute inset-x-0 -top-[10%] h-[120%] w-full max-w-none object-cover\" style={{ y }} />\n      <svg aria-hidden width=\"0\" height=\"0\" className=\"pointer-events-none absolute\">\n        <filter id={id} x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" colorInterpolationFilters=\"sRGB\">\n          <feGaussianBlur stdDeviation=\"9\" />\n          <feColorMatrix values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11\" result=\"goo\" />\n          {/* Repaint flat: the steep threshold can shift light colors. */}\n          <feFlood style={{ floodColor: color }} />\n          <feComposite in2=\"goo\" operator=\"in\" />\n        </filter>\n      </svg>\n      {/* Bleeds past the edges so the blur never thins the ink at the borders. */}\n      <div aria-hidden className=\"pointer-events-none absolute -inset-x-10 -top-10\" style={{ height: length + 80, filter: `url(#${id})` }}>\n        <span className=\"absolute inset-x-0 top-0 h-12\" style={{ background: color }} />\n        {Array.from({ length: drips }, (_, i) => <Drip key={i} i={i} count={drips} length={length} progress={run} color={color} />)}\n      </div>\n      {children && <div className=\"relative h-full\">{children}</div>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "InkDrip"
+  }
+}

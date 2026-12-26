@@ -13,7 +13,7 @@ export type ImageTypeProps = {
 
 export function ImageType({ text = "MYTHOS", image = "/demo/13.webp", pan = true, outline = true, className = "" }: ImageTypeProps) {
   return (
-    <section className={`relative grid h-[420px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}>
+    <section className={`relative grid h-[420px] w-full place-items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}>
       {outline && (
         <span aria-hidden className="absolute select-none font-black leading-none tracking-tighter text-transparent" style={{ fontSize: "clamp(80px, 20vw, 300px)", WebkitTextStroke: "1px var(--twirl-fg,#111)", transform: "translate(10px, 10px)", opacity: 0.25 }}>{text}</span>
       )}

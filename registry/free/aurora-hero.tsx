@@ -33,7 +33,7 @@ export function AuroraHero({
     { x: ["15%", "45%", "5%", "15%"], y: ["45%", "35%", "10%", "45%"] },
   ];
   return (
-    <section className={`relative isolate flex min-h-[520px] w-full items-center overflow-hidden bg-[var(--twirl-bg,#f1eee6)] px-6 py-24 ${className}`}>
+    <section className={`relative isolate flex min-h-[520px] w-full items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] px-6 py-24 ${className}`}>
       <div className="absolute inset-0 -z-10" style={{ filter: `blur(${blur}px)` }}>
         {paths.map((p, i) => (
           <motion.div

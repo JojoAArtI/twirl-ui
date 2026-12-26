@@ -1,26 +1,26 @@
 /* Twirl UI theme. Import once in your global CSS: @import "./styles/twirl.css";
    Light is the default. Add class="dark" (or data-theme="dark") on <html> for dark. */
 :root {
-  --twirl-bg: #f1eee6;        /* paper */
-  --twirl-surface: #e6e2d7;
-  --twirl-fg: #111110;        /* ink */
-  --twirl-muted: #6b665c;
-  --twirl-border: rgba(17, 17, 16, 0.12);
-  --twirl-ink: #111110;       /* always dark, for image overlays */
-  --twirl-paper: #f1eee6;     /* always light */
+  --twirl-bg: #f6f6f6;        /* page */
+  --twirl-surface: #ebebeb;
+  --twirl-fg: #1a1a1a;        /* ink */
+  --twirl-muted: #666666;
+  --twirl-border: rgba(26, 26, 26, 0.13);
+  --twirl-ink: #1a1a1a;       /* always dark, for image overlays */
+  --twirl-paper: #f6f6f6;     /* always light */
   --twirl-accent: #ff5a1f;    /* signal orange */
   --twirl-accent-2: #2440ff;  /* klein blue */
   --twirl-accent-3: #1f7a52;  /* court green */
-  --twirl-radius: 6px;
+  --twirl-radius: 16px;
   --twirl-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --twirl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dark, [data-theme="dark"] {
-  --twirl-bg: #0d0d0c;
-  --twirl-surface: #181816;
-  --twirl-fg: #efece4;
-  --twirl-muted: #8a857a;
-  --twirl-border: rgba(239, 236, 228, 0.12);
+  --twirl-bg: #0f0f0f;
+  --twirl-surface: #1c1c1c;
+  --twirl-fg: #f6f6f6;
+  --twirl-muted: #999999;
+  --twirl-border: rgba(246, 246, 246, 0.14);
 }
 
 @keyframes twirl-marquee { to { transform: translateX(calc(-50% - var(--twirl-gap, 0px) / 2)); } }
