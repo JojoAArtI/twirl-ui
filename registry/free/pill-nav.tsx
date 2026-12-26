@@ -19,14 +19,14 @@ export function PillNav({ items = "Work, Studio, Journal, Shop, Contact", varian
   const id = useId();
   const at = hover ?? active;
   return (
-    <nav className={`relative inline-flex rounded-full border border-[var(--twirl-fg,#111)]/15 p-1 ${className}`} onPointerLeave={() => setHover(null)}>
+    <nav className={`relative inline-flex max-w-full overflow-x-auto rounded-full [scrollbar-width:none] border border-[var(--twirl-fg,#111)]/15 p-1 ${className}`} onPointerLeave={() => setHover(null)}>
       {labels.map((l, i) => (
         <button
           key={l}
           onClick={() => { setActive(i); onChange?.(i); }}
           onPointerEnter={() => setHover(i)}
           aria-current={active === i ? "page" : undefined}
-          className={`relative z-10 px-5 py-2 text-sm font-medium transition-colors ${variant !== "underline" && at === i ? "text-[var(--twirl-bg,#f1eee6)]" : "text-[var(--twirl-fg,#111)]"}`}
+          className={`relative z-10 shrink-0 whitespace-nowrap px-5 py-2 text-sm font-medium transition-colors ${variant !== "underline" && at === i ? "text-[var(--twirl-bg,#f6f6f6)]" : "text-[var(--twirl-fg,#111)]"}`}
           style={variant === "invert" ? { mixBlendMode: "difference", color: "#fff" } : undefined}
         >
           {at === i && (

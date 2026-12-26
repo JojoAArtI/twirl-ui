@@ -9,16 +9,16 @@ export function CopyButton({ text, label = "Copy", className = "" }: { text: str
       onClick={async () => { if (await copy(text)) { setDone(true); setTimeout(() => setDone(false), 1400); } }}
       className={`label rounded-full border border-[var(--twirl-border)] px-3 py-1.5 transition hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)] ${className}`}
     >
-      {done ? "Copied ✓" : label}
+      {done ? "Copied" : label}
     </button>
   );
 }
 
 export function Code({ code, lang = "tsx", maxH = "max-h-[480px]" }: { code: string; lang?: string; maxH?: string }) {
   return (
-    <div className="relative overflow-hidden rounded-[var(--twirl-radius)] bg-[#141413] text-[#efece4]">
+    <div className="relative overflow-hidden rounded-[var(--twirl-radius)] bg-[#1a1a1a] text-[#efece4]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <span className="label text-white/40">{lang}</span>
+        <span className="label text-white/60">{lang === "bash" ? "Terminal" : lang.toUpperCase()}</span>
         <CopyButton text={code} className="!border-white/15 !text-white/80 hover:!bg-white hover:!text-black" />
       </div>
       <pre className={`sh overflow-auto p-4 font-mono text-[13px] leading-relaxed ${maxH}`}>
@@ -32,17 +32,17 @@ const escape = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "
 
 export function Badge({ tier }: { tier: "free" | "pro" }) {
   return tier === "pro" ? (
-    <span className="label rounded-full bg-[var(--twirl-accent)] px-2 py-0.5 !text-[10px] text-[var(--twirl-ink)]">Pro</span>
+    <span className="label rounded-full bg-[var(--twirl-accent)] px-2.5 py-0.5 !text-xs text-[var(--twirl-ink)]">Pro</span>
   ) : (
-    <span className="label rounded-full border border-[var(--twirl-border)] px-2 py-0.5 !text-[10px] text-[var(--twirl-muted)]">Free</span>
+    <span className="label rounded-full bg-[var(--twirl-surface)] px-2.5 py-0.5 !text-xs text-[var(--twirl-muted)]">Free</span>
   );
 }
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: T[]; value: T; onChange: (t: T) => void }) {
   return (
-    <div className="inline-flex rounded-full border border-[var(--twirl-border)] p-1">
+    <div className="inline-flex rounded-full bg-[var(--twirl-surface)] p-1">
       {tabs.map((t) => (
-        <button key={t} onClick={() => onChange(t)} className={`label rounded-full px-3 py-1 transition ${value === t ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
+        <button key={t} onClick={() => onChange(t)} className={`label rounded-full px-4 py-1.5 capitalize transition ${value === t ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
           {t}
         </button>
       ))}
@@ -52,8 +52,8 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: T[]; v
 
 export function Logo() {
   return (
-    <a href="#/" className="flex items-baseline gap-1 text-lg font-semibold tracking-tight">
-      Twirl<span className="text-[var(--twirl-accent)]">UI</span>
+    <a href="#/" aria-label="Twirl UI home" className="flex items-baseline gap-1 text-2xl font-extrabold tracking-[-0.04em]">
+      Twirl<span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-accent)]" />
     </a>
   );
 }

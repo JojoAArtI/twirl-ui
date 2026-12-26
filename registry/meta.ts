@@ -780,6 +780,34 @@ export const registry: Entry[] = [
     description: "Glassy folder on its side. Hover and the pocket swings open as documents slide out.",
     controls: [],
   },
+  { name: "gooey-text", title: "Gooey Text", category: "Text", tier: "free", exportName: "GooeyText", frame: "center", dependencies: motion, isNew: true,
+    description: "Words condense out of a blur into solid ink. Play it on view, on mount, or scrub it with the scroll.",
+    controls: [
+      { key: "text", label: "Text", type: "text", default: "Ink finds its shape" },
+      { key: "blur", label: "Start blur (em)", type: "range", min: 0.05, max: 0.8, step: 0.05, default: 0.35 },
+      { key: "melt", label: "Melt (em)", type: "range", min: 0, max: 0.06, step: 0.005, default: 0.025 },
+      { key: "duration", label: "Duration (s)", type: "range", min: 0.3, max: 4, step: 0.1, default: 1.4 },
+      { key: "stagger", label: "Stagger (s)", type: "range", min: 0, max: 0.5, step: 0.01, default: 0.09 },
+    ],
+  },
+  { name: "ink-hero", title: "Ink Hero", category: "Heroes", tier: "free", exportName: "InkHero", frame: "full", dependencies: motion, isNew: true,
+    description: "A liquid headline. A droplet chases the cursor, fuses with the letters and bleeds color into them. Click to splash.",
+    controls: [
+      { key: "text", label: "Text", type: "text", default: "Touch the ink" },
+      { key: "color", label: "Droplet", type: "color", default: "#ff5a1f" },
+      { key: "size", label: "Droplet size (em)", type: "range", min: 0.2, max: 1, step: 0.05, default: 0.5 },
+      { key: "melt", label: "Melt (em)", type: "range", min: 0.01, max: 0.06, step: 0.005, default: 0.03 },
+      { key: "wander", label: "Wander when idle", type: "boolean", default: true },
+    ],
+  },
+  { name: "ink-drip", title: "Ink Drip", category: "Scroll", tier: "free", exportName: "InkDrip", frame: "scroll", dependencies: motion, isNew: true,
+    description: "The section above melts over an image. Drips stretch as you scroll and fuse where they meet.",
+    controls: [
+      { key: "drips", label: "Drips", type: "range", min: 4, max: 40, step: 1, default: 18 },
+      { key: "length", label: "Length (px)", type: "range", min: 60, max: 400, step: 10, default: 260 },
+      { key: "height", label: "Height", type: "select", options: ["60vh", "80vh", "100svh"], default: "80vh" },
+    ],
+  },
 ];
 
 export const categories: Category[] = ["Intros", "Heroes", "Text", "Galleries", "Sliders", "Hover", "Cards", "Buttons", "Scroll", "Interface", "Navigation", "Backgrounds", "AI"];
@@ -814,7 +842,7 @@ export function aiPrompt(e: Entry, props: Record<string, unknown>) {
     ``,
     `What it is: ${e.description}`,
     `Theme: it reads CSS variables --twirl-bg, --twirl-surface, --twirl-fg, --twirl-ink, --twirl-paper, --twirl-accent, --twirl-accent-2, --twirl-accent-3, --twirl-radius (light by default, add class="dark" on <html> for dark). Define them in my global CSS to match my brand, with fallbacks already built in.`,
-    `Demo images point at /demo/*.webp. Replace them with my own images via the images/src props.`,
+    `Demo images load from ${SITE.url}/demo. Replace them with my own images via the images/src props.`,
     `Wrap the app in <MotionConfig reducedMotion="user"> (from motion/react) if it isn't already, so OS reduced-motion settings are respected.`,
     `Keep it accessible: respect prefers-reduced-motion and keep keyboard focus styles.`,
   ].join("\n");

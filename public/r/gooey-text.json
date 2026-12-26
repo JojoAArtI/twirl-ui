@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gooey-text",
+  "type": "registry:component",
+  "title": "Gooey Text",
+  "description": "Words condense out of a blur into solid ink. Play it on view, on mount, or scrub it with the scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/gooey-text.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from \"motion/react\";\nimport { useEffect, useId, useRef, useState, type RefObject } from \"react\";\n\nexport type GooeyTextProps = {\n  text?: string;\n  /** \"view\" plays once on screen, \"mount\" plays immediately, \"scrub\" follows the scroll position. */\n  trigger?: \"view\" | \"mount\" | \"scrub\";\n  /** Starting blur in em. Higher means the ink starts further from a readable shape. */\n  blur?: number;\n  /** Resting softness in em. 0 keeps the font's own corners, 0.05 looks like wet ink. */\n  melt?: number;\n  duration?: number;\n  stagger?: number;\n  delay?: number;\n  as?: \"h1\" | \"h2\" | \"h3\" | \"p\";\n  /** Scroll container, for \"scrub\" inside an overflow element. */\n  container?: RefObject<HTMLElement | null>;\n  className?: string;\n};\n\n/** Threshold steepness that keeps edges smooth at this font size: small text needs a gentler ramp. */\nfunction useThreshold(ref: RefObject<HTMLElement | null>, melt: number) {\n  const [k, setK] = useState(12);\n  useEffect(() => {\n    const fit = () => ref.current && setK(Math.round(Math.min(22, Math.max(5, parseFloat(getComputedStyle(ref.current).fontSize) * melt * 4))));\n    fit();\n    addEventListener(\"resize\", fit);\n    return () => removeEventListener(\"resize\", fit);\n  }, [ref, melt]);\n  return `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${k} ${-k * 0.45}`;\n}\n\nfunction ScrubWord({ word, i, total, progress, blur, melt }: { word: string; i: number; total: number; progress: MotionValue<number>; blur: number; melt: number }) {\n  const start = (i / total) * 0.7;\n  const filter = useTransform(progress, [start, start + 0.3], [`blur(${blur}em)`, `blur(${melt}em)`]);\n  return <motion.span className=\"inline-block\" style={{ filter }}>{word}</motion.span>;\n}\n\n/** Text that condenses out of a blur into solid ink. A blur feeds an alpha threshold, so letters grow and fuse like liquid. */\nexport function GooeyText({\n  text = \"Ink finds its shape\",\n  trigger = \"view\",\n  blur = 0.35,\n  melt = 0.025,\n  duration = 1.4,\n  stagger = 0.09,\n  delay = 0,\n  as = \"h2\",\n  container,\n  className = \"\",\n}: GooeyTextProps) {\n  const Tag = as;\n  const ref = useRef<HTMLHeadingElement>(null);\n  const id = `goo${useId().replace(/\\W/g, \"\")}`;\n  const reduced = useReducedMotion();\n  const matrix = useThreshold(ref, melt);\n  const { scrollYProgress } = useScroll({ target: ref, container, offset: [\"start 0.9\", \"end 0.5\"] });\n  const words = text.split(/\\s+/).filter(Boolean);\n  const from = { filter: `blur(${blur}em)` }, to = { filter: `blur(${melt}em)` };\n\n  return (\n    <Tag ref={ref} className={`relative font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--twirl-fg,#1a1a1a)] ${className || \"text-center text-5xl md:text-7xl\"}`}>\n      <svg aria-hidden width=\"0\" height=\"0\" className=\"pointer-events-none absolute\">\n        <filter id={id} x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\" colorInterpolationFilters=\"sRGB\">\n          <feColorMatrix values={matrix} />\n        </filter>\n      </svg>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden key={`${text}${trigger}${blur}${melt}${duration}${stagger}${delay}`}>\n        {words.map((word, i) => (\n          <span key={i}>\n            <span className=\"inline-block\" style={{ filter: `url(#${id})` }}>\n              {reduced ? (\n                <span className=\"inline-block\" style={to}>{word}</span>\n              ) : trigger === \"scrub\" ? (\n                <ScrubWord word={word} i={i} total={words.length} progress={scrollYProgress} blur={blur} melt={melt} />\n              ) : (\n                <motion.span\n                  className=\"inline-block\"\n                  initial={from}\n                  {...(trigger === \"mount\" ? { animate: to } : { whileInView: to, viewport: { once: true, margin: \"0px 0px -10% 0px\" } })}\n                  transition={{ duration, delay: delay + i * stagger, ease: [0.22, 1, 0.36, 1] }}\n                >\n                  {word}\n                </motion.span>\n              )}\n            </span>{\" \"}\n          </span>\n        ))}\n      </span>\n    </Tag>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "GooeyText"
+  }
+}

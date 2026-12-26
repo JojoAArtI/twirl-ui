@@ -30,7 +30,7 @@ export function SpotlightCard({
     <div
       ref={ref}
       onPointerMove={move}
-      className={`group relative overflow-hidden rounded-[var(--twirl-radius,6px)] border border-[var(--twirl-fg)]/[0.08] bg-[var(--twirl-surface,#e6e2d7)] p-8 ${className}`}
+      className={`group relative overflow-hidden rounded-[var(--twirl-radius,6px)] border border-[var(--twirl-fg)]/[0.08] bg-[var(--twirl-surface,#ebebeb)] p-8 ${className}`}
     >
       <div
         aria-hidden

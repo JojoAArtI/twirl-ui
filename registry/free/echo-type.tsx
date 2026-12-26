@@ -23,7 +23,7 @@ export function EchoType({ word = "SUMMER 22", rows = 9, cols = 6, stagger = 0.0
             <motion.span
               key={i}
               aria-hidden
-              className={`whitespace-nowrap font-medium tracking-tight ${center ? "text-[var(--twirl-paper,#f1eee6)]" : "text-[var(--twirl-paper,#f1eee6)]/40"}`}
+              className={`whitespace-nowrap font-medium tracking-tight ${center ? "text-[var(--twirl-paper,#f6f6f6)]" : "text-[var(--twirl-paper,#f6f6f6)]/40"}`}
               style={{ fontSize: center ? 18 : 12 }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: [0, 1, center ? 1 : 0.5], scale: 1 }}

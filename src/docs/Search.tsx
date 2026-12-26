@@ -12,7 +12,7 @@ export function Search() {
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      const typing = /INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName);
+      const t = e.target as HTMLElement, typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable;
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); setOpen((o) => !o); }
       if (e.key === "Escape") setOpen(false);
     };
@@ -34,14 +34,15 @@ export function Search() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="label flex items-center gap-3 rounded-full border border-[var(--twirl-border)] px-3 py-1.5 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]">
-        Search <kbd className="rounded border border-[var(--twirl-border)] px-1 font-mono text-[10px]">⌘K</kbd>
+      <button onClick={() => setOpen(true)} className="label flex items-center gap-3 rounded-full bg-[var(--twirl-surface)] px-4 py-2 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]">
+        Search <kbd className="rounded border border-[var(--twirl-border)] px-1 font-mono text-[10px]">/</kbd>
       </button>
       <AnimatePresence>
         {open && (
           <motion.div className="fixed inset-0 z-[100] grid place-items-start bg-black/40 px-4 pt-[12vh] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
             <motion.div
               role="dialog"
+              aria-modal="true"
               aria-label="Search components"
               className="mx-auto w-full max-w-xl overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)] shadow-2xl"
               initial={{ y: -20, scale: 0.97 }}
@@ -58,6 +59,7 @@ export function Search() {
                   if (e.key === "ArrowUp") { e.preventDefault(); setI((n) => Math.max(0, n - 1)); }
                   if (e.key === "Enter") go(i);
                 }}
+                aria-label="Search components"
                 placeholder={`Search ${registry.length} components… try “loader”, “scroll”, “pro”`}
                 className="w-full border-b border-[var(--twirl-border)] bg-transparent px-5 py-4 text-lg outline-none placeholder:text-[var(--twirl-muted)]"
               />
@@ -75,7 +77,7 @@ export function Search() {
                 ))}
                 {!hits.length && <li className="px-3 py-6 text-center text-sm text-[var(--twirl-muted)]">Nothing matches “{q}”.</li>}
               </ul>
-              <p className="label flex gap-4 border-t border-[var(--twirl-border)] px-5 py-2.5 !text-[10px] text-[var(--twirl-muted)]"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p>
+              <p className="label flex gap-4 border-t border-[var(--twirl-border)] px-5 py-2.5 !text-xs text-[var(--twirl-muted)]"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p>
             </motion.div>
           </motion.div>
         )}

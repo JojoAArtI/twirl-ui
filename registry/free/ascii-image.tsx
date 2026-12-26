@@ -20,6 +20,7 @@ export function AsciiImage({ image = "/demo/07.webp", columns = 90, charset = " 
   useEffect(() => {
     const c = ref.current!, ctx = c.getContext("2d")!;
     const img = new Image();
+    img.crossOrigin = "anonymous"; // canvas reads pixels, so remote images need CORS
     img.src = image;
     let alive = true, raf = 0, start = 0, cols = 0, rows = 0, cell_ = 0, w = 0, h = 0, maxD = 0;
     let chars: string[] = [], alpha: number[] = [], dist: number[] = [];
@@ -94,7 +95,7 @@ export function AsciiImage({ image = "/demo/07.webp", columns = 90, charset = " 
   }, [image, columns, charset, color, interactive]);
   return (
     <section className={`relative h-[560px] w-full overflow-hidden bg-[var(--twirl-ink,#111)] ${className}`}>
-      <canvas ref={ref} className="absolute inset-0 h-full w-full text-[var(--twirl-paper,#f1eee6)]" role="img" aria-label="ASCII rendering of a photo" />
+      <canvas ref={ref} className="absolute inset-0 h-full w-full text-[var(--twirl-paper,#f6f6f6)]" role="img" aria-label="ASCII rendering of a photo" />
     </section>
   );
 }

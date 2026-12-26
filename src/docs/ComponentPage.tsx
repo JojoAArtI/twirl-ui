@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { aiPrompt, installCmd, registry, shadcnCmd, type Control, type Entry } from "../../registry/meta";
+import { GooeyText } from "../../registry/free/gooey-text";
 import { defaults, getComponent, getSource } from "./lib";
 import { Badge, Code, CopyButton, PreviewBoundary, Tabs } from "./ui";
 
@@ -13,7 +14,7 @@ function ControlInput({ c, value, onChange }: { c: Control; value: unknown; onCh
       return (
         <div className="flex flex-wrap gap-1">
           {c.options.map((o) => (
-            <button key={o} onClick={() => onChange(o)} className={`rounded-full px-2.5 py-1 font-mono text-[11px] transition ${value === o ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "border border-[var(--twirl-border)] text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>{o}</button>
+            <button key={o} onClick={() => onChange(o)} className={`rounded-full px-3 py-1 text-[13px] font-medium transition ${value === o ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "border border-[var(--twirl-border)] text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>{o}</button>
           ))}
         </div>
       );
@@ -61,7 +62,7 @@ export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Ent
   if (entry.frame === "scroll") {
     return (
       <div ref={scroller} className="relative h-[520px] overflow-y-auto rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)]">
-        <p className="label pt-8 text-center text-[var(--twirl-muted)]">Scroll inside ↓</p>
+        <p className="label pt-8 text-center text-[var(--twirl-muted)]">Scroll inside</p>
         <C {...props} container={scroller} />
         <div className="h-40" />
       </div>
@@ -72,8 +73,8 @@ export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Ent
   }
   return (
     <div
-      className={`grid place-items-center overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-10 ${height}`}
-      style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--twirl-accent) 10%, transparent), transparent 60%), var(--twirl-surface)" }}
+      className={`grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-5 md:p-10 ${height}`}
+      style={{ background: "var(--twirl-surface)" }}
     >
       <div className={`flex w-full justify-center ${entry.name === "spotlight-card" || entry.name === "beam-border" ? "mx-auto max-w-sm" : WIDE.has(entry.name) ? "mx-auto max-w-xl" : ""}`}><C {...props} /></div>
     </div>
@@ -92,20 +93,20 @@ export function ComponentPage({ entry }: { entry: Entry }) {
 
   return (
     <article className="max-w-5xl">
-      <p className="label text-[var(--twirl-muted)]">{String(idx + 1).padStart(2, "0")} — {entry.category}</p>
+      <p className="label text-[var(--twirl-muted)]">{entry.category}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
-        <h1 className="text-5xl font-semibold tracking-tighter md:text-7xl">{entry.title}</h1>
+        <GooeyText as="h1" trigger="mount" duration={0.9} text={entry.title} className="text-5xl md:text-[84px]" />
         <Badge tier={entry.tier} />
-        {entry.isNew && <span className="label rounded-full bg-[var(--twirl-accent-3)] px-2 py-0.5 !text-[10px] text-white">New</span>}
+        {entry.isNew && <span className="label rounded-full bg-[var(--twirl-fg)] px-2.5 py-0.5 !text-xs text-[var(--twirl-bg)]">New</span>}
       </div>
-      <p className="mt-3 max-w-2xl text-[var(--twirl-muted)]">{entry.description}</p>
+      <p className="mt-4 max-w-2xl text-lg text-[var(--twirl-muted)]">{entry.description}</p>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <Tabs tabs={["preview", "code"]} value={view} onChange={setView} />
-        <div className="flex gap-2">
-          <button onClick={() => setReplay((r) => r + 1)} className="label rounded-full border border-[var(--twirl-border)] px-3 py-1.5 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">↻ Replay</button>
-          <button onClick={() => setProps(defaults(entry))} className="label rounded-full border border-[var(--twirl-border)] px-3 py-1.5 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Reset</button>
-          <CopyButton text={aiPrompt(entry, props)} label="✦ Copy prompt" className="!border-[var(--twirl-accent)] !bg-[var(--twirl-accent)] !text-[var(--twirl-ink)]" />
+        <div className="flex flex-wrap gap-2">
+          <button onClick={() => setReplay((r) => r + 1)} className="label rounded-full bg-[var(--twirl-surface)] px-4 py-2 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Replay</button>
+          <button onClick={() => setProps(defaults(entry))} className="label rounded-full bg-[var(--twirl-surface)] px-4 py-2 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Reset</button>
+          <CopyButton text={aiPrompt(entry, props)} label="Copy prompt" className="!border-[var(--twirl-accent)] !bg-[var(--twirl-accent)] !text-[var(--twirl-ink)]" />
         </div>
       </div>
 
@@ -114,7 +115,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
           {view === "preview" ? (
             <PreviewBoundary><Suspense fallback={<div className="min-h-[460px] animate-pulse rounded-[var(--twirl-radius)] bg-[var(--twirl-surface)]" />}><Preview entry={entry} props={props} /></Suspense></PreviewBoundary>
           ) : entry.tier === "free" ? (
-            src ? <Code code={src} maxH="max-h-[460px]" /> : <div className="min-h-[460px] animate-pulse rounded-[var(--twirl-radius)] bg-[#141413]" />
+            src ? <Code code={src} maxH="max-h-[460px]" /> : <div className="min-h-[460px] animate-pulse rounded-[var(--twirl-radius)] bg-[#1a1a1a]" />
           ) : (
             <div className="grid min-h-[460px] place-items-center rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)] p-8 text-center">
               <div>
@@ -125,13 +126,13 @@ export function ComponentPage({ entry }: { entry: Entry }) {
             </div>
           )}
         </div>
-        <div className="rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)] p-4">
-          <p className="label mb-4 text-[var(--twirl-muted)]">Customize</p>
+        <div className="rounded-[var(--twirl-radius)] bg-[var(--twirl-surface)] p-5">
+          <p className="mb-4 text-lg font-extrabold tracking-[-0.02em]">Customize</p>
           <div className="space-y-4">
             {!entry.controls.length && <p className="text-sm text-[var(--twirl-muted)]">Pass your own images and content as props. See usage below.</p>}
             {entry.controls.map((c) => (
               <label key={c.key} className="block">
-                <span className="label mb-1.5 block !text-[10px] text-[var(--twirl-muted)]">{c.label}</span>
+                <span className="label mb-1.5 block !text-[13px]">{c.label}</span>
                 <ControlInput c={c} value={props[c.key]} onChange={(v) => setProps((p) => ({ ...p, [c.key]: v }))} />
               </label>
             ))}
@@ -139,28 +140,28 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         </div>
       </div>
 
-      <h2 className="mt-12 text-2xl font-semibold tracking-tight">Installation</h2>
+      <h2 className="mt-12 text-3xl font-extrabold tracking-[-0.03em]">Installation</h2>
       <div className="mt-3"><Tabs tabs={["cli", "shadcn"]} value={inst} onChange={setInst} /></div>
       <div className="mt-3"><Code lang="bash" code={inst === "cli" ? (entry.tier === "pro" ? `export TWIRL_LICENSE=your-key\n${installCmd(entry)}` : installCmd(entry)) : shadcnCmd(entry)} /></div>
       {entry.tier === "pro" && inst === "shadcn" && <p className="mt-2 text-xs text-[var(--twirl-muted)]">The shadcn registry serves free components only. Use the Twirl CLI for Pro.</p>}
 
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Usage</h2>
+      <h2 className="mt-10 text-3xl font-extrabold tracking-[-0.03em]">Usage</h2>
       <p className="mt-1 text-sm text-[var(--twirl-muted)]">Updates live as you change the controls.</p>
       <div className="mt-3"><Code code={usage(entry, props)} /></div>
 
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Props</h2>
-      <div className="mt-3 overflow-hidden rounded-xl border border-[var(--twirl-border)]">
+      <h2 className="mt-10 text-3xl font-extrabold tracking-[-0.03em]">Props</h2>
+      <div className="mt-3 overflow-x-auto rounded-[var(--twirl-radius)] border border-[var(--twirl-border)]">
         <table className="w-full text-left text-sm">
           <thead className="bg-[var(--twirl-fg)]/[0.03] text-[var(--twirl-muted)]"><tr><th className="px-4 py-2 font-medium">Prop</th><th className="px-4 py-2 font-medium">Type</th><th className="px-4 py-2 font-medium">Default</th></tr></thead>
           <tbody>
             {entry.controls.map((c) => (
               <tr key={c.key} className="border-t border-[var(--twirl-border)]">
-                <td className="px-4 py-2 font-mono text-[var(--twirl-accent)]">{c.key}</td>
+                <td className="px-4 py-2 font-mono font-medium">{c.key}</td>
                 <td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">{c.type === "select" ? c.options.map((o) => `"${o}"`).join(" | ") : c.type === "range" ? "number" : c.type === "boolean" ? "boolean" : "string"}</td>
                 <td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">{JSON.stringify(c.default)}</td>
               </tr>
             ))}
-            <tr className="border-t border-[var(--twirl-border)]"><td className="px-4 py-2 font-mono text-[var(--twirl-accent)]">className</td><td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">string</td><td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">""</td></tr>
+            <tr className="border-t border-[var(--twirl-border)]"><td className="px-4 py-2 font-mono font-medium">className</td><td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">string</td><td className="px-4 py-2 font-mono text-[var(--twirl-muted)]">""</td></tr>
           </tbody>
         </table>
       </div>

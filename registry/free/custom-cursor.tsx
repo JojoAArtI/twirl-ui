@@ -19,7 +19,7 @@ export function CustomCursor({ size = 20, blend = true, stiffness = 260, childre
   const [label, setLabel] = useState<string | null>(null);
   return (
     <div
-      className={`relative h-[480px] w-full cursor-none overflow-hidden bg-[var(--twirl-bg,#f1eee6)] ${className}`}
+      className={`relative h-[480px] w-full cursor-none overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] ${className}`}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         x.set(e.clientX - r.left); y.set(e.clientY - r.top);
