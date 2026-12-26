@@ -819,6 +819,11 @@ export const SITE = {
   github: "https://github.com/JojoAArtI/twirl-ui",
 };
 
+/** Page title, shared by the app and the generated HTML files. */
+export function pageTitle(e?: Entry) {
+  return e ? `${e.title}: animated React component | ${SITE.name}` : `${SITE.name} | Animated React components`;
+}
+
 export function installCmd(e: Entry) {
   return `npx ${SITE.cli}@latest add ${e.name}`;
 }

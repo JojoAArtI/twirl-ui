@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { categories, registry, SITE } from "../registry/meta";
-import { find } from "./docs/lib";
+import { flushSync } from "react-dom";
+import { categories, pageTitle, registry, SITE } from "../registry/meta";
+import { find, navigate } from "./docs/lib";
 import { Landing } from "./docs/Landing";
-import { ComponentPage } from "./docs/ComponentPage";
+import { ComponentPage, OgCard } from "./docs/ComponentPage";
 import { Logo } from "./docs/ui";
 import { Search } from "./docs/Search";
 
@@ -14,18 +15,34 @@ const accents = [
   { name: "Rose", a: "#ff4f9a" },
 ] as const;
 
+function readPath() {
+  // Links shared before components had their own pages look like /#/c/name.
+  const old = location.hash.match(/^#(\/c\/[\w-]+)$/);
+  if (old) { history.replaceState(null, "", old[1]); scrollTo(0, 0); }
+  return location.pathname.replace(/\/+$/, "") || "/";
+}
+
 function useRoute() {
-  const [r, setR] = useState(location.hash.replace(/^#\/?/, ""));
+  const [path, setPath] = useState(readPath);
   useEffect(() => {
-    const on = () => { setR(location.hash.replace(/^#\/?/, "")); window.scrollTo(0, 0); };
-    addEventListener("hashchange", on);
-    return () => removeEventListener("hashchange", on);
+    const onPop = () => flushSync(() => setPath(readPath()));
+    // Plain clicks on links to our own pages skip the reload. New-tab clicks stay native.
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element).closest?.("a:not([target])")?.getAttribute("href");
+      if (!href || !/^\/($|#|c\/)/.test(href) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      navigate(href);
+    };
+    addEventListener("popstate", onPop);
+    document.addEventListener("click", onClick);
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    return () => { removeEventListener("popstate", onPop); document.removeEventListener("click", onClick); };
   }, []);
-  return r;
+  return path;
 }
 
 export function App() {
-  const route = useRoute();
+  const path = useRoute();
   const [dark, setDark] = useState(() => localStorage.getItem("twirl-dark") === "1");
   const [accent, setAccent] = useState(0);
 
@@ -35,10 +52,14 @@ export function App() {
   }, [dark]);
   useEffect(() => { document.documentElement.style.setProperty("--twirl-accent", accents[accent].a); }, [accent]);
 
-  const comp = route.startsWith("c/") ? find(route.slice(2)) : undefined;
+  const comp = path.startsWith("/c/") ? find(path.slice(3)) : undefined;
   const pro = registry.filter((e) => e.tier === "pro").length;
 
-  useEffect(() => { document.title = comp ? `${comp.title} | ${SITE.name}` : `${SITE.name} | Animated React components`; }, [comp]);
+  useEffect(() => { document.title = comp || path === "/" ? pageTitle(comp) : `Page not found | ${SITE.name}`; }, [comp, path]);
+
+  // Dev only: the page scripts/og.mjs photographs for share images.
+  const og = import.meta.env.DEV && path.startsWith("/og/") ? find(path.slice(4)) : undefined;
+  if (og) return <OgCard entry={og} />;
 
   return (
     <div className="min-h-screen">
@@ -46,8 +67,8 @@ export function App() {
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-6 px-6">
           <Logo />
           <nav className="label hidden items-center gap-6 text-[var(--twirl-muted)] md:flex">
-            <a href="#/c/ink-hero" className="hover:text-[var(--twirl-fg)]">Components</a>
-            <a href="#/" onClick={() => setTimeout(() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" }), 50)} className="hover:text-[var(--twirl-fg)]">Pricing</a>
+            <a href="/c/ink-hero" className="hover:text-[var(--twirl-fg)]">Components</a>
+            <a href="/#pricing" className="hover:text-[var(--twirl-fg)]">Pricing</a>
             <a href={SITE.github} target="_blank" rel="noreferrer" className="hover:text-[var(--twirl-fg)]">GitHub</a>
           </nav>
           <div className="ml-auto flex items-center gap-3">
@@ -80,7 +101,7 @@ export function App() {
                 <div key={cat} className="mb-6">
                   <p className="label mb-2 flex justify-between">{cat}<span>{items.length}</span></p>
                   {items.map((e) => (
-                    <a key={e.name} href={`#/c/${e.name}`} className={`flex items-center justify-between rounded-full px-3 py-1.5 text-sm transition ${e.name === comp.name ? "bg-[var(--twirl-fg)] font-semibold text-[var(--twirl-bg)]" : "-ml-3 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
+                    <a key={e.name} href={`/c/${e.name}`} className={`flex items-center justify-between rounded-full px-3 py-1.5 text-sm transition ${e.name === comp.name ? "bg-[var(--twirl-fg)] font-semibold text-[var(--twirl-bg)]" : "-ml-3 text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
                       {e.title}
                       <span className="flex items-center gap-1.5">
                         {e.isNew && <span className="h-1.5 w-1.5 rounded-full bg-[var(--twirl-accent)]" title="New" />}
@@ -94,8 +115,8 @@ export function App() {
           </aside>
           <main className="min-w-0 flex-1 py-8"><ComponentPage key={comp.name} entry={comp} /></main>
         </div>
-      ) : route.startsWith("c/") ? (
-        <main className="grid min-h-[70vh] place-items-center px-6 text-center"><div><h1 className="text-5xl font-extrabold tracking-[-0.03em]">No component here</h1><a href="#/" className="mt-6 inline-block font-semibold underline underline-offset-4">Back to the start</a></div></main>
+      ) : path !== "/" ? (
+        <main className="grid min-h-[70vh] place-items-center px-6 text-center"><div><h1 className="text-5xl font-extrabold tracking-[-0.03em]">Nothing here</h1><a href="/" className="mt-6 inline-block font-semibold underline underline-offset-4">Back to the start</a></div></main>
       ) : (
         <main><Landing /></main>
       )}

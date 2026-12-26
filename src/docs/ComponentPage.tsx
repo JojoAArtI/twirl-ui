@@ -7,6 +7,9 @@ import { Badge, Code, CopyButton, PreviewBoundary, Tabs } from "./ui";
 // Illustrations size to their container, so give them a sensible width
 const WIDE = new Set(["integration-beam", "agent-team", "layer-stack", "team-invite", "logo-cluster", "frost-cloud", "tab-overload", "ghosted-chat", "lead-sourcing", "enrichment-orbit", "side-folder", "model-wheel"]);
 
+// Buttons and loaders are tiny on a 1200px share image, so they are drawn at twice the size.
+const SMALL = new Set(["capsule-loader", "fill-button", "magnetic-button", "shimmer-button", "shimmer-loader", "thinking-loader", "number-ticker", "blur-text-reveal", "pill-nav", "reaction-bar", "segmented-control", "dock"]);
+
 function ControlInput({ c, value, onChange }: { c: Control; value: unknown; onChange: (v: unknown) => void }) {
   const base = "w-full rounded-md border border-[var(--twirl-border)] bg-transparent px-2 py-1.5 text-sm outline-none focus:border-[var(--twirl-accent)]";
   switch (c.type) {
@@ -50,20 +53,17 @@ export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Ent
   const scroller = useRef<HTMLDivElement>(null);
   if (!C) {
     return (
-      <div className={`grid place-items-center rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)] ${height}`}>
-        <div className="text-center">
-          <p className="label text-[var(--twirl-accent)]">Pro</p>
-          <p className="mt-2 font-medium">Pro component</p>
-          <p className="text-sm text-[var(--twirl-muted)]">Get a license to preview and install it.</p>
-        </div>
-      </div>
+      <figure className="overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)]">
+        <img src={`/og/${entry.name}.jpg`} alt={`Still of the ${entry.title} component`} width={1200} height={630} className="h-auto w-full" />
+        <figcaption className="p-4 text-center text-sm text-[var(--twirl-muted)]">Still image. Pro components play live once installed.</figcaption>
+      </figure>
     );
   }
   if (entry.frame === "scroll") {
     return (
       <div ref={scroller} className="relative h-[520px] overflow-y-auto rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)]">
         <p className="label pt-8 text-center text-[var(--twirl-muted)]">Scroll inside</p>
-        <C {...props} container={scroller} />
+        <C {...props} container={scroller} className={entry.name === "clip-reveal-image" ? "mx-auto mt-10" : undefined} />
         <div className="h-40" />
       </div>
     );
@@ -77,6 +77,18 @@ export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Ent
       style={{ background: "var(--twirl-surface)" }}
     >
       <div className={`flex w-full justify-center ${entry.name === "spotlight-card" || entry.name === "beam-border" ? "mx-auto max-w-sm" : WIDE.has(entry.name) ? "mx-auto max-w-xl" : ""}`}><C {...props} /></div>
+    </div>
+  );
+}
+
+/** 1200x630 share image. Rendered in dev only, captured by scripts/og.mjs. */
+export function OgCard({ entry }: { entry: Entry }) {
+  return (
+    <div className="h-[630px] w-[1200px] overflow-hidden p-5">
+      <div style={{ zoom: SMALL.has(entry.name) ? 2 : 1 }}><Suspense><Preview entry={entry} props={defaults(entry)} height={SMALL.has(entry.name) ? "h-[260px]" : "h-[520px]"} /></Suspense></div>
+      <div className="flex h-[90px] items-center justify-between px-2 text-[40px] font-extrabold tracking-[-0.03em]">
+        <span>{entry.title}</span><span className="text-[var(--twirl-muted)]">Twirl UI</span>
+      </div>
     </div>
   );
 }
@@ -121,7 +133,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
               <div>
                 <p className="text-lg font-medium">Pro source is delivered by the CLI</p>
                 <p className="mt-2 text-sm text-[var(--twirl-muted)]">Set <code className="font-mono text-[var(--twirl-fg)]">TWIRL_LICENSE</code> and run the install command below.</p>
-                <a href="#/" onClick={() => setTimeout(() => document.getElementById("pricing")?.scrollIntoView(), 50)} className="mt-5 inline-block rounded-full bg-[var(--twirl-fg)] px-5 py-2 text-sm font-medium text-[var(--twirl-bg)]">Get Pro</a>
+                <a href="/#pricing" className="mt-5 inline-block rounded-full bg-[var(--twirl-fg)] px-5 py-2 text-sm font-medium text-[var(--twirl-bg)]">Get Pro</a>
               </div>
             </div>
           )}
@@ -166,7 +178,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         </table>
       </div>
 
-      <a href={`#/c/${next.name}`} className="mt-12 flex items-center justify-between rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-5 transition hover:bg-[var(--twirl-fg)]/[0.03]">
+      <a href={`/c/${next.name}`} className="mt-12 flex items-center justify-between rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-5 transition hover:bg-[var(--twirl-fg)]/[0.03]">
         <span className="text-sm text-[var(--twirl-muted)]">Next</span>
         <span className="font-medium">{next.title} →</span>
       </a>

@@ -52,7 +52,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: T[]; v
 
 export function Logo() {
   return (
-    <a href="#/" aria-label="Twirl UI home" className="flex items-baseline gap-1 text-2xl font-extrabold tracking-[-0.04em]">
+    <a href="/" aria-label="Twirl UI home" className="flex items-baseline gap-1 text-2xl font-extrabold tracking-[-0.04em]">
       Twirl<span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-accent)]" />
     </a>
   );

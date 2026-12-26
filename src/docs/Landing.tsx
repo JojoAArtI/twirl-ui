@@ -5,7 +5,7 @@ import { GooeyText } from "../../registry/free/gooey-text";
 import { InkHero } from "../../registry/free/ink-hero";
 import { InkDrip } from "../../registry/free/ink-drip";
 import { FillButton } from "../../registry/free/fill-button";
-import { defaults, getComponent } from "./lib";
+import { defaults, getComponent, navigate } from "./lib";
 import { Badge, Code, CopyButton, Lazy, PreviewBoundary, Section } from "./ui";
 
 const BIG = "text-[clamp(44px,8vw,120px)]";
@@ -76,7 +76,7 @@ function Showcase() {
         </div>
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <p className="max-w-xl text-[var(--twirl-muted)]">{e.description}</p>
-          <a href={`#/c/${e.name}`} className="font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Customize it</a>
+          <a href={`/c/${e.name}`} className="font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Customize it</a>
         </div>
       </div>
     </div>
@@ -96,7 +96,7 @@ function Categories() {
           const first = all.find((e) => FACE.includes(e.name)) ?? all[0];
           return (
             <li key={cat}>
-              <a href={`#/c/${first.name}`} onPointerEnter={() => setHover(first)} className="group inline-flex items-start justify-center">
+              <a href={`/c/${first.name}`} onPointerEnter={() => setHover(first)} className="group inline-flex items-start justify-center">
                 <GooeyText as="p" trigger="scrub" text={cat} className={`${BIG} !leading-[1.04] transition-colors duration-300 group-hover:text-[var(--twirl-accent)]`} />
                 <span className="ml-2 mt-[0.6em] text-sm font-semibold text-[var(--twirl-muted)]">{all.length}</span>
               </a>
@@ -128,7 +128,7 @@ function IndexList() {
       <ul className="mt-8" onPointerLeave={() => setHover(null)}>
         {rows.map((e) => (
           <li key={e.name}>
-            <a href={`#/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[var(--twirl-border)] py-3.5 md:grid-cols-[1fr_180px_70px]">
+            <a href={`/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[var(--twirl-border)] py-3.5 md:grid-cols-[1fr_180px_70px]">
               <span className="text-2xl font-extrabold tracking-[-0.03em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 md:text-4xl">{e.title}</span>
               <span className="label hidden text-[var(--twirl-muted)] md:block">{e.category}</span>
               <span className="justify-self-end"><Badge tier={e.tier} /></span>
@@ -159,7 +159,7 @@ export function Landing() {
           {registry.length} animated React components. Copy the code, run one command, or hand the prompt to your AI editor.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <FillButton variant="solid" size="lg" onClick={() => { location.hash = "#/c/ink-hero"; }}>Browse components</FillButton>
+          <FillButton variant="solid" size="lg" onClick={() => navigate("/c/ink-hero")}>Browse components</FillButton>
           <div className="flex h-16 items-center gap-3 rounded-full bg-[var(--twirl-surface)] pl-6 pr-3 font-mono text-[13px]">
             <span className="hidden sm:inline">{install}</span><span className="sm:hidden">npx {SITE.cli}@latest</span>
             <CopyButton text={install} className="!border-0 bg-[var(--twirl-bg)]" />
@@ -197,7 +197,7 @@ export function Landing() {
         <GooeyText as="p" text="Ship forever." delay={0.2} className={`mb-12 ${BIG}`} />
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI and shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", href: "#/c/ink-hero", hi: false },
+            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI and shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", href: "/c/ink-hero", hi: false },
             { name: "Pro", price: "$49", note: "One-time, 1 developer", items: [`All ${registry.length} components`, "Every future drop", "Private CLI access", "Unlimited projects"], cta: "Request access", href: request, hi: true },
             { name: "Team", price: "$149", note: "One-time, up to 10 developers", items: ["Everything in Pro", "Shared license key", "Priority requests", "Invoice billing"], cta: "Request access", href: request, hi: false },
           ].map((p) => (

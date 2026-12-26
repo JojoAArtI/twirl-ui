@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-registry.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/build-registry.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs",
     "registry": "node scripts/build-registry.mjs",
     "preview": "vite preview"
   },
