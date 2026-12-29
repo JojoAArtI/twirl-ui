@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morph-menu",
+  "type": "registry:component",
+  "title": "Morph Menu",
+  "description": "The button does not open a menu, it becomes the menu. Works from the keyboard too.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/morph-menu.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useEffect, useId, useRef, useState } from \"react\";\n\nexport type MorphMenuProps = {\n  items?: { label: string; href?: string; note?: string }[];\n  label?: string;\n  /** Corner the panel grows from. */\n  align?: \"left\" | \"center\" | \"right\";\n  /** Spring stiffness. */\n  stiffness?: number;\n  className?: string;\n};\n\nconst ITEMS = [{ label: \"Work\", note: \"24\" }, { label: \"Studio\", note: \"Since 2019\" }, { label: \"Journal\", note: \"New\" }, { label: \"Contact\", note: \"Say hi\" }];\n\n/** The button does not open a menu, it becomes the menu. */\nexport function MorphMenu({ items = ITEMS, label = \"Menu\", align = \"center\", stiffness = 320, className = \"\" }: MorphMenuProps) {\n  const [open, setOpen] = useState(false);\n  const [hot, setHot] = useState<number | null>(null);\n  const root = useRef<HTMLDivElement>(null), trigger = useRef<HTMLButtonElement>(null), id = useId();\n  const close = (focus?: boolean) => { setOpen(false); setHot(null); if (focus) requestAnimationFrame(() => trigger.current?.focus()); };\n  useEffect(() => {\n    if (!open) return;\n    const key = (e: KeyboardEvent) => { if (e.key === \"Escape\") close(true); };\n    const out = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) close(); };\n    document.addEventListener(\"keydown\", key); document.addEventListener(\"pointerdown\", out);\n    return () => { document.removeEventListener(\"keydown\", key); document.removeEventListener(\"pointerdown\", out); };\n  }, [open]);\n  const spring = { type: \"spring\", stiffness, damping: 30 } as const;\n  const side = { left: \"left-0\", center: \"left-1/2 -translate-x-1/2\", right: \"right-0\" }[align];\n  return (\n    <div ref={root} className={`relative h-14 w-36 ${className}`}>\n      <div className={`absolute top-0 z-10 ${side}`}>\n        <motion.div layout transition={spring} style={{ borderRadius: 28 }} className=\"overflow-hidden bg-[var(--twirl-fg,#1a1a1a)] text-[var(--twirl-bg,#f6f6f6)]\">\n          <motion.button ref={trigger} layout=\"position\" transition={spring} type=\"button\" aria-expanded={open} aria-controls={id} onClick={() => (open ? close() : setOpen(true))} className=\"flex h-14 w-full min-w-36 items-center justify-between gap-6 px-6 font-semibold focus-visible:-outline-offset-4!\">\n            {open ? \"Close\" : label}\n            <motion.svg aria-hidden width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" stroke=\"currentColor\" strokeWidth=\"2.5\" strokeLinecap=\"round\" animate={{ rotate: open ? 135 : 0 }} transition={spring}><path d=\"M8 2v12M2 8h12\" /></motion.svg>\n          </motion.button>\n          <AnimatePresence mode=\"popLayout\">\n            {open && (\n              <motion.nav id={id} aria-label={label} exit={{ opacity: 0, transition: { duration: 0.1 } }} className=\"w-[min(320px,80vw)] px-3 pb-3\" onPointerLeave={() => setHot(null)}>\n                {items.map((it, i) => (\n                  <motion.a\n                    key={it.label} href={it.href ?? \"#\"}\n                    onClick={(e) => { if (!it.href) e.preventDefault(); close(true); }}\n                    onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)}\n                    initial={{ opacity: 0, y: 18, filter: \"blur(6px)\" }} animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }} transition={{ delay: 0.06 + i * 0.045, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}\n                    className={`relative isolate flex items-baseline justify-between rounded-2xl px-3 py-2 transition-colors duration-200 ${hot === i ? \"text-[var(--twirl-ink,#1a1a1a)]\" : \"\"}`}\n                  >\n                    {hot === i && <motion.span layoutId={`${id}hot`} aria-hidden className=\"absolute inset-0 -z-10 bg-[var(--twirl-accent,#ff5a1f)]\" style={{ borderRadius: 16 }} transition={spring} />}\n                    <span className=\"text-3xl font-extrabold tracking-[-0.03em]\">{it.label}</span>\n                    <span className=\"text-sm opacity-70\">{it.note}</span>\n                  </motion.a>\n                ))}\n              </motion.nav>\n            )}\n          </AnimatePresence>\n        </motion.div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "MorphMenu"
+  }
+}

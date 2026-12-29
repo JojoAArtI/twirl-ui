@@ -31,10 +31,9 @@ export function find(name: string) {
 /** Go to a page of this site without a reload. App listens for popstate. */
 export function navigate(to: string) {
   history.pushState(null, "", to);
+  scrollTo(0, 0); // before the render, or the sidebar highlight animates from its scrolled position
   dispatchEvent(new PopStateEvent("popstate"));
-  const target = document.getElementById(location.hash.slice(1));
-  if (target) target.scrollIntoView();
-  else scrollTo(0, 0);
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 export async function copy(text: string) {

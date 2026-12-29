@@ -14,7 +14,7 @@ await fetch(site).catch(() => { throw new Error(`Start the dev server first (${s
 mkdirSync("public/og", { recursive: true });
 
 const profile = mkdtempSync(abs("node_modules/.og-"));
-const chrome = spawn(bin, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1200,630", "--hide-scrollbars", "--mute-audio", "--no-first-run"]);
+const chrome = spawn(bin, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1200,630", "--hide-scrollbars", "--mute-audio", "--no-first-run", "--enable-gpu", "--ignore-gpu-blocklist"]);
 const base = await new Promise((resolve, reject) => {
   chrome.stderr.on("data", (d) => { const m = String(d).match(/ws:\/\/([^/]+)/); if (m) resolve(`http://${m[1]}`); });
   chrome.on("error", reject);

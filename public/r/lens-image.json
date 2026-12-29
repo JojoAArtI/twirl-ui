@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lens-image",
+  "type": "registry:component",
+  "title": "Lens Image",
+  "description": "A magnifying glass over a picture. The rest loses its color while you look closer.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/lens-image.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from \"motion/react\";\nimport { useRef, useState } from \"react\";\n\nexport type LensImageProps = {\n  src?: string;\n  alt?: string;\n  zoom?: number;\n  /** Lens diameter in px. */\n  size?: number;\n  shape?: \"circle\" | \"square\";\n  /** Wash the picture out so only the lens has color. */\n  mute?: boolean;\n  className?: string;\n};\n\n/** A magnifying glass over a picture. Works with the pointer, touch and the arrow keys. */\nexport function LensImage({ src = \"https://twirlui.vercel.app/demo/10.webp\", alt = \"Painting\", zoom = 2.4, size = 190, shape = \"circle\", mute = true, className = \"\" }: LensImageProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [on, setOn] = useState(false);\n  const x = useMotionValue(50), y = useMotionValue(50);\n  const sx = useSpring(x, { stiffness: 350, damping: 30 }), sy = useSpring(y, { stiffness: 350, damping: 30 });\n  const r = useSpring(0, { stiffness: 260, damping: 22 });\n  const show = (v: boolean) => { setOn(v); r.set(v ? size / 2 : 0); };\n  const clamp = (n: number) => Math.max(0, Math.min(100, n));\n  const move = (e: React.PointerEvent) => { const b = ref.current!.getBoundingClientRect(); x.set(clamp(((e.clientX - b.left) / b.width) * 100)); y.set(clamp(((e.clientY - b.top) / b.height) * 100)); if (!on) { sx.jump(x.get()); sy.jump(y.get()); show(true); } };\n  const origin = useMotionTemplate`${sx}% ${sy}%`;\n  const circle = useMotionTemplate`circle(${r}px at ${sx}% ${sy}%)`;\n  const right = useTransform(sx, (v) => 100 - v), bottom = useTransform(sy, (v) => 100 - v);\n  const square = useMotionTemplate`inset(calc(${sy}% - ${r}px) calc(${right}% - ${r}px) calc(${bottom}% - ${r}px) calc(${sx}% - ${r}px) round 24px)`;\n  return (\n    <div\n      ref={ref} tabIndex={0} role=\"img\" aria-label={`${alt}. Use the arrow keys to magnify.`}\n      onPointerMove={move} onPointerDown={move} onPointerLeave={() => show(false)} onBlur={() => show(false)}\n      onKeyDown={(e) => {\n        const d = { ArrowRight: [6, 0], ArrowLeft: [-6, 0], ArrowDown: [0, 6], ArrowUp: [0, -6] }[e.key];\n        if (!d) return;\n        e.preventDefault(); if (!on) show(true);\n        x.set(clamp(x.get() + d[0])); y.set(clamp(y.get() + d[1]));\n      }}\n      className={`relative aspect-[4/3] w-full max-w-2xl cursor-none touch-none overflow-hidden rounded-[var(--twirl-radius,16px)] ${className}`}\n    >\n      <img src={src} alt=\"\" draggable={false} className={`h-full w-full object-cover transition duration-500 ${on && mute ? \"brightness-75 grayscale\" : \"\"}`} />\n      <motion.div aria-hidden className=\"absolute inset-0\" style={{ clipPath: shape === \"circle\" ? circle : square }}>\n        <motion.img src={src} alt=\"\" draggable={false} className=\"h-full w-full object-cover\" style={{ scale: zoom, transformOrigin: origin }} />\n      </motion.div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "LensImage"
+  }
+}

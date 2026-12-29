@@ -19,6 +19,7 @@ const theme = {
 writeFileSync(`${pub}/twirl-theme.json`, JSON.stringify(theme, null, 2));
 
 let built = 0, skipped = [];
+const catalog = [];
 for (const e of registry) {
   const src = `registry/${e.tier}/${e.name}.tsx`;
   if (!existsSync(src)) { skipped.push(e.name); continue; }
@@ -36,6 +37,7 @@ for (const e of registry) {
     meta: { tier: e.tier, exportName: e.exportName },
   };
   writeFileSync(`${e.tier === "free" ? pub : pro}/${e.name}.json`, JSON.stringify(item, null, 2));
+  if (e.tier === "free") catalog.push({ ...item, $schema: undefined, files: item.files.map(({ content, ...f }) => f) });
   built++;
 }
 
@@ -44,5 +46,8 @@ writeFileSync(`${pub}/index.json`, JSON.stringify({
   homepage: SITE.url,
   items: registry.map(({ name, title, description, category, tier, dependencies }) => ({ name, title, description, category, tier, dependencies })),
 }, null, 2));
+
+// The index the shadcn CLI and its MCP server read for the @twirl namespace.
+writeFileSync(`${pub}/registry.json`, JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "twirl", homepage: SITE.url, items: catalog }, null, 2));
 
 console.log(`registry: ${built} built${skipped.length ? `, ${skipped.length} pro sources not present (${skipped.join(", ")})` : ""}`);

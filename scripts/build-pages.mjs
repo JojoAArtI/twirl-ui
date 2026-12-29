@@ -1,8 +1,9 @@
-// Runs after vite build. Writes one HTML file per component, plus 404.html, sitemap.xml and robots.txt.
+// Runs after vite build. Writes one HTML file per component, one per extra page,
+// plus 404.html, sitemap.xml, robots.txt and llms.txt.
 // The body is plain HTML for crawlers and slow connections. React replaces it on load.
 import assert from "node:assert";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { categories, installCmd, pageTitle, registry, SITE } from "../registry/meta.ts";
+import { categories, installCmd, pages, pageTitle, registry, SITE } from "../registry/meta.ts";
 
 const shell = readFileSync("dist/index.html", "utf8");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -38,8 +39,33 @@ for (const e of registry) {
   writeFileSync(`dist/c/${e.name}/index.html`, page({ title: pageTitle(e), description: `${e.description} ${e.tier === "free" ? "Free" : "Pro"} animated React component for Tailwind CSS.`, url, image: SITE.url + image, body }));
 }
 
+for (const p of pages) {
+  mkdirSync(`dist${p.path}`, { recursive: true });
+  writeFileSync(`dist${p.path}/index.html`, page({ ...p, url: SITE.url + p.path, image: home.image, body: `${header}<main class="mx-auto max-w-[1400px] px-6 pt-10"><h1 class="text-5xl font-extrabold tracking-[-0.03em] md:text-[84px]">${p.label}</h1><p class="mt-4 max-w-2xl text-lg">${esc(p.description)}</p><div class="mt-8">${lists}</div></main>` }));
+}
+
 writeFileSync("dist/404.html", page({ ...home, title: `Page not found | ${SITE.name}`, body: "", noindex: true }));
 writeFileSync("dist/index.html", page({ ...home, body: `${header}<main class="px-6"><h1 class="py-[18vh] text-center text-5xl font-extrabold tracking-[-0.03em]">Interfaces that melt</h1><p>${esc(home.description)}</p>${lists}</main>` }));
-writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[home.url, ...registry.map((e) => `${SITE.url}/c/${e.name}`)].map((u) => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[home.url, ...pages.map((p) => SITE.url + p.path), ...registry.map((e) => `${SITE.url}/c/${e.name}`)].map((u) => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
-console.log(`pages: ${registry.length} components, 404, sitemap, robots`);
+
+// Plain-text catalog for AI tools, see llmstxt.org.
+const type = (c) => (c.type === "select" ? c.options.map((o) => JSON.stringify(o)).join(" | ") : c.type === "range" ? `number ${c.min} to ${c.max}` : c.type === "boolean" ? "boolean" : "string");
+const entry = (e) => `### ${e.title}${e.tier === "pro" ? " (Pro, needs a license key)" : ""}
+${e.description}
+- Page: ${SITE.url}/c/${e.name}
+- Install: ${installCmd(e)}
+- Import: import { ${e.exportName} } from "@/components/twirl/${e.name}"${e.controls.length ? `\n- Main props: ${e.controls.map((c) => `${c.key} (${type(c)}, default ${JSON.stringify(c.default)})`).join("; ")}` : ""}`;
+writeFileSync("dist/llms.txt", `# ${SITE.name}
+
+> ${registry.length} animated React components for Tailwind CSS. Each one is a single file that is copied into your project. Free ones are MIT.
+
+- Setup: npx ${SITE.cli}@latest init adds styles/twirl.css with the theme variables. Import it once in the global CSS.
+- shadcn: add "@twirl": "${SITE.url}/r/{name}.json" under "registries" in components.json, then npx shadcn@latest add @twirl/<name>. Free components only.
+- Source of a free component as JSON: ${SITE.url}/r/<name>.json
+- Theme variables: --twirl-bg, --twirl-surface, --twirl-fg, --twirl-muted, --twirl-border, --twirl-ink, --twirl-paper, --twirl-accent, --twirl-accent-2, --twirl-accent-3, --twirl-radius. Dark mode: class="dark" on <html>.
+- Reduced motion: wrap the app in <MotionConfig reducedMotion="user"> from motion/react.
+
+${categories.map((cat) => `## ${cat}\n\n${registry.filter((e) => e.category === cat).map(entry).join("\n\n")}`).join("\n\n")}
+`);
+console.log(`pages: ${registry.length} components, ${pages.length} pages, 404, sitemap, robots, llms.txt`);

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-button",
+  "type": "registry:component",
+  "title": "Hold Button",
+  "description": "For actions you cannot take back. Hold and it fills with ink, let go and it drains.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/hold-button.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { animate, AnimatePresence, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nexport type HoldButtonProps = {\n  label?: string;\n  holdingLabel?: string;\n  doneLabel?: string;\n  /** Seconds to hold before it counts. */\n  duration?: number;\n  color?: string;\n  /** Go back to the start after this many seconds. 0 stays done. */\n  resetAfter?: number;\n  onConfirm?: () => void;\n  className?: string;\n};\n\nconst WAVE = \"M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V400 H0 Z\";\n\n/** For actions you cannot take back: hold and it fills with ink, let go and it drains. */\nexport function HoldButton({ label = \"Hold to delete\", holdingLabel = \"Keep holding\", doneLabel = \"Deleted\", duration = 1.4, color = \"var(--twirl-accent,#ff5a1f)\", resetAfter = 2, onConfirm, className = \"\" }: HoldButtonProps) {\n  const p = useMotionValue(0);\n  const top = useTransform(p, [0, 1], [\"104%\", \"-24%\"]);\n  const [phase, setPhase] = useState<\"rest\" | \"holding\" | \"done\">(\"rest\");\n  const run = useRef<ReturnType<typeof animate> | null>(null), timer = useRef(0);\n  useEffect(() => () => { run.current?.stop(); clearTimeout(timer.current); }, []);\n  const press = () => {\n    if (phase !== \"rest\") return;\n    setPhase(\"holding\");\n    run.current?.stop();\n    run.current = animate(p, 1, {\n      duration: duration * (1 - p.get()), ease: \"linear\",\n      onComplete: () => {\n        setPhase(\"done\"); onConfirm?.();\n        if (resetAfter) timer.current = window.setTimeout(() => { setPhase(\"rest\"); animate(p, 0, { duration: 0.5 }); }, resetAfter * 1000);\n      },\n    });\n  };\n  const release = () => {\n    if (phase !== \"holding\") return;\n    run.current?.stop(); setPhase(\"rest\");\n    run.current = animate(p, 0, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });\n  };\n  const text = { rest: label, holding: holdingLabel, done: doneLabel }[phase];\n  return (\n    <motion.button\n      type=\"button\"\n      onPointerDown={press} onPointerUp={release} onPointerLeave={release} onPointerCancel={release}\n      onKeyDown={(e) => { if ((e.key === \" \" || e.key === \"Enter\") && !e.repeat) { e.preventDefault(); press(); } }}\n      onKeyUp={release} onBlur={release} onContextMenu={(e) => e.preventDefault()}\n      animate={{ scale: phase === \"holding\" ? 0.95 : 1 }}\n      transition={{ type: \"spring\", stiffness: 400, damping: 22 }}\n      className={`relative isolate inline-grid h-16 min-w-[220px] touch-none select-none place-items-center overflow-hidden rounded-full bg-[var(--twirl-fg,#1a1a1a)] px-10 font-semibold text-[var(--twirl-bg,#f6f6f6)] ${className}`}\n    >\n      <motion.span aria-hidden className=\"absolute inset-x-0 -z-10 h-[140%]\" style={{ top, color }}>\n        <svg viewBox=\"0 0 100 200\" preserveAspectRatio=\"none\" className=\"h-full w-[200%] animate-[twirl-hold_1.1s_linear_infinite]\"><path d={WAVE} fill=\"currentColor\" transform=\"scale(.5 1)\" /></svg>\n      </motion.span>\n      <style href=\"twirl-hold\" precedence=\"default\">{\"@keyframes twirl-hold{to{transform:translateX(-50%)}}\"}</style>\n      <span aria-live=\"polite\" className=\"relative grid overflow-hidden\">\n        <AnimatePresence mode=\"popLayout\" initial={false}><motion.span key={text} initial={{ y: \"110%\" }} animate={{ y: 0 }} exit={{ y: \"-110%\" }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>{text}</motion.span></AnimatePresence>\n      </span>\n    </motion.button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "HoldButton"
+  }
+}

@@ -1,0 +1,2007 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "twirl",
+  "homepage": "https://twirlui.vercel.app",
+  "items": [
+    {
+      "name": "hello-loader",
+      "type": "registry:component",
+      "title": "Hello Loader",
+      "description": "Greetings in eight languages flash by, then the panel lifts with a curved edge.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/hello-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "HelloLoader"
+      }
+    },
+    {
+      "name": "capsule-loader",
+      "type": "registry:component",
+      "title": "Capsule Loader",
+      "description": "Pill progress bar that floods with ink. The label inverts as it fills.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/capsule-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "CapsuleLoader"
+      }
+    },
+    {
+      "name": "spoke-loader",
+      "type": "registry:component",
+      "title": "Spoke Loader",
+      "description": "A plain spinner falls into a single dot. The dot drops, bounces, and opens like an eye onto your page.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/spoke-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SpokeLoader"
+      }
+    },
+    {
+      "name": "ascii-image",
+      "type": "registry:component",
+      "title": "ASCII Image",
+      "description": "A photo rebuilt from characters that ripple out from the center, then settle into color. The cursor scrambles them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ascii-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "AsciiImage"
+      }
+    },
+    {
+      "name": "ink-hero",
+      "type": "registry:component",
+      "title": "Ink Hero",
+      "description": "A liquid headline. A droplet chases the cursor, fuses with the letters and bleeds color into them. Click to splash.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ink-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "InkHero"
+      }
+    },
+    {
+      "name": "scene-reel",
+      "type": "registry:component",
+      "title": "Scene Reel",
+      "description": "A title sequence for your hero. Each line is a scene, and every cut is a camera move with real motion blur.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/scene-reel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SceneReel"
+      }
+    },
+    {
+      "name": "word-window",
+      "type": "registry:component",
+      "title": "Word Window",
+      "description": "A window opens inside a word and flips through photos.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/word-window.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "WordWindow"
+      }
+    },
+    {
+      "name": "echo-type",
+      "type": "registry:component",
+      "title": "Echo Type",
+      "description": "A word echoes outward from the center into a pulsing grid.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/echo-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "EchoType"
+      }
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text Reveal",
+      "description": "Staggered word or letter entrance. Four effects. Optional on-scroll trigger.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/text-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TextReveal"
+      }
+    },
+    {
+      "name": "count-up",
+      "type": "registry:component",
+      "title": "Count Up",
+      "description": "Animated number that counts when it scrolls into view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/count-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "CountUp"
+      }
+    },
+    {
+      "name": "odometer",
+      "type": "registry:component",
+      "title": "Odometer",
+      "description": "Rolling mechanical digits. Each column spins to its number with a stagger.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/odometer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "Odometer"
+      }
+    },
+    {
+      "name": "type-cycle",
+      "type": "registry:component",
+      "title": "Type Cycle",
+      "description": "Types a word, holds, erases, types the next. Caret included.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/type-cycle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TypeCycle"
+      }
+    },
+    {
+      "name": "block-reveal-text",
+      "type": "registry:component",
+      "title": "Block Reveal Text",
+      "description": "Two colored blocks wipe across each line; the words appear in their wake.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/block-reveal-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "BlockRevealText"
+      }
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "Odometer digits that roll to the new value, formatted with Intl.NumberFormat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/number-ticker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "NumberTicker"
+      }
+    },
+    {
+      "name": "blur-text-reveal",
+      "type": "registry:component",
+      "title": "Blur Text Reveal",
+      "description": "Words or letters rise out of a soft blur one after another as they scroll in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/blur-text-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "BlurTextReveal"
+      }
+    },
+    {
+      "name": "gooey-text",
+      "type": "registry:component",
+      "title": "Gooey Text",
+      "description": "Words condense out of a blur into solid ink. Play it on view, on mount, or scrub it with the scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/gooey-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "GooeyText"
+      }
+    },
+    {
+      "name": "typo-text",
+      "type": "registry:component",
+      "title": "Typo Text",
+      "description": "Types like a person. It slips, notices the squiggle, selects the word and fixes it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/typo-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TypoText"
+      }
+    },
+    {
+      "name": "wave-word",
+      "type": "registry:component",
+      "title": "Wave Word",
+      "description": "A voice recording whose bars grow into the word being said. Point at the word and it turns back into sound.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/wave-word.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "WaveWord"
+      }
+    },
+    {
+      "name": "whip-text",
+      "type": "registry:component",
+      "title": "Whip Text",
+      "description": "Words thrown into place from both sides, smeared by their own speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/whip-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "WhipText"
+      }
+    },
+    {
+      "name": "morph-glyph",
+      "type": "registry:component",
+      "title": "Morph Glyph",
+      "description": "A sentence with a shape in it that melts into the next shape while the words change around it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/morph-glyph.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MorphGlyph"
+      }
+    },
+    {
+      "name": "hand-write",
+      "type": "registry:component",
+      "title": "Hand Write",
+      "description": "Any text written out by hand, stroke by stroke. The letters are built in, so there is no font to load.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/hand-write.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "HandWrite"
+      }
+    },
+    {
+      "name": "ring-write",
+      "type": "registry:component",
+      "title": "Ring Write",
+      "description": "Circles of type that write themselves around the middle, heavy on the outside and light within.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ring-write.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "RingWrite"
+      }
+    },
+    {
+      "name": "marker-text",
+      "type": "registry:component",
+      "title": "Marker Text",
+      "description": "Hand-drawn circles, underlines and highlighter strokes that draw themselves around your words.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/marker-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MarkerText"
+      }
+    },
+    {
+      "name": "gravity-text",
+      "type": "registry:component",
+      "title": "Gravity Text",
+      "description": "Letters with weight. They fall, pile up, and you can pick them up and throw them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/gravity-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "GravityText"
+      }
+    },
+    {
+      "name": "flap-board",
+      "type": "registry:component",
+      "title": "Flap Board",
+      "description": "A station departure board. Every tile flips through the alphabet until it lands on its letter.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/flap-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "FlapBoard"
+      }
+    },
+    {
+      "name": "card-fan",
+      "type": "registry:component",
+      "title": "Card Fan",
+      "description": "A shuffling deck between two lines of text, then it fans open. Hover to toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/card-fan.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "CardFan"
+      }
+    },
+    {
+      "name": "accordion-gallery",
+      "type": "registry:component",
+      "title": "Accordion Gallery",
+      "description": "Panels that stretch open on hover. Horizontal or vertical.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/accordion-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "AccordionGallery"
+      }
+    },
+    {
+      "name": "parallax-columns",
+      "type": "registry:component",
+      "title": "Parallax Columns",
+      "description": "Image columns drifting at different speeds as you scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/parallax-columns.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ParallaxColumns"
+      }
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:component",
+      "title": "Image Compare",
+      "description": "One picture in two states. The divider has weight and stretches with speed. Drag, or use arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/image-compare.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ImageCompare"
+      }
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Seamless infinite scroller in any direction. CSS only.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/marquee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "Marquee"
+      }
+    },
+    {
+      "name": "swipe-deck",
+      "type": "registry:component",
+      "title": "Swipe Deck",
+      "description": "A deck you decide on one card at a time. Throw it left or right, or use the buttons.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/swipe-deck.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SwipeDeck"
+      }
+    },
+    {
+      "name": "custom-cursor",
+      "type": "registry:component",
+      "title": "Custom Cursor",
+      "description": "Blend-mode cursor that grows and shows a label over anything with data-cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/custom-cursor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "CustomCursor"
+      }
+    },
+    {
+      "name": "sticker-trail",
+      "type": "registry:component",
+      "title": "Sticker Trail",
+      "description": "Stickers pop out of the cursor, fling past it with a little overshoot, then shrink away.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/sticker-trail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "StickerTrail"
+      }
+    },
+    {
+      "name": "side-folder",
+      "type": "registry:component",
+      "title": "Side Folder",
+      "description": "A folder standing on its side. The cover swings open like a door and the prints fan out of it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/side-folder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SideFolder"
+      }
+    },
+    {
+      "name": "aperture-reveal",
+      "type": "registry:component",
+      "title": "Aperture Reveal",
+      "description": "A camera iris. The metal blades twist apart and the picture comes through.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/aperture-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ApertureReveal"
+      }
+    },
+    {
+      "name": "motion-smear",
+      "type": "registry:component",
+      "title": "Motion Smear",
+      "description": "Wrap anything and throw it. It blurs and stretches along its path like a film frame.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/motion-smear.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MotionSmear"
+      }
+    },
+    {
+      "name": "liquid-image",
+      "type": "registry:component",
+      "title": "Liquid Image",
+      "description": "Drag the pointer through a picture and it smears like wet paint, then settles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/liquid-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "LiquidImage"
+      }
+    },
+    {
+      "name": "lens-image",
+      "type": "registry:component",
+      "title": "Lens Image",
+      "description": "A magnifying glass over a picture. The rest loses its color while you look closer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/lens-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "LensImage"
+      }
+    },
+    {
+      "name": "spin-badge",
+      "type": "registry:component",
+      "title": "Spin Badge",
+      "description": "Text on a turning ring. Scrolling winds it up, hovering speeds it up or stops it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/spin-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SpinBadge"
+      }
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "description": "A card in the dark and a torch in your hand. The beam trails the pointer and brings out what is hidden there.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/spotlight-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SpotlightCard"
+      }
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:component",
+      "title": "Testimonial Wall",
+      "description": "Columns of quotes scrolling up and down at different speeds. Hover holds a column.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/testimonial-wall.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TestimonialWall"
+      }
+    },
+    {
+      "name": "team-invite",
+      "type": "registry:component",
+      "title": "Team Invite",
+      "description": "Someone picks up a face, swings it over and drops it into the empty seat. The row makes room.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/team-invite.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TeamInvite"
+      }
+    },
+    {
+      "name": "logo-cluster",
+      "type": "registry:component",
+      "title": "Logo Cluster",
+      "description": "Logos burst out of the middle into a loose, turning ring. Reach in and they scatter, bump and drift home.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/logo-cluster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "LogoCluster"
+      }
+    },
+    {
+      "name": "ghosted-chat",
+      "type": "registry:component",
+      "title": "Ghosted Chat",
+      "description": "Messages left on read. They wait, they turn into ghosts, and they float away. Then the reply comes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ghosted-chat.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "GhostedChat"
+      }
+    },
+    {
+      "name": "flip-coin",
+      "type": "registry:component",
+      "title": "Flip Coin",
+      "description": "A thick metal coin with your picture on one side and an engraving on the other. Click to flip it, or drag to spin it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/flip-coin.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "FlipCoin"
+      }
+    },
+    {
+      "name": "morph-card",
+      "type": "registry:component",
+      "title": "Morph Card",
+      "description": "Cards that grow into a dialog. The picture never leaves the screen, it only changes size.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/morph-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MorphCard"
+      }
+    },
+    {
+      "name": "drag-bento",
+      "type": "registry:component",
+      "title": "Drag Bento",
+      "description": "A bento grid your visitors can rearrange. Drag a tile, or focus it and use the arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/drag-bento.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "DragBento"
+      }
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:component",
+      "title": "Avatar Stack",
+      "description": "A pile of faces that makes room for the one you point at.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/avatar-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "AvatarStack"
+      }
+    },
+    {
+      "name": "roll-link",
+      "type": "registry:component",
+      "title": "Roll Link",
+      "description": "Letters roll up one by one on hover to reveal a second color.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/roll-link.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "RollLink"
+      }
+    },
+    {
+      "name": "fill-button",
+      "type": "registry:component",
+      "title": "Fill Button",
+      "description": "Color floods in from exactly where the cursor enters, and drains out where it leaves.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/fill-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "FillButton"
+      }
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:component",
+      "title": "Magnetic Button",
+      "description": "Pulls toward the cursor with spring physics. The label lags for parallax.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/magnetic-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MagneticButton"
+      }
+    },
+    {
+      "name": "shimmer-button",
+      "type": "registry:component",
+      "title": "Shimmer Button",
+      "description": "A light sweep loops across the surface. Three variants, three sizes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/shimmer-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ShimmerButton"
+      }
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "For actions you cannot take back. Hold and it fills with ink, let go and it drains.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/hold-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "HoldButton"
+      }
+    },
+    {
+      "name": "splat-button",
+      "type": "registry:component",
+      "title": "Splat Button",
+      "description": "Every click throws ink out of the button. Drops stretch, fuse and fall.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/splat-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SplatButton"
+      }
+    },
+    {
+      "name": "status-button",
+      "type": "registry:component",
+      "title": "Status Button",
+      "description": "One button that carries the whole request: ask, wait, done or failed. Give it a promise.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/status-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "StatusButton"
+      }
+    },
+    {
+      "name": "clip-reveal-image",
+      "type": "registry:component",
+      "title": "Clip Reveal Image",
+      "description": "Image wipes in from any side with a counter-zoom when it enters view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/clip-reveal-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ClipRevealImage"
+      }
+    },
+    {
+      "name": "scroll-highlight-text",
+      "type": "registry:component",
+      "title": "Scroll Highlight Text",
+      "description": "A paragraph that lights up word by word as you read down the page.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/scroll-highlight-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ScrollHighlightText"
+      }
+    },
+    {
+      "name": "logo-marquee",
+      "type": "registry:component",
+      "title": "Logo Marquee",
+      "description": "Endless trusted-by strip. Hover eases it to a stop, drag scrubs it with inertia.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/logo-marquee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "LogoMarquee"
+      }
+    },
+    {
+      "name": "ink-drip",
+      "type": "registry:component",
+      "title": "Ink Drip",
+      "description": "The section above melts over an image. Drips stretch as you scroll and fuse where they meet.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ink-drip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "InkDrip"
+      }
+    },
+    {
+      "name": "zoom-through",
+      "type": "registry:component",
+      "title": "Zoom Through",
+      "description": "Scroll flies the camera through the hole in a letter and out into the next scene.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/zoom-through.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ZoomThrough"
+      }
+    },
+    {
+      "name": "pill-nav",
+      "type": "registry:component",
+      "title": "Pill Nav",
+      "description": "Tab bar with a spring indicator that follows hover. Pill, underline or invert.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/pill-nav.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "PillNav"
+      }
+    },
+    {
+      "name": "progress-tracker",
+      "type": "registry:component",
+      "title": "Progress Tracker",
+      "description": "A checklist that fills up like a glass. Every tick pours a little more in and sets it rocking.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/progress-tracker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ProgressTracker"
+      }
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Notices piled like cards. Tap to fan them out, throw one sideways to be done with it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/notification-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "NotificationStack"
+      }
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:component",
+      "title": "Reaction Bar",
+      "description": "Fat reaction buttons. A tap throws a handful of the same shape, rolls the number and fills the pill.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/reaction-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ReactionBar"
+      }
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "A switch whose pill stretches ahead of itself. Letters change color exactly where it passes. Drag it or use the arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/segmented-control.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SegmentedControl"
+      }
+    },
+    {
+      "name": "proximity-finder",
+      "type": "registry:component",
+      "title": "Proximity Finder",
+      "description": "Hot and cold. An arrow points at something hidden, counts down the distance and warms up as you get close.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/proximity-finder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ProximityFinder"
+      }
+    },
+    {
+      "name": "trail-clock",
+      "type": "registry:component",
+      "title": "Trail Clock",
+      "description": "An analog clock with the real time. Wind it and the hands race round, smear, and settle back on now.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/trail-clock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "TrailClock"
+      }
+    },
+    {
+      "name": "unfold-window",
+      "type": "registry:component",
+      "title": "Unfold Window",
+      "description": "A picture window you can throw around. Details fold out of its side and a voice note drops from below.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/unfold-window.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "UnfoldWindow"
+      }
+    },
+    {
+      "name": "wave-player",
+      "type": "registry:component",
+      "title": "Wave Player",
+      "description": "A voice note you can play, scrub and speed up. The bars jump as the playhead passes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/wave-player.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "WavePlayer"
+      }
+    },
+    {
+      "name": "select-toolbar",
+      "type": "registry:component",
+      "title": "Select Toolbar",
+      "description": "Select any text and get handles you can drag and a toolbar to copy or highlight it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/select-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SelectToolbar"
+      }
+    },
+    {
+      "name": "viewfinder",
+      "type": "registry:component",
+      "title": "Viewfinder",
+      "description": "A camera for a picture you already have. Tap to focus, zoom, press the shutter and the shot drops into the roll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/viewfinder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "Viewfinder"
+      }
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Light and dark, with the new theme wiping over the whole page as a circle or running down like ink.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ThemeToggle"
+      }
+    },
+    {
+      "name": "code-input",
+      "type": "registry:component",
+      "title": "Code Input",
+      "description": "One-time code field with digits that pop in. Paste and phone autofill work, wrong codes shake.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/code-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "CodeInput"
+      }
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:component",
+      "title": "Elastic Slider",
+      "description": "A slider made of rubber. It swells under your finger and stretches when you pull past the end.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/elastic-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ElasticSlider"
+      }
+    },
+    {
+      "name": "scrub-chart",
+      "type": "registry:component",
+      "title": "Scrub Chart",
+      "description": "A line chart that draws itself, then lets you scrub through it with the pointer or the arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/scrub-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ScrubChart"
+      }
+    },
+    {
+      "name": "iris-stage",
+      "type": "registry:component",
+      "title": "Iris Stage",
+      "description": "Scenes that open out of the exact point you click, through a soft round shutter.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/iris-stage.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "IrisStage"
+      }
+    },
+    {
+      "name": "morph-menu",
+      "type": "registry:component",
+      "title": "Morph Menu",
+      "description": "The button does not open a menu, it becomes the menu. Works from the keyboard too.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/morph-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "MorphMenu"
+      }
+    },
+    {
+      "name": "gooey-tabs",
+      "type": "registry:component",
+      "title": "Gooey Tabs",
+      "description": "The highlight is a drop of ink. It stretches, thins and snaps to the next tab.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/gooey-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "GooeyTabs"
+      }
+    },
+    {
+      "name": "section-rail",
+      "type": "registry:component",
+      "title": "Section Rail",
+      "description": "Reading progress as a ruler. Ticks swell where you are, long ones jump to a section.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/section-rail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "SectionRail"
+      }
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:component",
+      "title": "Dot Field",
+      "description": "A grid of dots that scatter from the cursor and spring home.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/dot-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "DotField"
+      }
+    },
+    {
+      "name": "ink-flow",
+      "type": "registry:component",
+      "title": "Ink Flow",
+      "description": "Three inks folding into each other like paint in water. A WebGL shader the pointer can push around.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ink-flow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "InkFlow"
+      }
+    },
+    {
+      "name": "dither-field",
+      "type": "registry:component",
+      "title": "Dither Field",
+      "description": "Drifting clouds printed in one-bit pixels, halftone dots or engraved lines. Darkens around the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/dither-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "DitherField"
+      }
+    },
+    {
+      "name": "contour-map",
+      "type": "registry:component",
+      "title": "Contour Map",
+      "description": "A living topographic map. A hill rises under the pointer and the lines close in around it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/contour-map.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ContourMap"
+      }
+    },
+    {
+      "name": "ink-blobs",
+      "type": "registry:component",
+      "title": "Ink Blobs",
+      "description": "Flat blobs that swim, touch and fuse into new colors. One of them sticks to the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/ink-blobs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "InkBlobs"
+      }
+    },
+    {
+      "name": "pixel-ripple",
+      "type": "registry:component",
+      "title": "Pixel Ripple",
+      "description": "A wall of tiles. Click anywhere and a ring of ink runs through it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/pixel-ripple.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "PixelRipple"
+      }
+    },
+    {
+      "name": "thinking-loader",
+      "type": "registry:component",
+      "title": "Thinking Loader",
+      "description": "The model-is-working chip. Phases roll through, the chip glides to fit, a check draws when done.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/thinking-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ThinkingLoader"
+      }
+    },
+    {
+      "name": "shimmer-loader",
+      "type": "registry:component",
+      "title": "Shimmer Loader",
+      "description": "Thinking label with a light band running through the letters. Ships a synced Skeleton too.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/shimmer-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ShimmerText"
+      }
+    },
+    {
+      "name": "model-wheel",
+      "type": "registry:component",
+      "title": "Model Wheel",
+      "description": "Big names on a heavy drum. Flick it, use the arrow keys, or let it turn.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/model-wheel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "ModelWheel"
+      }
+    },
+    {
+      "name": "agent-team",
+      "type": "registry:component",
+      "title": "Agent Team",
+      "description": "A job drips out of the prompt as three agents. They do their part, flow back in, and the prompt turns into the answer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/agent-team.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "AgentTeam"
+      }
+    },
+    {
+      "name": "bubble-chat",
+      "type": "registry:component",
+      "title": "Bubble Chat",
+      "description": "What you type lifts out of the box and becomes a bubble, and the typing dots turn into the answer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/bubble-chat.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "BubbleChat"
+      }
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:component",
+      "title": "Prompt Box",
+      "description": "Chat input for an AI product. It grows, suggests ideas, switches tools and can stop a running answer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/prompt-box.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "PromptBox"
+      }
+    },
+    {
+      "name": "stream-text",
+      "type": "registry:component",
+      "title": "Stream Text",
+      "description": "An answer that arrives the way a model writes it. Feed it a live stream and only new words animate.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/stream-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "StreamText"
+      }
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "A living orb for voice agents: idle, listening, thinking, speaking. Feed it a live audio level.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://twirlui.vercel.app/r/twirl-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/twirl/voice-orb.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "exportName": "VoiceOrb"
+      }
+    }
+  ]
+}
