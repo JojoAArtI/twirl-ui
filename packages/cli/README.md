@@ -1,6 +1,6 @@
 # Twirl UI
 
-103 animated React components: liquid type, preloaders, image intros, galleries, scroll scenes and AI agent UI.
+129 animated React components: liquid type, preloaders, image intros, galleries, scroll scenes and AI agent UI.
 Copy and paste them, install them with `npx`, or hand an AI tool a ready-made prompt.
 
 Built with React, Tailwind CSS and [Motion](https://motion.dev). Every component is a single file you own.
@@ -16,7 +16,7 @@ npx twirl-ui@latest list                 # everything available
 Already use shadcn? Free components work with its CLI too:
 
 ```bash
-npx shadcn@latest add https://twirlui.vercel.app/r/aurora-hero.json
+npx shadcn@latest add https://twirlui.vercel.app/r/hello-loader.json
 ```
 
 Then import the theme once in your global CSS:
@@ -77,27 +77,19 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Capsule Loader | Intros | Free |
 | Grid Dive | Intros | Pro |
 | Mosaic Burst | Intros | Pro |
-| Gallery Collapse | Intros | Free |
 | Zoom Frame Intro | Intros | Pro |
 | Split Logo Reveal | Intros | Pro |
 | Hero Expand Intro | Intros | Pro |
-| Aurora Hero | Heroes | Free |
-| Particle Hero | Heroes | Pro |
-| Orbit Hero | Heroes | Pro |
-| Halftone Image | Heroes | Pro |
+| Spoke Loader | Intros | Free |
 | ASCII Image | Heroes | Free |
 | Ink Hero | Heroes | Free |
+| Scene Reel | Heroes | Free |
 | Word Window | Text | Free |
-| Text Vortex | Text | Pro |
 | Photo Stack Word | Text | Pro |
-| Letter Scatter | Text | Free |
 | Echo Type | Text | Free |
-| Stripe Marquee | Text | Free |
 | Inline Image Text | Text | Pro |
-| Image Type | Text | Free |
 | Velocity Marquee | Text | Pro |
 | Text Reveal | Text | Free |
-| Scramble Text | Text | Pro |
 | Count Up | Text | Free |
 | Odometer | Text | Free |
 | Type Cycle | Text | Free |
@@ -106,11 +98,19 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Number Ticker | Text | Free |
 | Blur Text Reveal | Text | Free |
 | Gooey Text | Text | Free |
+| Typo Text | Text | Free |
+| Wave Word | Text | Free |
+| Whip Text | Text | Free |
+| Morph Glyph | Text | Free |
+| Hand Write | Text | Free |
+| Ring Write | Text | Free |
+| Marker Text | Text | Free |
+| Gravity Text | Text | Free |
+| Flap Board | Text | Free |
 | Folder Fan | Galleries | Pro |
 | Image Ring | Galleries | Pro |
 | Ribbon Carousel | Galleries | Pro |
 | Card Fan | Galleries | Free |
-| Blur Morph Slideshow | Galleries | Free |
 | Accordion Gallery | Galleries | Free |
 | Drag Gallery | Galleries | Pro |
 | Index Grid | Galleries | Pro |
@@ -121,29 +121,36 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Card Slider | Sliders | Pro |
 | Marquee | Sliders | Free |
 | Depth Slider | Sliders | Pro |
+| Swipe Deck | Sliders | Free |
 | Image Trail | Hover | Pro |
 | Custom Cursor | Hover | Free |
 | Hover Reveal List | Hover | Pro |
 | Cursor Reveal | Hover | Pro |
-| RGB Split Image | Hover | Free |
 | Sticker Trail | Hover | Free |
 | Side Folder | Hover | Free |
+| Aperture Reveal | Hover | Free |
+| Motion Smear | Hover | Free |
+| Liquid Image | Hover | Free |
+| Lens Image | Hover | Free |
+| Spin Badge | Hover | Free |
 | Spotlight Card | Cards | Free |
 | Tilt Card | Cards | Pro |
-| Beam Border | Cards | Pro |
 | Paper Fold | Cards | Pro |
 | Testimonial Wall | Cards | Free |
 | Team Invite | Cards | Free |
 | Logo Cluster | Cards | Free |
-| Frost Cloud | Cards | Free |
-| Tab Overload | Cards | Free |
 | Ghosted Chat | Cards | Free |
-| Lead Sourcing | Cards | Free |
-| Enrichment Orbit | Cards | Free |
+| Flip Coin | Cards | Free |
+| Morph Card | Cards | Free |
+| Drag Bento | Cards | Free |
+| Avatar Stack | Cards | Free |
 | Roll Link | Buttons | Free |
 | Fill Button | Buttons | Free |
 | Magnetic Button | Buttons | Free |
 | Shimmer Button | Buttons | Free |
+| Hold Button | Buttons | Free |
+| Splat Button | Buttons | Free |
+| Status Button | Buttons | Free |
 | Pinned Panels | Scroll | Pro |
 | Horizontal Scroll | Scroll | Pro |
 | Scroll Stack | Scroll | Pro |
@@ -152,27 +159,46 @@ The theme also ships a visible `:focus-visible` ring in your accent color.
 | Orbit Cards | Scroll | Pro |
 | Logo Marquee | Scroll | Free |
 | Ink Drip | Scroll | Free |
+| Zoom Through | Scroll | Free |
 | Pill Nav | Interface | Free |
 | Toast Stack | Interface | Pro |
 | Flip Countdown | Interface | Pro |
 | Dock | Interface | Pro |
+| Progress Tracker | Interface | Free |
+| Notification Stack | Interface | Free |
+| Reaction Bar | Interface | Free |
+| Segmented Control | Interface | Free |
+| Proximity Finder | Interface | Free |
+| Trail Clock | Interface | Free |
+| Unfold Window | Interface | Free |
+| Wave Player | Interface | Free |
+| Select Toolbar | Interface | Free |
+| Viewfinder | Interface | Free |
+| Theme Toggle | Interface | Free |
+| Code Input | Interface | Free |
+| Elastic Slider | Interface | Free |
+| Scrub Chart | Interface | Free |
 | Menu Overlay | Navigation | Pro |
 | Curtain Transition | Navigation | Pro |
 | Push Menu | Navigation | Pro |
-| Grid Background | Backgrounds | Free |
+| Iris Stage | Navigation | Free |
+| Morph Menu | Navigation | Free |
+| Gooey Tabs | Navigation | Free |
+| Section Rail | Navigation | Free |
 | Dot Field | Backgrounds | Free |
+| Ink Flow | Backgrounds | Free |
+| Dither Field | Backgrounds | Free |
+| Contour Map | Backgrounds | Free |
+| Ink Blobs | Backgrounds | Free |
+| Pixel Ripple | Backgrounds | Free |
 | Thinking Loader | AI | Free |
-| Decision Inbox | AI | Free |
-| Progress Tracker | AI | Free |
-| Notification Stack | AI | Free |
-| Reaction Bar | AI | Free |
-| Tool Call Card | AI | Free |
-| Segmented Control | AI | Free |
 | Shimmer Loader | AI | Free |
 | Model Wheel | AI | Free |
-| Integration Beam | AI | Free |
 | Agent Team | AI | Free |
-| Layer Stack | AI | Free |
+| Bubble Chat | AI | Free |
+| Prompt Box | AI | Free |
+| Stream Text | AI | Free |
+| Voice Orb | AI | Free |
 
 Each one has live controls, a code view, a usage snippet that updates as you tweak, and a **Copy prompt** button on the docs site.
 

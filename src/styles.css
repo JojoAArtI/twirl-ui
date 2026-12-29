@@ -24,3 +24,6 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* sugar-high code colors (code blocks are always dark) */
 .sh { --sh-class:#ffb38a; --sh-identifier:#efece4; --sh-sign:#8a857a; --sh-property:#9fb0ff; --sh-entity:#ff8a5c; --sh-jsxliterals:#efece4; --sh-string:#8fd6a8; --sh-keyword:#ff5a1f; --sh-comment:#5c5850; }
+
+/* Section components are 480px tall by default. Here they fill the frame around them. */
+.fill > section.h-\[480px\] { height: 100% !important; }

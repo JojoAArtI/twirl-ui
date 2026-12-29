@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-input",
+  "type": "registry:component",
+  "title": "Code Input",
+  "description": "One-time code field with digits that pop in. Paste and phone autofill work, wrong codes shake.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/code-input.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useRef, useState } from \"react\";\n\nexport type CodeInputProps = {\n  length?: number;\n  /** The right answer, for the demo. In a real form use onComplete. */\n  answer?: string;\n  /** Resolve true to accept, false to shake and clear. */\n  onComplete?: (code: string) => boolean | Promise<boolean>;\n  mask?: boolean;\n  label?: string;\n  className?: string;\n};\n\nconst spring = { type: \"spring\", stiffness: 520, damping: 26 } as const;\n\n/** One-time code field. A single real input sits on top, so paste and phone autofill just work. */\nexport function CodeInput({ length = 6, answer = \"204826\", onComplete, mask = false, label = \"One-time code\", className = \"\" }: CodeInputProps) {\n  const [v, setV] = useState(\"\");\n  const [focus, setFocus] = useState(false);\n  const [state, setState] = useState<\"typing\" | \"wrong\" | \"right\">(\"typing\");\n  const input = useRef<HTMLInputElement>(null);\n  const change = async (raw: string) => {\n    if (state !== \"typing\") return;\n    const next = raw.replace(/\\D/g, \"\").slice(0, length);\n    setV(next);\n    if (next.length < length) return;\n    const ok = onComplete ? await onComplete(next) : next === answer.slice(0, length);\n    setState(ok ? \"right\" : \"wrong\");\n    if (!ok) setTimeout(() => { setV(\"\"); setState(\"typing\"); input.current?.focus(); }, 700);\n  };\n  return (\n    <div className={`text-center ${className}`}>\n      <motion.div className=\"relative inline-flex gap-2\" animate={{ x: state === \"wrong\" ? [0, -14, 12, -9, 6, 0] : 0 }} transition={{ duration: 0.5 }}>\n        {Array.from({ length }, (_, i) => {\n          const here = focus && state === \"typing\" && i === Math.min(v.length, length - 1);\n          return (\n            <motion.span\n              key={i} aria-hidden\n              className=\"relative grid h-14 w-10 place-items-center overflow-hidden bg-[var(--twirl-bg,#f6f6f6)] text-2xl font-extrabold tabular-nums text-[var(--twirl-fg,#1a1a1a)] md:h-20 md:w-16 md:text-4xl\"\n              style={{ borderRadius: 16, boxShadow: here ? \"0 0 0 2px var(--twirl-accent,#ff5a1f)\" : \"0 0 0 1px var(--twirl-border,rgba(26,26,26,.13))\" }}\n              animate={state === \"right\" ? { y: [0, -12, 0], backgroundColor: \"var(--twirl-accent-3,#1f7a52)\", color: \"#ffffff\" } : {}}\n              transition={{ delay: i * 0.05, duration: 0.4 }}\n            >\n              {v[i] && <motion.span key={v[i] + i} initial={{ y: 34, scale: 0.5, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} transition={spring}>{mask ? \"•\" : v[i]}</motion.span>}\n              {here && !v[i] && <motion.span className=\"h-1/2 w-0.5 bg-[var(--twirl-accent,#ff5a1f)]\" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 1] }} />}\n            </motion.span>\n          );\n        })}\n        <input\n          ref={input} value={v} onChange={(e) => change(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}\n          // keep the caret at the end, the boxes always fill left to right\n          onSelect={(e) => { const n = e.currentTarget.value.length; if (e.currentTarget.selectionEnd !== n) e.currentTarget.setSelectionRange(n, n); }}\n          inputMode=\"numeric\" autoComplete=\"one-time-code\" aria-label={label} aria-invalid={state === \"wrong\"}\n          className=\"absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent focus-visible:outline-none!\"\n        />\n      </motion.div>\n      <p aria-live=\"polite\" className=\"mt-5 text-sm font-medium text-[var(--twirl-muted,#666)]\">{state === \"right\" ? \"That is the one\" : state === \"wrong\" ? \"Not that one, try again\" : onComplete ? label : `Type ${answer.slice(0, length)}`}</p>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "CodeInput"
+  }
+}

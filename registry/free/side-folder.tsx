@@ -1,160 +1,57 @@
 "use client";
-
-import { useId } from "react";
-
-/*
- * Side Folder – a glassy folder turned on its side, in a single self-contained file.
- * Three documents peek out to the right from behind a frosted front pocket with a tab on its edge.
- * Hover the folder: the pocket swings forward and every document slides out on its own.
- * The artwork scales with its container and keeps a 3 : 2 frame.
- */
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { useState } from "react";
 
 export type SideFolderProps = {
+  /** Up to four prints. */
+  images?: string[];
+  title?: string;
+  note?: string;
+  color?: string;
+  ink?: string;
+  onOpen?: () => void;
   className?: string;
-  /** Accessible description of the scene */
-  label?: string;
 };
 
-/* Front pocket on a 380 × 520 grid: a narrow top part and a wider tab towards the bottom */
-const FRONT =
-  "M40 0H290Q330 0 330 40V318Q330 338 344 348L364 362Q380 372 380 396V480Q380 520 340 520H40Q0 520 0 480V40Q0 0 40 0Z";
-const LINES = [78, 180, 140, 175, 126, 168, 110];
-/* A mask (unlike clip-path: url()) also cuts the frosted blur to the pocket shape, and scales with the box */
-const MASK = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 520' preserveAspectRatio='none'><path d='${FRONT}'/></svg>`,
-)}") 0 0 / 100% 100% no-repeat`;
+const SHOTS = ["/demo/06.webp", "/demo/13.webp", "/demo/01.webp", "/demo/08.webp"];
+const spring = { type: "spring", stiffness: 210, damping: 19 } as const;
 
-export function SideFolder({
-  className,
-  label = "Blue folder on its side, with three documents peeking out behind a frosted front pocket",
-}: SideFolderProps) {
-  const id = "twirl-sf" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
-
+/** A folder standing on its side. The cover swings open like a door and the prints fan out of it. */
+export function SideFolder({ images = SHOTS, title = "Summer", note = "4 prints", color = "var(--twirl-accent,#ff5a1f)", ink = "var(--twirl-ink,#1a1a1a)", onOpen, className = "" }: SideFolderProps) {
+  const [open, setOpen] = useState(false), reduced = useReducedMotion(), shots = images.slice(0, 4), mid = (shots.length - 1) / 2;
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], reduced ? [0, 0] : [-11, 11]), { stiffness: 160, damping: 18 }), tiltX = useSpring(useTransform(my, [-0.5, 0.5], reduced ? [0, 0] : [9, -9]), { stiffness: 160, damping: 18 });
+  const set = (v: boolean) => { if (v && !open) onOpen?.(); setOpen(v); };
   return (
-    <div className={["twirl-sf", className].filter(Boolean).join(" ")} role="img" aria-label={label}>
-      {/* React 19 hoists this into <head> once, no matter how many instances render */}
-      <style href="twirl-side-folder" precedence="default">
-        {css}
-      </style>
-      <div className="twirl-sf-icon" aria-hidden="true">
-        {/* Back of the folder */}
-        <svg className="twirl-sf-layer twirl-sf-back" viewBox="0 0 440 520">
-          <defs>
-            <filter id={`${id}-hl`} x="-10%" y="-10%" width="120%" height="120%">
-              <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
-              <feOffset in="blur" dy="3" result="offset" />
-              <feComposite in="blur" in2="offset" operator="arithmetic" k2="1" k3="-1" result="diff" />
-              <feFlood floodColor="#fff" floodOpacity="0.65" />
-              <feComposite in2="diff" operator="in" result="light" />
-              <feComposite in="light" in2="SourceAlpha" operator="in" />
-            </filter>
-          </defs>
-          <rect x="0" y="18" width="440" height="486" rx="36" fill="#5bb7ea" />
-          <rect x="0" y="18" width="440" height="486" rx="36" fill="#000" filter={`url(#${id}-hl)`} />
-        </svg>
-
-        {/* Documents – each one slides out on its own */}
-        <svg className="twirl-sf-layer" viewBox="0 0 440 520">
-          <defs>
-            <linearGradient id={`${id}-paper`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fff" />
-              <stop offset="100%" stopColor="#eaf2f8" />
-            </linearGradient>
-            <symbol id={`${id}-doc`} overflow="visible">
-              <rect x="0.6" y="0.6" width="278.8" height="348.8" rx="19.4" fill={`url(#${id}-paper)`} stroke="rgba(0,0,0,0.12)" strokeWidth="1.2" />
-              {LINES.map((w, i) => (
-                <rect key={i} x="30" y={87 + i * 28} width={w} height="9" rx="4.5" fill="rgba(0,0,0,0.12)" />
-              ))}
-            </symbol>
-          </defs>
-          <g transform="scale(1.15)">
-            <use className="twirl-sf-doc twirl-sf-doc--top" href={`#${id}-doc`} />
-            <use className="twirl-sf-doc twirl-sf-doc--bottom" href={`#${id}-doc`} />
-            <use className="twirl-sf-doc twirl-sf-doc--middle" href={`#${id}-doc`} />
-          </g>
-        </svg>
-
-        {/* Frosted front pocket */}
-        <div className="twirl-sf-front">
-          <svg viewBox="0 0 380 520">
-            <path d={FRONT} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="4" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <button
+      type="button" aria-expanded={open} aria-label={`${title}, ${note}`}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") set(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") { set(false); mx.set(0); my.set(0); } }}
+      onPointerMove={(e) => { const b = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - b.left) / b.width - 0.5); my.set((e.clientY - b.top) / b.height - 0.5); }}
+      onClick={(e) => { if (e.detail === 0 || matchMedia("(hover: none)").matches) set(!open); }}
+      className={`relative block h-[400px] w-full max-w-[520px] rounded-[40px] ${className}`} style={{ perspective: 1300 }}
+    >
+      <motion.span className="absolute left-1/2 top-1/2 block h-[290px] w-[220px] [transform-style:preserve-3d]" style={{ x: "-50%", y: "-50%", rotateY: tiltY, rotateX: tiltX }}>
+        <motion.span className="absolute inset-0 block [transform-style:preserve-3d]" initial={false} animate={{ x: open ? -64 : 0, rotate: open ? -3 : 0 }} transition={spring}>
+          {/* Back board with its tab on the right edge. */}
+          <span className="absolute inset-0 block rounded-[24px]" style={{ background: `color-mix(in oklab, ${color} 74%, #000)` }} />
+          <span className="absolute -right-6 top-7 block h-24 w-12 rounded-r-[20px]" style={{ background: `color-mix(in oklab, ${color} 74%, #000)` }} />
+          {shots.map((s, i) => (
+            <motion.span
+              key={s + i} className="absolute left-3 top-3 block h-[266px] w-[196px] overflow-hidden rounded-[16px] border-[6px] border-[var(--twirl-paper,#f6f6f6)] bg-[var(--twirl-paper,#f6f6f6)] shadow-[0_14px_30px_-12px_rgba(0,0,0,.55)]"
+              style={{ transformOrigin: "0% 100%" }} initial={false}
+              animate={open ? { x: 58 + i * 34, y: -10 + Math.abs(i - mid) * 5, rotate: (i - mid) * 11 + 7, z: 6 + i * 6, scale: 0.96 } : { x: 10 - i * 3, y: i * 2, rotate: 0, z: 1 + i, scale: 0.97 }}
+              transition={reduced ? { duration: 0 } : { ...spring, damping: 16, delay: open ? 0.05 + (shots.length - 1 - i) * 0.05 : i * 0.03 }}
+            ><img src={s} alt="" draggable={false} className="h-full w-full rounded-[10px] object-cover" /></motion.span>
+          ))}
+          <motion.span className="absolute inset-0 block origin-left [transform-style:preserve-3d]" initial={false} animate={{ rotateY: open ? -62 : 0, z: 34 }} transition={reduced ? { duration: 0 } : { ...spring, damping: 14 }}>
+            <span className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[24px] p-6 text-left" style={{ background: color, color: ink }}>
+              <motion.span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent" initial={false} animate={{ opacity: open ? 1 : 0.12 }} />
+              <svg aria-hidden viewBox="0 0 24 24" className="relative w-14" fill="currentColor"><path d="M12 1.5C13 8.5 15.5 11 22.5 12C15.5 13 13 15.5 12 22.5C11 15.5 8.5 13 1.5 12C8.5 11 11 8.5 12 1.5Z" /></svg>
+              <span className="relative"><b className="block text-4xl font-extrabold leading-none tracking-[-0.05em]">{title}</b><span className="mt-2 block text-lg font-medium">{note}</span></span>
+            </span>
+          </motion.span>
+        </motion.span>
+      </motion.span>
+    </button>
   );
 }
-
-/* ---------- Styles ---------- */
-
-const css = /* css */ `
-.twirl-sf {
-  --twirl-sf-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  container-type: inline-size;
-}
-
-/* The folder is drawn on a 440 × 520 grid; cqw keeps every detail in proportion */
-.twirl-sf-icon {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 37%;
-  aspect-ratio: 440 / 520;
-  container-type: inline-size;
-  perspective: 260cqw;
-  perspective-origin: 40% 50%;
-  transform: translate(-50%, -50%);
-  transition: transform 0.6s var(--twirl-sf-ease);
-}
-.twirl-sf-icon:hover { transform: translate(-50%, -50%) scale(1.03); }
-
-.twirl-sf-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.twirl-sf-back {
-  filter:
-    drop-shadow(0 5.4cqw 6.4cqw rgba(60, 130, 180, 0.28))
-    drop-shadow(0 1.8cqw 2.7cqw rgba(60, 130, 180, 0.16))
-    drop-shadow(0 0.45cqw 0.9cqw rgba(60, 130, 180, 0.1));
-}
-
-/* Documents, in the 1.15 scaled space of the stack */
-.twirl-sf-doc {
-  transform-box: fill-box;
-  transform-origin: center;
-  filter: drop-shadow(0 3px 4px rgba(0, 30, 60, 0.18));
-  transition: transform 0.55s var(--twirl-sf-ease);
-}
-.twirl-sf-doc--top    { transform: translate(83px, 43px) rotate(3deg); }
-.twirl-sf-doc--bottom { transform: translate(78px, 68px) rotate(4deg); }
-.twirl-sf-doc--middle { transform: translate(73px, 56px) rotate(-2deg); }
-.twirl-sf-icon:hover .twirl-sf-doc--top    { transform: translate(100px, 35px) rotate(6deg); }
-.twirl-sf-icon:hover .twirl-sf-doc--bottom { transform: translate(93px, 75px) rotate(7deg); }
-.twirl-sf-icon:hover .twirl-sf-doc--middle { transform: translate(95px, 54px) rotate(0deg); }
-
-/* Pocket: hinged on its left edge, it swings its right edge towards you on hover */
-.twirl-sf-front {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 86.3636%;
-  height: 100%;
-  -webkit-mask: ${MASK};
-  mask: ${MASK};
-  background:
-    linear-gradient(180deg, rgba(0, 40, 75, 0) 76%, rgba(0, 40, 75, 0.26) 100%),
-    linear-gradient(160deg, rgba(132, 214, 248, 0.45) 0%, rgba(69, 170, 220, 0.45) 100%);
-  -webkit-backdrop-filter: blur(4.5cqw) saturate(1.1);
-  backdrop-filter: blur(4.5cqw) saturate(1.1);
-  transform-origin: 0 50%;
-  transition: transform 0.6s var(--twirl-sf-ease);
-}
-.twirl-sf-front svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.twirl-sf-icon:hover .twirl-sf-front { transform: translateZ(3cqw) rotateY(-12deg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .twirl-sf-icon, .twirl-sf-doc, .twirl-sf-front { transition: none; }
-}
-`;

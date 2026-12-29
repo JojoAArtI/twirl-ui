@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spin-badge",
+  "type": "registry:component",
+  "title": "Spin Badge",
+  "description": "Text on a turning ring. Scrolling winds it up, hovering speeds it up or stops it.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/spin-badge.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useVelocity } from \"motion/react\";\nimport { useRef, type ReactNode } from \"react\";\n\nexport type SpinBadgeProps = {\n  text?: string;\n  /** Diameter in px. */\n  size?: number;\n  /** Seconds per turn. */\n  duration?: number;\n  reverse?: boolean;\n  /** Scrolling spins it up. */\n  scrollBoost?: boolean;\n  /** What hovering does. */\n  hover?: \"stop\" | \"fast\" | \"none\";\n  /** Goes in the middle. */\n  children?: ReactNode;\n  className?: string;\n};\n\nexport function SpinBadge({ text = \"Available for work, say hello\", size = 220, duration = 14, reverse = false, scrollBoost = true, hover = \"fast\", children, className = \"\" }: SpinBadgeProps) {\n  const rotate = useMotionValue(0), rate = useRef(1), over = useRef(false);\n  const still = useReducedMotion();\n  const { scrollY } = useScroll();\n  const velocity = useVelocity(scrollY);\n  useAnimationFrame((_, dt) => {\n    if (still) return;\n    const want = (over.current ? { stop: 0, fast: 5, none: 1 }[hover] : 1) + (scrollBoost ? Math.abs(velocity.get()) / 250 : 0);\n    rate.current += (want - rate.current) * 0.08;\n    rotate.set((rotate.get() + ((reverse ? -1 : 1) * rate.current * dt * 0.36) / duration) % 360);\n  });\n  const chars = [...`${text} • `];\n  return (\n    <div role=\"img\" aria-label={text} onPointerEnter={() => (over.current = true)} onPointerLeave={() => (over.current = false)} className={`relative grid shrink-0 place-items-center text-[var(--twirl-fg,#1a1a1a)] ${className}`} style={{ width: size, height: size }}>\n      <motion.div aria-hidden className=\"absolute inset-0 will-change-transform\" style={{ rotate }}>\n        {chars.map((c, i) => (\n          <span key={i} className=\"absolute inset-0 text-center font-bold leading-none\" style={{ fontSize: Math.min((size * 4.2) / chars.length, size * 0.2), transform: `rotate(${(i / chars.length) * 360}deg)` }}>{c === \"•\" ? <span className=\"text-[var(--twirl-accent,#ff5a1f)]\">●</span> : c}</span>\n        ))}\n      </motion.div>\n      {children ?? (\n        <span aria-hidden className=\"grid place-items-center rounded-full bg-[var(--twirl-accent,#ff5a1f)] font-bold text-[var(--twirl-ink,#1a1a1a)]\" style={{ width: size * 0.46, height: size * 0.46, fontSize: size * 0.22 }}>↗</span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "SpinBadge"
+  }
+}

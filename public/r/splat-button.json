@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "splat-button",
+  "type": "registry:component",
+  "title": "Splat Button",
+  "description": "Every click throws ink out of the button. Drops stretch, fuse and fall.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/splat-button.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useId, useState, type ButtonHTMLAttributes, type ReactNode } from \"react\";\n\nexport type SplatButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\"> & {\n  /** Drops thrown per click. */\n  drops?: number;\n  /** How far they fly, in px. */\n  spread?: number;\n  colors?: string[];\n  /** Drops fuse like liquid instead of flying as dots. */\n  gooey?: boolean;\n  children?: ReactNode;\n};\n\ntype Drop = { x: number; y: number; r: number; c: string; d: number };\n\n/** Every click throws ink out of the button. */\nexport function SplatButton({ drops = 18, spread = 150, colors = [\"var(--twirl-accent,#ff5a1f)\", \"var(--twirl-accent-2,#2440ff)\", \"var(--twirl-fg,#1a1a1a)\"], gooey = true, children = \"Make a mess\", className = \"\", onClick, ...props }: SplatButtonProps) {\n  const id = `splat${useId().replace(/\\W/g, \"\")}`;\n  const [bursts, setBursts] = useState<{ id: number; drops: Drop[] }[]>([]);\n  const fire = () => {\n    const id = Math.random();\n    setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 1500); // the slowest drop is gone after 1.35s\n    setBursts((b) => [...b.slice(-3), {\n    id,\n    drops: Array.from({ length: drops }, (_, i) => {\n      const a = (i / drops) * Math.PI * 2 + Math.random() * 0.6, far = spread * (0.45 + Math.random() * 0.65);\n      return { x: Math.cos(a) * far * 1.25, y: Math.sin(a) * far * 0.8, r: 8 + Math.random() * 24, c: colors[i % colors.length], d: 0.6 + Math.random() * 0.5 };\n    }),\n    }]);\n  };\n  return (\n    <span className=\"relative isolate inline-block\">\n      <svg aria-hidden className=\"absolute h-0 w-0\"><filter id={id} x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"><feGaussianBlur stdDeviation=\"7\" /><feColorMatrix values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9\" /></filter></svg>\n      <span aria-hidden className=\"pointer-events-none absolute -z-10\" style={{ inset: -spread * 1.6, filter: gooey ? `url(#${id})` : undefined }}>\n          {bursts.map((b) => (\n            <span key={b.id}>\n              {b.drops.map((p, i) => (\n                <motion.span\n                  key={i}\n                  className=\"absolute left-1/2 top-1/2 rounded-full\"\n                  style={{ width: p.r * 2, height: p.r * 2, marginLeft: -p.r, marginTop: -p.r, background: p.c }}\n                  initial={{ x: 0, y: 0, scale: 0.6 }}\n                  animate={{ x: p.x, y: [0, p.y, p.y + 46], scale: [0.6, 1, 0] }}\n                  transition={{ duration: p.d + 0.25, ease: [0.16, 0.9, 0.3, 1], y: { duration: p.d + 0.25, times: [0, 0.55, 1], ease: [\"easeOut\", \"easeIn\"] }, scale: { duration: p.d + 0.25, times: [0, 0.3, 1] } }}\n                />\n              ))}\n            </span>\n          ))}\n      </span>\n      <motion.span className=\"inline-block\" whileTap={{ scale: 0.88 }} transition={{ type: \"spring\", stiffness: 500, damping: 14 }}>\n        <button type=\"button\" onClick={(e) => { fire(); onClick?.(e); }} className={`h-16 rounded-full bg-[var(--twirl-fg,#1a1a1a)] px-10 font-semibold text-[var(--twirl-bg,#f6f6f6)] ${className}`} {...props}>{children}</button>\n      </motion.span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "SplatButton"
+  }
+}

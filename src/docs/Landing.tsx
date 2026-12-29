@@ -5,7 +5,9 @@ import { GooeyText } from "../../registry/free/gooey-text";
 import { InkHero } from "../../registry/free/ink-hero";
 import { InkDrip } from "../../registry/free/ink-drip";
 import { FillButton } from "../../registry/free/fill-button";
-import { defaults, getComponent } from "./lib";
+import { defaults, getComponent, navigate } from "./lib";
+import { passed } from "./props";
+import { applyTheme, encode, loadTheme, presets } from "./theme";
 import { Badge, Code, CopyButton, Lazy, PreviewBoundary, Section } from "./ui";
 
 const BIG = "text-[clamp(44px,8vw,120px)]";
@@ -18,11 +20,11 @@ function Live({ entry, scale = 0.5, className = "" }: { entry: Entry; scale?: nu
     <Lazy className={`relative overflow-hidden bg-[var(--twirl-surface)] ${className}`}>
       {C ? (
         <div inert className="pointer-events-none absolute left-0 top-0 grid origin-top-left place-items-center" style={{ width: pct, height: pct, transform: `scale(${scale})` }}>
-          <div className={entry.frame === "center" ? "" : "w-full"}><PreviewBoundary><Suspense fallback={null}><C {...defaults(entry)} /></Suspense></PreviewBoundary></div>
+          <div className={entry.frame === "center" ? "" : "w-full"}><PreviewBoundary><Suspense fallback={null}><C {...passed(entry, defaults(entry))} /></Suspense></PreviewBoundary></div>
         </div>
       ) : (
-        // Pro sources are not in the public build, so show a painting instead.
-        <img src={`/demo/${String((registry.indexOf(entry) % 24) + 1).padStart(2, "0")}.webp`} alt="" className="h-full w-full object-cover" />
+        // Pro sources are not in the public build, so show their still.
+        <img src={`/og/${entry.name}.jpg`} alt="" className="h-full w-full object-cover" />
       )}
     </Lazy>
   );
@@ -50,7 +52,7 @@ function useFloatingPreview() {
 }
 
 // Free components only: the public build has no pro sources to run.
-const SHOWCASE = ["card-fan", "ascii-image", "agent-team", "blur-morph-slideshow", "letter-scatter", "integration-beam", "dot-field", "image-compare"];
+const SHOWCASE = ["scene-reel", "iris-stage", "ink-flow", "liquid-image", "wave-word", "flip-coin", "voice-orb", "model-wheel", "drag-bento", "agent-team"];
 
 function Showcase() {
   const items = registry.filter((e) => SHOWCASE.includes(e.name)).sort((a, b) => SHOWCASE.indexOf(a.name) - SHOWCASE.indexOf(b.name));
@@ -70,13 +72,13 @@ function Showcase() {
         <div className="relative h-[440px] overflow-hidden rounded-[calc(var(--twirl-radius)*1.75)] bg-[var(--twirl-surface)] md:h-[600px]">
           <AnimatePresence mode="wait">
             <motion.div key={e.name} className="absolute inset-0 grid place-items-center overflow-hidden" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-              <div style={{ "--twirl-bg": "var(--twirl-surface)" } as CSSProperties} className={e.frame === "center" ? "w-full max-w-xl px-6 [&>*]:mx-auto" : "w-full"}><PreviewBoundary><Suspense fallback={null}><C {...defaults(e)} /></Suspense></PreviewBoundary></div>
+              <div style={{ "--twirl-bg": "var(--twirl-surface)" } as CSSProperties} className={e.frame === "center" ? "w-full max-w-xl px-6 [&>*]:mx-auto" : "fill flex h-full w-full items-center"}><PreviewBoundary><Suspense fallback={null}><C {...passed(e, defaults(e))} /></Suspense></PreviewBoundary></div>
             </motion.div>
           </AnimatePresence>
         </div>
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <p className="max-w-xl text-[var(--twirl-muted)]">{e.description}</p>
-          <a href={`#/c/${e.name}`} className="font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Customize it</a>
+          <a href={`/c/${e.name}`} className="font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Customize it</a>
         </div>
       </div>
     </div>
@@ -84,7 +86,7 @@ function Showcase() {
 }
 
 // The most visual free component in each category.
-const FACE = ["hello-loader", "ascii-image", "letter-scatter", "card-fan", "marquee", "rgb-split-image", "spotlight-card", "fill-button", "clip-reveal-image", "pill-nav", "dot-field", "agent-team"];
+const FACE = ["hello-loader", "ascii-image", "wave-word", "card-fan", "marquee", "liquid-image", "drag-bento", "hold-button", "clip-reveal-image", "scrub-chart", "iris-stage", "ink-flow", "voice-orb"];
 
 function Categories() {
   const { setHover, onPointerMove, node } = useFloatingPreview();
@@ -96,7 +98,7 @@ function Categories() {
           const first = all.find((e) => FACE.includes(e.name)) ?? all[0];
           return (
             <li key={cat}>
-              <a href={`#/c/${first.name}`} onPointerEnter={() => setHover(first)} className="group inline-flex items-start justify-center">
+              <a href={`/components?c=${cat}`} onPointerEnter={() => setHover(first)} className="group inline-flex items-start justify-center">
                 <GooeyText as="p" trigger="scrub" text={cat} className={`${BIG} !leading-[1.04] transition-colors duration-300 group-hover:text-[var(--twirl-accent)]`} />
                 <span className="ml-2 mt-[0.6em] text-sm font-semibold text-[var(--twirl-muted)]">{all.length}</span>
               </a>
@@ -105,6 +107,28 @@ function Categories() {
         })}
       </ul>
       {node}
+    </div>
+  );
+}
+
+/** Restyles the whole page from a row of swatches. */
+function Themes() {
+  const [now, setNow] = useState(() => encode(loadTheme()));
+  return (
+    <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <GooeyText text="Make it yours" className={BIG} />
+        <p className="mt-6 max-w-lg text-lg text-[var(--twirl-muted)]">Every component reads the same few CSS variables. Pick a palette and this page follows. Build your own in the studio and copy the CSS.</p>
+        <a href="/theme" className="mt-6 inline-block text-lg font-semibold underline decoration-[var(--twirl-accent)] decoration-2 underline-offset-4">Open the theme studio</a>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {presets.map(({ name, theme: t }) => (
+          <button key={name} aria-pressed={encode(t) === now} onClick={() => { applyTheme(t); setNow(encode(t)); }} className="group flex aspect-[3/4] flex-col justify-between overflow-hidden p-4 text-left outline-offset-2 transition duration-500 hover:-translate-y-1.5 aria-pressed:outline-3 aria-pressed:outline-[var(--twirl-fg)]" style={{ background: t.accent, color: t.ink, borderRadius: t.radius }}>
+            <span className="text-lg font-extrabold tracking-[-0.03em]">{name}</span>
+            <span className="flex gap-1.5">{[t.paper, t.ink, t.accent2, t.accent3].map((c, i) => <i key={i} className="h-6 flex-1" style={{ background: c, borderRadius: t.radius / 3 }} />)}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -128,7 +152,7 @@ function IndexList() {
       <ul className="mt-8" onPointerLeave={() => setHover(null)}>
         {rows.map((e) => (
           <li key={e.name}>
-            <a href={`#/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[var(--twirl-border)] py-3.5 md:grid-cols-[1fr_180px_70px]">
+            <a href={`/c/${e.name}`} onPointerEnter={() => setHover(e)} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-[var(--twirl-border)] py-3.5 md:grid-cols-[1fr_180px_70px]">
               <span className="text-2xl font-extrabold tracking-[-0.03em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 md:text-4xl">{e.title}</span>
               <span className="label hidden text-[var(--twirl-muted)] md:block">{e.category}</span>
               <span className="justify-self-end"><Badge tier={e.tier} /></span>
@@ -144,6 +168,12 @@ function IndexList() {
   );
 }
 
+// Goes into components.json. {name} is filled in by the shadcn CLI.
+const AI_CONFIG = `{
+  "registries": {
+    "@twirl": "${SITE.url}/r/{name}.json"
+  }
+}`;
 const card = "rounded-[calc(var(--twirl-radius)*1.75)]";
 
 export function Landing() {
@@ -159,7 +189,7 @@ export function Landing() {
           {registry.length} animated React components. Copy the code, run one command, or hand the prompt to your AI editor.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <FillButton variant="solid" size="lg" onClick={() => { location.hash = "#/c/ink-hero"; }}>Browse components</FillButton>
+          <FillButton variant="solid" size="lg" onClick={() => navigate("/components")}>Browse components</FillButton>
           <div className="flex h-16 items-center gap-3 rounded-full bg-[var(--twirl-surface)] pl-6 pr-3 font-mono text-[13px]">
             <span className="hidden sm:inline">{install}</span><span className="sm:hidden">npx {SITE.cli}@latest</span>
             <CopyButton text={install} className="!border-0 bg-[var(--twirl-bg)]" />
@@ -187,6 +217,20 @@ export function Landing() {
 
       <Section className="py-[16vh]"><Categories /></Section>
 
+      <Section className="pb-[16vh]"><Themes /></Section>
+
+      <Section className="pb-[16vh]">
+        <GooeyText text="Your AI knows it" className={BIG} />
+        <p className="mb-10 mt-6 max-w-2xl text-lg text-[var(--twirl-muted)]">Add the registry once and Claude Code, Cursor or any shadcn-ready agent can search, read and install Twirl by name. Or paste the prompt from any component page.</p>
+        <div className="grid gap-3 lg:grid-cols-2">
+          <Code lang="json" code={AI_CONFIG} />
+          <div className="grid min-w-0 content-start gap-3">
+            <Code lang="bash" code="npx shadcn@latest mcp init --client claude" />
+            <Code lang="text" code={"Build a landing page hero with @twirl/ink-flow\nas the background and a @twirl/hold-button."} />
+          </div>
+        </div>
+      </Section>
+
       <Section className="scroll-mt-24 pb-[16vh]" id="index">
         <GooeyText text="All of it" className={`mb-10 ${BIG}`} />
         <IndexList />
@@ -197,7 +241,7 @@ export function Landing() {
         <GooeyText as="p" text="Ship forever." delay={0.2} className={`mb-12 ${BIG}`} />
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI and shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", href: "#/c/ink-hero", hi: false },
+            { name: "Free", price: "$0", note: "MIT, forever", items: [`${free} components`, "CLI and shadcn registry", "Copy prompt", "Commercial use"], cta: "Start building", href: "/components", hi: false },
             { name: "Pro", price: "$49", note: "One-time, 1 developer", items: [`All ${registry.length} components`, "Every future drop", "Private CLI access", "Unlimited projects"], cta: "Request access", href: request, hi: true },
             { name: "Team", price: "$149", note: "One-time, up to 10 developers", items: ["Everything in Pro", "Shared license key", "Priority requests", "Invoice billing"], cta: "Request access", href: request, hi: false },
           ].map((p) => (

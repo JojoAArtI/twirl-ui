@@ -20,6 +20,7 @@ export type NumberTickerProps = {
   duration?: number;
   /** Wait before the first count-in, in ms */
   delay?: number;
+  /** Sets the size too: digits follow the font size around them */
   className?: string;
 };
 
@@ -48,7 +49,7 @@ const place = (el: HTMLElement, pos: number) => {
 
 type Roll = { pos: number; from: number; to: number };
 
-export function NumberTicker({ value = 48240, format, locale, duration = 900, delay = 0, className }: NumberTickerProps) {
+export function NumberTicker({ value = 48240, format, locale, duration = 900, delay = 0, className = "text-[5.5rem] font-extrabold tracking-[-0.06em] sm:text-[8rem] md:text-[10rem]" }: NumberTickerProps) {
   const fmtKey = JSON.stringify(format ?? {});
   const text = useMemo(
     // NaN or ∞ (no data yet, a division by zero) shows a dash instead of the raw word
@@ -213,6 +214,9 @@ const css = /* css */ `
 }
 .twirl-nt__col {
   display: inline-block;
+  /* Room for the last pixels of a digit when the text is tightly tracked */
+  padding-right: 0.1em;
+  margin-right: -0.1em;
   height: var(--twirl-nt-lh);
   overflow: hidden;
   /* Soft top and bottom edges while digits pass through */

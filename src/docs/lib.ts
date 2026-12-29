@@ -28,6 +28,14 @@ export function find(name: string) {
   return registry.find((e) => e.name === name);
 }
 
+/** Go to a page of this site without a reload. App listens for popstate. */
+export function navigate(to: string) {
+  history.pushState(null, "", to);
+  scrollTo(0, 0); // before the render, or the sidebar highlight animates from its scrolled position
+  dispatchEvent(new PopStateEvent("popstate"));
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
 export async function copy(text: string) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-smear",
+  "type": "registry:component",
+  "title": "Motion Smear",
+  "description": "Wrap anything and throw it. It blurs and stretches along its path like a film frame.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/motion-smear.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from \"motion/react\";\nimport { useEffect, useId, useRef } from \"react\";\n\nexport type MotionSmearProps = {\n  /** Strength of the blur along the path. */\n  blur?: number;\n  /** How much it stretches with speed, 0-2. */\n  stretch?: number;\n  /** Fly home when released. */\n  snapBack?: boolean;\n  /** Throws itself around until someone grabs it. */\n  demo?: boolean;\n  children?: React.ReactNode;\n  className?: string;\n};\n\n/** Wrap anything. Drag it, and it blurs and stretches along its path like a film frame. */\nexport function MotionSmear({ blur = 1, stretch = 1, snapBack = true, demo = true, children, className = \"\" }: MotionSmearProps) {\n  const id = `smear${useId().replace(/\\W/g, \"\")}`;\n  const x = useMotionValue(0), y = useMotionValue(0);\n  const area = useRef<HTMLDivElement>(null), outer = useRef<HTMLSpanElement>(null), inner = useRef<HTMLSpanElement>(null), gauss = useRef<SVGFEGaussianBlurElement>(null);\n  const smooth = useRef({ v: 0, a: 0 }), touched = useRef(false);\n  const seen = useInView(area), reduced = useReducedMotion();\n\n  useAnimationFrame(() => {\n    const el = outer.current, s = smooth.current;\n    if (!el || !inner.current || reduced) return;\n    const vx = x.getVelocity(), vy = y.getVelocity(), v = Math.hypot(vx, vy);\n    s.v += (v - s.v) * 0.45;\n    if (v > 60) s.a = Math.atan2(vy, vx);\n    const b = Math.min(s.v * 0.0065 * blur, 46), k = 1 + Math.min(s.v * 0.00009 * stretch, 0.45);\n    if (s.v < 25) { if (el.style.filter) { el.style.filter = el.style.transform = inner.current.style.transform = \"\"; } return; }\n    // Turn into the direction of travel, blur and stretch there, then turn the content back.\n    gauss.current?.setAttribute(\"stdDeviation\", `${b.toFixed(1)} 0`);\n    el.style.filter = b > 0.4 ? `url(#${id})` : \"\";\n    el.style.transform = `rotate(${s.a}rad) scale(${k}, ${1 / k})`;\n    inner.current.style.transform = `rotate(${-s.a}rad)`;\n  });\n\n  useEffect(() => {\n    if (!demo || !seen || reduced) return;\n    let i = 0;\n    const t = setInterval(() => {\n      if (touched.current) return;\n      const w = Math.min((area.current?.clientWidth ?? 400) * 0.3, 260), [tx, ty] = [[-w, -36], [w, 44], [w * 0.4, -64], [0, 0]][i++ % 4];\n      const spring = { type: \"spring\", stiffness: 230, damping: 19 } as const;\n      animate(x, tx, spring); animate(y, ty, spring);\n    }, 1150);\n    return () => clearInterval(t);\n  }, [demo, seen, reduced, x, y]);\n\n  return (\n    <div ref={area} className={`grid w-full place-items-center py-20 ${className}`}>\n      <svg aria-hidden className=\"absolute h-0 w-0\"><filter id={id} x=\"-80%\" y=\"-30%\" width=\"260%\" height=\"160%\"><feGaussianBlur ref={gauss} stdDeviation=\"0\" /></filter></svg>\n      <motion.div\n        drag dragMomentum={!snapBack} dragSnapToOrigin={snapBack} dragTransition={{ bounceStiffness: 320, bounceDamping: 17 }}\n        onPointerDown={() => { touched.current = true; x.stop(); y.stop(); }}\n        style={{ x, y }} className=\"cursor-grab touch-none select-none active:cursor-grabbing\"\n      >\n        <span ref={outer} className=\"block\"><span ref={inner} className=\"block\">\n          {children ?? <span className=\"flex items-center gap-4 rounded-[28px] bg-[var(--twirl-accent,#ff5a1f)] p-4 pr-8 text-[var(--twirl-ink,#1a1a1a)]\"><img src=\"https://twirlui.vercel.app/demo/01.webp\" alt=\"\" draggable={false} className=\"h-20 w-20 rounded-2xl object-cover object-top\" /><span className=\"text-4xl font-extrabold tracking-[-0.04em]\">Throw me</span></span>}\n        </span></span>\n      </motion.div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "MotionSmear"
+  }
+}

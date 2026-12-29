@@ -1,6 +1,8 @@
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { motion } from "motion/react";
+import { Component, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { highlight } from "sugar-high";
 import { copy } from "./lib";
+import { toggleSaved, useSaved } from "./saved";
 
 export function CopyButton({ text, label = "Copy", className = "" }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(false);
@@ -18,11 +20,11 @@ export function Code({ code, lang = "tsx", maxH = "max-h-[480px]" }: { code: str
   return (
     <div className="relative overflow-hidden rounded-[var(--twirl-radius)] bg-[#1a1a1a] text-[#efece4]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <span className="label text-white/60">{lang === "bash" ? "Terminal" : lang.toUpperCase()}</span>
+        <span className="label text-white/60">{{ bash: "Terminal", text: "Prompt", json: "components.json" }[lang] ?? lang.toUpperCase()}</span>
         <CopyButton text={code} className="!border-white/15 !text-white/80 hover:!bg-white hover:!text-black" />
       </div>
       <pre className={`sh overflow-auto p-4 font-mono text-[13px] leading-relaxed ${maxH}`}>
-        <code dangerouslySetInnerHTML={{ __html: lang === "bash" ? escape(code) : highlight(code) }} />
+        <code dangerouslySetInnerHTML={{ __html: lang === "bash" || lang === "text" ? escape(code) : highlight(code) }} />
       </pre>
     </div>
   );
@@ -39,20 +41,31 @@ export function Badge({ tier }: { tier: "free" | "pro" }) {
 }
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: T[]; value: T; onChange: (t: T) => void }) {
+  const id = useId();
   return (
     <div className="inline-flex rounded-full bg-[var(--twirl-surface)] p-1">
       {tabs.map((t) => (
-        <button key={t} onClick={() => onChange(t)} className={`label rounded-full px-4 py-1.5 capitalize transition ${value === t ? "bg-[var(--twirl-fg)] text-[var(--twirl-bg)]" : "text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
-          {t}
+        <button key={t} onClick={() => onChange(t)} className={`label relative rounded-full px-4 py-1.5 capitalize transition-colors duration-300 ${value === t ? "text-[var(--twirl-bg)]" : "text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"}`}>
+          {value === t && <motion.span layoutId={id} className="absolute inset-0 bg-[var(--twirl-fg)]" style={{ borderRadius: 999 }} transition={{ type: "spring", stiffness: 420, damping: 38 }} />}
+          <span className="relative">{t}</span>
         </button>
       ))}
     </div>
   );
 }
 
+export function Heart({ name, title, className = "" }: { name: string; title: string; className?: string }) {
+  const on = useSaved().includes(name);
+  return (
+    <button aria-pressed={on} aria-label={`Save ${title}`} title={on ? "Saved" : "Save"} onClick={() => toggleSaved(name)} className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors hover:bg-[var(--twirl-surface)] ${on ? "text-[var(--twirl-accent)]" : "text-[var(--twirl-muted)] hover:text-[var(--twirl-fg)]"} ${className}`}>
+      <motion.svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" initial={false} animate={{ scale: on ? [1, 1.5, 1] : 1 }} transition={{ duration: 0.35 }}><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3C21 15 12 20.5 12 20.5Z" /></motion.svg>
+    </button>
+  );
+}
+
 export function Logo() {
   return (
-    <a href="#/" aria-label="Twirl UI home" className="flex items-baseline gap-1 text-2xl font-extrabold tracking-[-0.04em]">
+    <a href="/" aria-label="Twirl UI home" className="flex items-baseline gap-1 text-2xl font-extrabold tracking-[-0.04em]">
       Twirl<span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[var(--twirl-accent)]" />
     </a>
   );

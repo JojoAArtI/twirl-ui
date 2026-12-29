@@ -1,250 +1,72 @@
 "use client";
-
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-
-/*
- * Reaction Bar – like, comment, repost and share as a row of quiet chips, in a single self-contained file.
- * Tapping an action marks the chip as yours with an accent tint, its icon pops, and the count rolls in digit by
- * digit while the chip glides to its new width. The styles are injected below, so no extra files are needed.
- */
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
 
 export type ReactionKey = "like" | "comment" | "repost" | "share";
-
 export type ReactionState = { count: number; active?: boolean };
-
 export type ReactionBarProps = {
-  /** Starting counts and whether each action is already taken */
   reactions?: Partial<Record<ReactionKey, ReactionState>>;
-  /** Called after an action was toggled, with its new state */
-  onReact?: (key: ReactionKey, state: Required<ReactionState>) => void;
-  /** Hide actions you don't need */
+  /** Which buttons to show, in order. */
   actions?: ReactionKey[];
+  onReact?: (key: ReactionKey, state: Required<ReactionState>) => void;
+  /** Pieces thrown per tap. */
+  burst?: number;
   className?: string;
 };
 
-const labels: Record<ReactionKey, [string, string]> = {
-  like: ["Like", "likes"],
-  comment: ["Comment", "comments"],
-  repost: ["Repost", "reposts"],
-  share: ["Share", "shares"],
+const LOOK: Record<ReactionKey, { d: string; color: string; name: string; line?: boolean }> = {
+  like: { name: "Like", color: "var(--twirl-accent,#ff5a1f)", d: "M12 5.6C13 3.8 14.8 2.6 17 2.6C20 2.6 22.5 4.8 22.5 8C22.5 12 20 15.5 12 21.5C4 15.5 1.5 12 1.5 8C1.5 4.8 4 2.6 7 2.6C9.2 2.6 11 3.8 12 5.6Z" },
+  comment: { name: "Comment", color: "var(--twirl-accent-2,#2440ff)", d: "M12 2.5C18 2.5 22.5 6.4 22.5 11.2C22.5 16 18 19.9 12 19.9C10.9 19.9 9.8 19.8 8.8 19.5L3.4 22L4.4 17.2C2.6 15.7 1.5 13.6 1.5 11.2C1.5 6.4 6 2.5 12 2.5Z" },
+  repost: { name: "Repost", color: "var(--twirl-accent-3,#1f7a52)", line: true, d: "M3.5 12V9.5A4 4 0 0 1 7.5 5.5H20M16 1.5L20 5.5L16 9.5M20.5 12V14.5A4 4 0 0 1 16.5 18.5H4M8 22.5L4 18.5L8 14.5" },
+  share: { name: "Share", color: "#c93f9b", d: "M22 2L14.5 22L10.6 13.4L2 9.5Z" },
 };
+const START: Record<ReactionKey, ReactionState> = { like: { count: 1284 }, comment: { count: 96 }, repost: { count: 48 }, share: { count: 12 } };
+const short = (n: number) => (n < 1e4 ? String(n) : new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n));
+type Bit = { id: number; x: number; y: number; r: number; s: number; t: number };
 
-const DEMO: Partial<Record<ReactionKey, ReactionState>> = { like: { count: 1284 }, comment: { count: 96 }, repost: { count: 9, active: true }, share: { count: 0 } };
-
-/** 1234 → "1.2K", like social apps – rounded so 999,950 reads "1M", not "1000K" */
-const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-const exact = new Intl.NumberFormat("en");
-const short = (n: number) => (n >= 10_000 && n < 1_000_000 ? compact.format(Math.round(n / 1000) * 1000) : compact.format(n));
-/** Counts are whole, never negative – NaN, Infinity and the like count as 0 */
-const clean = (n: unknown) => (typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
-
-export function ReactionBar({ reactions = DEMO, onReact, actions: actionsProp = ["like", "comment", "repost", "share"], className }: ReactionBarProps) {
-  // Only known actions, each once
-  const actions = (Array.isArray(actionsProp) ? actionsProp : []).filter((k, i, all) => k in labels && all.indexOf(k) === i);
-  const [state, setState] = useState(
-    () =>
-      Object.fromEntries(
-        (Object.keys(labels) as ReactionKey[]).map((k) => [k, { count: clean(reactions?.[k]?.count), active: reactions?.[k]?.active === true }]),
-      ) as Record<ReactionKey, Required<ReactionState>>,
-  );
-  const [popped, setPopped] = useState<Record<string, number>>({});
-
-  const toggle = (key: ReactionKey) => {
-    const cur = state[key];
-    const next = { active: !cur.active, count: Math.max(0, cur.count + (cur.active ? -1 : 1)) };
-    setState((s) => ({ ...s, [key]: next }));
-    // A new key restarts the pop animation on every tap
-    setPopped((p) => ({ ...p, [key]: (p[key] ?? 0) + 1 }));
-    onReact?.(key, next);
-  };
-
-  if (!actions.length) return null;
-
+function One({ k, state, onTap, burst }: { k: ReactionKey; state: Required<ReactionState>; onTap: () => void; burst: number }) {
+  const { d, color, name, line } = LOOK[k], reduced = useReducedMotion();
+  const [bits, setBits] = useState<Bit[]>([]), [tap, setTap] = useState(0), next = useRef(0), was = useRef(state.count), up = state.count >= was.current;
+  was.current = state.count;
+  const text = short(state.count);
   return (
-    <>
-      <style href="twirl-reaction-bar" precedence="default">
-        {css}
-      </style>
-      <div className={["twirl-rbc", className].filter(Boolean).join(" ")} role="group" aria-label="Reactions">
-        {actions.map((key) => {
-          const { count, active } = state[key];
-          const [verb, noun] = labels[key];
-          return (
-            <button
-              key={key}
-              type="button"
-              className="twirl-rbc__btn"
-              data-kind={key}
-              aria-pressed={active}
-              aria-label={`${verb}${count ? `, ${exact.format(count)} ${count === 1 ? noun.slice(0, -1) : noun}` : ""}`}
-              title={count >= 1000 ? `${exact.format(count)} ${noun}` : undefined}
-              onClick={() => toggle(key)}
-            >
-              <span className="twirl-rbc__icon" key={popped[key] ?? 0} data-pop={popped[key] ? true : undefined}>
-                {icons[key]}
-              </span>
-              <Count value={count} />
-            </button>
-          );
-        })}
-      </div>
-    </>
-  );
-}
-
-/** The count glides to its new width; each changed digit rolls in from below */
-function Count({ value }: { value: number }) {
-  const text = value > 0 ? short(value) : "";
-  const outer = useRef<HTMLSpanElement>(null);
-  const inner = useRef<HTMLSpanElement>(null);
-  const first = useRef(true);
-
-  useLayoutEffect(() => {
-    const o = outer.current;
-    const i = inner.current;
-    if (!o || !i) return;
-    o.style.width = `${i.offsetWidth}px`;
-    if (first.current) {
-      first.current = false;
-      requestAnimationFrame(() => o.setAttribute("data-smooth", ""));
-    }
-  }, [text]);
-
-  return (
-    <span className="twirl-rbc__count" ref={outer} aria-hidden="true">
-      <span className="twirl-rbc__digits" ref={inner}>
-        {text.split("").map((d, i) => (
-          <span key={`${text.length - i}-${d}`} className="twirl-rbc__digit">
-            {d}
+    <button
+      type="button" aria-pressed={state.active} aria-label={`${name}, ${state.count}`}
+      onClick={() => {
+        onTap(); setTap((n) => n + 1);
+        if (state.active || reduced) return;
+        setBits((b) => [...b, ...Array.from({ length: burst }, (_, i) => ({ id: next.current++, x: (i / Math.max(1, burst - 1) - 0.5) * 150 + (Math.random() - 0.5) * 30, y: -70 - Math.random() * 90, r: (Math.random() - 0.5) * 120, s: 0.35 + Math.random() * 0.6, t: 0.75 + Math.random() * 0.5 }))]);
+      }}
+      className="relative flex h-16 items-center gap-2.5 rounded-full px-3 text-2xl font-extrabold tabular-nums tracking-[-0.03em] sm:h-20 sm:px-6 sm:text-3xl"
+    >
+      <motion.span aria-hidden className="absolute inset-0 rounded-full" style={{ background: color }} initial={false} animate={{ scale: state.active ? 1 : 0.3, opacity: state.active ? 1 : 0 }} transition={{ type: "spring", stiffness: 480, damping: 24 }} />
+      {bits.map((b) => (
+        <motion.svg key={b.id} aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute left-1/2 top-1/2 z-10 -ml-4 -mt-4 h-8 w-8" style={{ color }} initial={{ x: 0, y: 0, scale: 0, rotate: 0 }} animate={{ x: b.x, y: [0, b.y, b.y + 130], scale: [0, b.s, b.s, 0], rotate: b.r }} transition={{ duration: b.t, x: { duration: b.t, ease: "easeOut" }, y: { duration: b.t, times: [0, 0.45, 1], ease: ["easeOut", "easeIn"] }, scale: { duration: b.t, times: [0, 0.2, 0.7, 1] } }} onAnimationComplete={() => setBits((l) => l.filter((x) => x.id !== b.id))}><path d={d} fill={line ? "none" : "currentColor"} stroke={line ? "currentColor" : "none"} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>
+      ))}
+      <motion.svg key={tap} aria-hidden viewBox="0 0 24 24" className="relative h-7 w-7 overflow-visible sm:h-9 sm:w-9" initial={tap && !reduced ? { scale: 0.4, rotate: k === "repost" ? -180 : -22 } : false} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 520, damping: 13 }}><path d={d} fill={state.active && !line ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>
+      <span aria-hidden className="relative flex">
+        {[...text].map((c, i) => (
+          // Keyed from the right, so only the digits that change will roll.
+          <span key={text.length - i} className="relative inline-grid h-[1.1em] overflow-hidden leading-[1.1]">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span key={c} initial={reduced ? false : { y: up ? "105%" : "-105%" }} animate={{ y: "0%" }} exit={reduced ? undefined : { y: up ? "-105%" : "105%" }} transition={{ type: "spring", stiffness: 420, damping: 30 }}>{c}</motion.span>
+            </AnimatePresence>
           </span>
         ))}
       </span>
-    </span>
+    </button>
   );
 }
 
-/* ---------- Icons (stroke, rounded) ---------- */
-
-const Svg = ({ children }: { children: ReactNode }) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {children}
-  </svg>
-);
-
-const icons: Record<ReactionKey, ReactNode> = {
-  like: (
-    <Svg>
-      <path className="twirl-rbc__fill" d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" />
-    </Svg>
-  ),
-  comment: (
-    <Svg>
-      <path className="twirl-rbc__fill" d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" />
-    </Svg>
-  ),
-  repost: (
-    <Svg>
-      <path d="M16.5 3.5 19 6l-2.5 2.5" />
-      <path d="M19 6H8a4 4 0 0 0-4 4v1" />
-      <path d="M7.5 20.5 5 18l2.5-2.5" />
-      <path d="M5 18h11a4 4 0 0 0 4-4v-1" />
-    </Svg>
-  ),
-  share: (
-    <Svg>
-      <path d="M21 3 10.5 13.5" />
-      <path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" />
-    </Svg>
-  ),
-};
-
-/* ---------- Styles ---------- */
-
-const css = /* css */ `
-.twirl-rbc {
-  --twirl-rbc-ink: var(--twirl-fg, rgba(0, 0, 0, 0.88));
-  --twirl-rbc-text: var(--twirl-muted, rgba(0, 0, 0, 0.61));
-  --twirl-rbc-icon: var(--twirl-muted, rgba(0, 0, 0, 0.447));
-  --twirl-rbc-line: var(--twirl-border, rgba(0, 0, 0, 0.06));
-  --twirl-rbc-wash: var(--twirl-subtle, rgba(0, 0, 0, 0.03));
-  --twirl-rbc-accent: var(--twirl-accent, #ff5a1f);
-  --twirl-rbc-mine: color-mix(in srgb, var(--twirl-accent, #ff5a1f) 5%, transparent);
-  --twirl-rbc-mine-line: color-mix(in srgb, var(--twirl-accent, #ff5a1f) 35%, transparent);
-  --twirl-rbc-ease: cubic-bezier(0.85, 0, 0.15, 1);
-  --twirl-rbc-h: 28px;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  max-width: 100%;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-  color: var(--twirl-rbc-text);
-  -webkit-font-smoothing: antialiased;
+/** Fat reaction buttons. A tap throws a handful of the same shape, rolls the number and fills the pill. */
+export function ReactionBar({ reactions, actions = ["like", "comment", "repost"], onReact, burst = 7, className = "" }: ReactionBarProps) {
+  const [all, setAll] = useState(() => ({ ...START, ...reactions }));
+  return (
+    <div role="group" aria-label="Reactions" className={`flex w-fit rounded-full bg-[var(--twirl-ink,#1a1a1a)] p-1.5 text-[var(--twirl-paper,#f6f6f6)] ring-1 ring-white/10 ${className}`}>
+      {actions.map((k) => {
+        const s = all[k], state = { count: s.count, active: !!s.active };
+        return <One key={k} k={k} state={state} burst={burst} onTap={() => { const next = { count: s.count + (s.active ? -1 : 1), active: !s.active }; setAll((a) => ({ ...a, [k]: next })); onReact?.(k, next); }} />;
+      })}
+    </div>
+  );
 }
-.twirl-rbc *, .twirl-rbc *::before, .twirl-rbc *::after { box-sizing: border-box; }
-:where(.twirl-rbc) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where(.twirl-rbc) svg { display: block; flex: none; }
-
-.twirl-rbc__btn {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  height: var(--twirl-rbc-h);
-  padding: 0 8px;
-  border-radius: calc(var(--twirl-radius, 5px) + 1px);
-  box-shadow: inset 0 0 0 0.5px var(--twirl-rbc-line);
-  color: var(--twirl-rbc-text);
-  transition: background-color 90ms ease, box-shadow 160ms ease, color 160ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-@media (hover: hover) {
-  .twirl-rbc__btn:hover { background-color: var(--twirl-rbc-wash); color: var(--twirl-rbc-ink); }
-  .twirl-rbc__btn:hover .twirl-rbc__icon { color: var(--twirl-rbc-ink); }
-}
-/* Your own reaction: a minimal accent tint with a light accent hairline */
-.twirl-rbc__btn[aria-pressed="true"],
-.twirl-rbc__btn[aria-pressed="true"]:hover { background-color: var(--twirl-rbc-mine); box-shadow: inset 0 0 0 0.5px var(--twirl-rbc-mine-line); color: var(--twirl-rbc-accent); }
-
-.twirl-rbc__icon { display: grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--twirl-rbc-icon); transition: color 160ms ease; }
-.twirl-rbc__fill { fill: transparent; transition: fill 160ms ease; }
-.twirl-rbc__btn[aria-pressed="true"] .twirl-rbc__icon { color: var(--twirl-rbc-accent); }
-.twirl-rbc__btn[aria-pressed="true"] .twirl-rbc__fill { fill: currentColor; }
-/* Press pop: shrinks, springs past full size, settles */
-.twirl-rbc__icon[data-pop] { animation: twirl-rbc-pop 320ms cubic-bezier(0.65, 0, 0.35, 1); }
-
-/* Count: the width glides, digits roll */
-.twirl-rbc__count { display: inline-block; overflow: hidden; width: 0; height: 20px; }
-.twirl-rbc__count[data-smooth] { transition: width 400ms var(--twirl-rbc-ease); }
-.twirl-rbc__digits { display: inline-flex; padding: 0 2px 0 6px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.twirl-rbc__digits:empty { padding: 0; }
-.twirl-rbc__digit { display: inline-block; animation: twirl-rbc-roll 400ms var(--twirl-rbc-ease) both; }
-
-@keyframes twirl-rbc-pop { 0% { transform: scale(1); } 35% { transform: scale(0.75); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
-@keyframes twirl-rbc-roll { from { opacity: 0; transform: translateY(70%); } }
-
-/* Touch screens: taller chips */
-@media (hover: none) and (pointer: coarse) {
-  .twirl-rbc { --twirl-rbc-h: 36px; gap: 6px; }
-  .twirl-rbc__btn { padding: 0 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .twirl-rbc__icon[data-pop], .twirl-rbc__digit { animation: none; }
-  .twirl-rbc__count[data-smooth] { transition: none; }
-}
-
-/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
-:where(.dark, [data-theme="dark"]) .twirl-rbc {
-  --twirl-rbc-ink: var(--twirl-fg, rgba(255, 255, 255, 0.9));
-  --twirl-rbc-text: var(--twirl-muted, rgba(255, 255, 255, 0.62));
-  --twirl-rbc-icon: var(--twirl-muted, rgba(255, 255, 255, 0.46));
-  --twirl-rbc-line: var(--twirl-border, rgba(255, 255, 255, 0.08));
-  --twirl-rbc-wash: var(--twirl-subtle, rgba(255, 255, 255, 0.04));
-  --twirl-rbc-accent: var(--twirl-accent, #ff5a1f);
-  --twirl-rbc-mine: color-mix(in srgb, var(--twirl-accent, #ff5a1f) 14%, transparent);
-  --twirl-rbc-mine-line: color-mix(in srgb, var(--twirl-accent, #ff5a1f) 40%, transparent);
-}
-`;

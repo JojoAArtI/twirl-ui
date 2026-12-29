@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "whip-text",
+  "type": "registry:component",
+  "title": "Whip Text",
+  "description": "Words thrown into place from both sides, smeared by their own speed.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/whip-text.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { animate, AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, usePresence, useReducedMotion } from \"motion/react\";\nimport { useEffect, useId, useMemo, useRef, useState } from \"react\";\n\nexport type WhipTextProps = {\n  /** Lines to cycle through, split with |. */\n  lines?: string;\n  /** Seconds each line stays. */\n  hold?: number;\n  /** How far away words start, in px. */\n  distance?: number;\n  /** Strength of the motion blur, 0 turns it off. */\n  blur?: number;\n  className?: string;\n};\n\nfunction Word({ children, i, distance, blur }: { children: string; i: number; distance: number; blur: number }) {\n  const [here, remove] = usePresence();\n  const el = useRef<HTMLSpanElement>(null), gauss = useRef<SVGFEGaussianBlurElement>(null);\n  const id = `whip${useId().replace(/\\W/g, \"\")}`;\n  const side = i % 2 ? 1 : -1;\n  const x = useMotionValue(side * distance), y = useMotionValue(distance * 0.35 * (i % 3 === 1 ? -1 : 1)), rotate = useMotionValue(side * 16), opacity = useMotionValue(0);\n\n  useEffect(() => {\n    const spring = { type: \"spring\", stiffness: 210, damping: 21, delay: i * 0.09 } as const;\n    const quick = { duration: 0.32, ease: [0.6, 0, 0.9, 0.4], delay: i * 0.03 } as const;\n    const all = here\n      ? [animate(x, 0, spring), animate(y, 0, spring), animate(rotate, 0, { ...spring, stiffness: 150, damping: 12 }), animate(opacity, 1, { duration: 0.12, delay: i * 0.09 })]\n      : [animate(y, -distance * 0.6, quick), animate(rotate, -side * 7, quick), animate(opacity, 0, { ...quick, onComplete: remove })];\n    return () => all.forEach((a) => a.stop());\n  }, [here]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  // Blur along the direction of travel, like a camera shutter would.\n  useAnimationFrame(() => {\n    const bx = Math.min(Math.abs(x.getVelocity()) * 0.005 * blur, 40), by = Math.min(Math.abs(y.getVelocity()) * 0.005 * blur, 40), on = bx + by > 0.5;\n    if (on) gauss.current?.setAttribute(\"stdDeviation\", `${bx.toFixed(1)} ${by.toFixed(1)}`);\n    if (el.current) el.current.style.filter = on ? `url(#${id})` : \"\";\n  });\n  return (\n    <motion.span ref={el} className=\"inline-block whitespace-nowrap\" style={{ x, y, rotate, opacity }}>\n      <svg aria-hidden className=\"absolute h-0 w-0\"><filter id={id} x=\"-60%\" y=\"-60%\" width=\"220%\" height=\"220%\"><feGaussianBlur ref={gauss} stdDeviation=\"0\" /></filter></svg>\n      {children}\n    </motion.span>\n  );\n}\n\n/** Words thrown into place from both sides, smeared by their own speed. */\nexport function WhipText({ lines = \"Never sit still|Move with purpose|Land every time\", hold = 1.9, distance = 420, blur = 1, className = \"\" }: WhipTextProps) {\n  const list = useMemo(() => lines.split(\"|\").map((l) => l.trim()).filter(Boolean), [lines]);\n  const ref = useRef<HTMLParagraphElement>(null);\n  const seen = useInView(ref, { amount: 0.4 }), reduced = useReducedMotion();\n  const [n, setN] = useState(0);\n  useEffect(() => {\n    if (!seen || list.length < 2) return;\n    const t = setInterval(() => setN((v) => v + 1), hold * 1000 + 700);\n    return () => clearInterval(t);\n  }, [seen, list, hold]);\n  const line = list[n % list.length] ?? \"\";\n  return (\n    <p ref={ref} className={`grid w-full place-items-center overflow-y-visible py-[.4em] [overflow-x:clip] text-center text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] text-[var(--twirl-fg,#1a1a1a)] md:text-8xl ${className}`}>\n      <span className=\"sr-only\">{list.join(\". \")}</span>\n      {reduced ? <span aria-hidden>{line}</span> : (\n        <AnimatePresence>\n          {seen && <motion.span key={n} aria-hidden className=\"relative flex flex-wrap justify-center gap-x-[.24em] [grid-area:1/1]\">{line.split(/\\s+/).map((w, i) => <Word key={i} i={i} distance={distance} blur={blur}>{w}</Word>)}</motion.span>}\n        </AnimatePresence>\n      )}\n    </p>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "WhipText"
+  }
+}

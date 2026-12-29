@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { registry } from "../../registry/meta";
+import { navigate } from "./lib";
 import { Badge } from "./ui";
 
 /** ⌘K / Ctrl+K / "/" command palette over the whole catalog. */
@@ -30,7 +31,7 @@ export function Search() {
       .sort((a, b) => b.s - a.s)
       .map((x) => x.e);
   }, [q]);
-  const go = (n: number) => { const e = hits[n]; if (e) { location.hash = `#/c/${e.name}`; setOpen(false); } };
+  const go = (n: number) => { const e = hits[n]; if (e) { setOpen(false); navigate(`/c/${e.name}`); } };
 
   return (
     <>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-stack",
+  "type": "registry:component",
+  "title": "Avatar Stack",
+  "description": "A pile of faces that makes room for the one you point at.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/avatar-stack.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nexport type AvatarStackProps = {\n  people?: { name: string; role?: string; image: string }[];\n  /** Avatar size in px. */\n  size?: number;\n  /** How much they overlap, 0-0.8. */\n  overlap?: number;\n  /** Extra people behind the +N chip. 0 hides it. */\n  more?: number;\n  className?: string;\n};\n\nconst PEOPLE = [[\"Mira Osei\", \"Motion\"], [\"Theo Blanc\", \"Type\"], [\"Ines Duarte\", \"Research\"], [\"Kaito Mori\", \"Sound\"], [\"Lena Falk\", \"Code\"]].map(([name, role], i) => ({ name, role, image: `https://twirlui.vercel.app/demo/${[\"01\", \"03\", \"14\", \"10\", \"05\"][i]}.webp` }));\nconst spring = { type: \"spring\", stiffness: 380, damping: 24 } as const;\n\n/** A pile of faces that makes room for the one you point at. */\nexport function AvatarStack({ people = PEOPLE, size = 76, overlap = 0.35, more = 12, className = \"\" }: AvatarStackProps) {\n  const [hot, setHot] = useState<number | null>(null);\n  const room = size * overlap * 0.75;\n  return (\n    <ul className={`flex list-none items-center ${className}`} onPointerLeave={() => setHot(null)}>\n      {people.map((p, i) => (\n        <motion.li\n          key={p.name} className=\"relative shrink-0\" style={{ marginLeft: i ? -size * overlap : 0, zIndex: hot === i ? 20 : people.length - i }}\n          animate={{ x: hot === null || hot === i ? 0 : i < hot ? -room : room, y: hot === i ? -size * 0.14 : 0, scale: hot === i ? 1.18 : 1 }} transition={spring}\n        >\n          <button type=\"button\" onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} aria-label={p.role ? `${p.name}, ${p.role}` : p.name} className=\"block rounded-full\">\n            <img src={p.image} alt=\"\" className=\"rounded-full object-cover object-top ring-4 ring-[var(--twirl-surface,#ebebeb)]\" style={{ width: size, height: size }} />\n          </button>\n          <AnimatePresence>\n            {hot === i && (\n              <motion.span aria-hidden className=\"pointer-events-none absolute bottom-full left-1/2 mb-3 whitespace-nowrap rounded-full bg-[var(--twirl-fg,#1a1a1a)] px-4 py-2 text-sm font-semibold text-[var(--twirl-bg,#f6f6f6)]\" initial={{ opacity: 0, y: 12, x: \"-50%\", scale: 0.6, rotate: -8 }} animate={{ opacity: 1, y: 0, x: \"-50%\", scale: 1, rotate: 0 }} exit={{ opacity: 0, y: 8, x: \"-50%\", scale: 0.7 }} transition={spring}>\n                {p.name}{p.role && <span className=\"ml-2 opacity-60\">{p.role}</span>}\n              </motion.span>\n            )}\n          </AnimatePresence>\n        </motion.li>\n      ))}\n      {more > 0 && <motion.li className=\"grid shrink-0 place-items-center rounded-full bg-[var(--twirl-accent,#ff5a1f)] font-bold text-[var(--twirl-ink,#1a1a1a)] ring-4 ring-[var(--twirl-surface,#ebebeb)]\" style={{ width: size, height: size, marginLeft: -size * overlap, paddingLeft: size * overlap * 0.7, fontSize: size * 0.26 }} animate={{ x: hot === null ? 0 : room }} transition={spring}>+{more}</motion.li>}\n    </ul>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "AvatarStack"
+  }
+}

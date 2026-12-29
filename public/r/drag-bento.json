@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-bento",
+  "type": "registry:component",
+  "title": "Drag Bento",
+  "description": "A bento grid your visitors can rearrange. Drag a tile, or focus it and use the arrow keys.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/drag-bento.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useRef, useState, type ReactNode } from \"react\";\n\nexport type DragBentoProps = {\n  /** Tiles. \"wide\" takes two columns, \"tall\" two rows, \"big\" both. */\n  items?: { id: string; span?: \"wide\" | \"tall\" | \"big\"; content: ReactNode }[];\n  gap?: number;\n  /** Row height in px. */\n  row?: number;\n  /** Corner radius in px. */\n  radius?: number;\n  className?: string;\n};\n\nconst SPAN = { wide: \"col-span-2\", tall: \"row-span-2\", big: \"col-span-2 row-span-2\" };\nconst pic = (n: string) => <img src={`https://twirlui.vercel.app/demo/${n}.webp`} alt=\"\" draggable={false} className=\"h-full w-full object-cover\" />;\nconst word = (big: string, small: string, tone: string) => <div className={`flex h-full flex-col justify-between p-5 ${tone}`}><span className=\"text-sm font-semibold opacity-70\">{small}</span><span className=\"text-3xl font-extrabold leading-none tracking-[-0.04em] md:text-5xl\">{big}</span></div>;\nconst ITEMS: NonNullable<DragBentoProps[\"items\"]> = [\n  { id: \"a\", span: \"big\", content: pic(\"06\") },\n  { id: \"b\", content: word(\"98%\", \"On time\", \"bg-[var(--twirl-accent,#ff5a1f)] text-[var(--twirl-ink,#1a1a1a)]\") },\n  { id: \"c\", span: \"tall\", content: pic(\"12\") },\n  { id: \"d\", content: word(\"4.9\", \"Rating\", \"bg-[var(--twirl-fg,#1a1a1a)] text-[var(--twirl-bg,#f6f6f6)]\") },\n  { id: \"e\", content: pic(\"18\") },\n  { id: \"f\", span: \"wide\", content: word(\"Move me\", \"Drag any tile\", \"bg-[var(--twirl-accent-2,#2440ff)] text-white\") },\n  { id: \"g\", content: pic(\"22\") },\n];\n\n/** A bento grid your visitors can rearrange. Drag a tile, or focus it and press the arrow keys. */\nexport function DragBento({ items = ITEMS, gap = 12, row = 140, radius = 24, className = \"\" }: DragBentoProps) {\n  const [order, setOrder] = useState(() => items.map((i) => i.id));\n  const [held, setHeld] = useState<string | null>(null);\n  const cells = useRef(new Map<string, HTMLElement>()), wait = useRef(0);\n  const ids = [...order.filter((id) => items.some((i) => i.id === id)), ...items.filter((i) => !order.includes(i.id)).map((i) => i.id)];\n  const move = (id: string, to: number) => {\n    const next = ids.filter((x) => x !== id);\n    next.splice(Math.max(0, Math.min(next.length, to)), 0, id);\n    setOrder(next);\n  };\n  const over = (id: string, x: number, y: number) => {\n    if (performance.now() < wait.current) return; // let the last swap settle first\n    for (const [other, el] of cells.current) {\n      const r = el.getBoundingClientRect();\n      if (other !== id && x > r.left && x < r.right && y > r.top && y < r.bottom) { wait.current = performance.now() + 320; return move(id, ids.indexOf(other)); }\n    }\n  };\n  return (\n    <ul className={`grid w-full max-w-4xl list-none grid-flow-dense grid-cols-2 md:grid-cols-4 ${className}`} style={{ gap, gridAutoRows: row }}>\n      {ids.map((id, i) => {\n        const it = items.find((x) => x.id === id)!;\n        return (\n          <motion.li\n            key={id} layout tabIndex={0} aria-label={`Tile ${i + 1} of ${ids.length}. Use the arrow keys to move it.`}\n            ref={(el) => { if (el) cells.current.set(id, el); else cells.current.delete(id); }}\n            drag dragSnapToOrigin dragElastic={1} dragMomentum={false}\n            onDragStart={() => setHeld(id)}\n            onDrag={(e) => { const p = e as PointerEvent; over(id, p.clientX, p.clientY); }}\n            onDragEnd={() => setHeld(null)}\n            onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(id, i + d); } }}\n            whileDrag={{ scale: 1.05, rotate: 2, boxShadow: \"0 24px 60px rgba(0,0,0,.28)\" }}\n            transition={{ type: \"spring\", stiffness: 360, damping: 32 }}\n            className={`relative cursor-grab touch-none select-none overflow-hidden bg-[var(--twirl-surface,#ebebeb)] active:cursor-grabbing ${it.span ? SPAN[it.span] : \"\"}`}\n            style={{ borderRadius: radius, zIndex: held === id ? 10 : 1 }}\n          >{it.content}</motion.li>\n        );\n      })}\n    </ul>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "DragBento"
+  }
+}

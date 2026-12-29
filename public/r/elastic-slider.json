@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elastic-slider",
+  "type": "registry:component",
+  "title": "Elastic Slider",
+  "description": "A slider made of rubber. It swells under your finger and stretches when you pull past the end.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/elastic-slider.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { animate, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useRef, useState } from \"react\";\n\nexport type ElasticSliderProps = {\n  label?: string;\n  min?: number;\n  max?: number;\n  step?: number;\n  defaultValue?: number;\n  unit?: string;\n  onChange?: (value: number) => void;\n  color?: string;\n  /** How far it stretches when pulled past the end, in px. */\n  stretch?: number;\n  className?: string;\n};\n\n/** A slider made of rubber: it swells under your finger and stretches when you pull past the end. */\nexport function ElasticSlider({ label = \"Volume\", min = 0, max = 100, step = 1, defaultValue = 60, unit = \"\", onChange, color = \"var(--twirl-accent,#ff5a1f)\", stretch = 40, className = \"\" }: ElasticSliderProps) {\n  const [v, setV] = useState(defaultValue);\n  const [held, setHeld] = useState(false);\n  const track = useRef<HTMLDivElement>(null);\n  const pull = useMotionValue(0);\n  const scaleX = useTransform(pull, (p) => 1 + Math.abs(p) / (track.current?.offsetWidth || 400));\n  const scaleY = useTransform(pull, (p) => 1 - Math.min(Math.abs(p) / 160, 0.35));\n  const originX = useTransform(pull, (p) => (p < 0 ? 1 : 0));\n  const set = (n: number) => {\n    const places = (String(step).split(\".\")[1] ?? \"\").length;\n    const next = Number(Math.min(max, Math.max(min, min + Math.round((n - min) / step) * step)).toFixed(places));\n    setV(next); if (next !== v) onChange?.(next);\n  };\n  const drag = (e: React.PointerEvent) => {\n    const r = track.current!.parentElement!.getBoundingClientRect(), x = e.clientX;\n    set(min + ((x - r.left) / r.width) * (max - min));\n    const past = x < r.left ? x - r.left : x > r.right ? x - r.right : 0;\n    pull.set(Math.sign(past) * stretch * (1 - Math.exp(-Math.abs(past) / 90))); // the further out, the harder it pulls back\n  };\n  const release = () => { setHeld(false); animate(pull, 0, { type: \"spring\", stiffness: 420, damping: 11 }); };\n  const pct = ((v - min) / (max - min)) * 100;\n  return (\n    <div className={`w-full max-w-md ${className}`}>\n      <div className=\"mb-3 flex items-baseline justify-between text-[var(--twirl-fg,#1a1a1a)]\">\n        <span className=\"font-semibold\">{label}</span>\n        <motion.span className=\"text-3xl font-extrabold tabular-nums tracking-[-0.03em]\" animate={{ scale: held ? 1.15 : 1 }} style={{ originX: 1 }}>{v}{unit}</motion.span>\n      </div>\n      <div\n        role=\"slider\" tabIndex={0} aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={v} aria-valuetext={`${v}${unit}`}\n        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setHeld(true); drag(e); }}\n        onPointerMove={(e) => { if (held) drag(e); }}\n        onPointerUp={release} onPointerCancel={release}\n        onKeyDown={(e) => {\n          const to = { ArrowRight: v + step, ArrowUp: v + step, ArrowLeft: v - step, ArrowDown: v - step, PageUp: v + step * 10, PageDown: v - step * 10, Home: min, End: max }[e.key];\n          if (to === undefined) return;\n          e.preventDefault(); set(to);\n          if (to > max || to < min) { pull.set(to > max ? 14 : -14); release(); }\n        }}\n        className=\"relative flex h-14 cursor-grab touch-none items-center rounded-full active:cursor-grabbing\"\n      >\n        <motion.div ref={track} className=\"relative w-full overflow-hidden rounded-full bg-[var(--twirl-fg,#1a1a1a)]/12\" initial={false} animate={{ height: held ? 40 : 22 }} transition={{ type: \"spring\", stiffness: 400, damping: 20 }} style={{ scaleX, scaleY, originX }}>\n          <div className=\"h-full\" style={{ width: `${pct}%`, background: color }} />\n        </motion.div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "ElasticSlider"
+  }
+}

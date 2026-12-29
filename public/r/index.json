@@ -35,7 +35,7 @@
     {
       "name": "name-collapse",
       "title": "Name Collapse",
-      "description": "A studio name folds into its initial while a number rolls in beside it.",
+      "description": "A full name folds into its initials, a disc snaps shut around them, and it is a logo.",
       "category": "Intros",
       "tier": "pro",
       "dependencies": [
@@ -55,7 +55,7 @@
     {
       "name": "grid-dive",
       "title": "Grid Dive",
-      "description": "A tilted wall of images ripples in, then the camera dives into the center.",
+      "description": "A tilted wall of pictures ripples in, straightens up, and the camera falls into the middle one.",
       "category": "Intros",
       "tier": "pro",
       "dependencies": [
@@ -73,16 +73,6 @@
       ]
     },
     {
-      "name": "gallery-collapse",
-      "title": "Gallery Collapse",
-      "description": "Thumbnails spread wide, snap into a filmstrip, then merge into one frame.",
-      "category": "Intros",
-      "tier": "free",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "zoom-frame-intro",
       "title": "Zoom Frame Intro",
       "description": "A tiny frame flips through images, then expands to fill the screen.",
@@ -95,7 +85,7 @@
     {
       "name": "split-logo-reveal",
       "title": "Split Logo Reveal",
-      "description": "Wordmark letters rise, split apart and a window of images opens between them.",
+      "description": "A name splits open, pictures flick past in the gap, and the last one grows until it is the page.",
       "category": "Intros",
       "tier": "pro",
       "dependencies": [
@@ -113,40 +103,14 @@
       ]
     },
     {
-      "name": "aurora-hero",
-      "title": "Aurora Hero",
-      "description": "Drifting color blobs with film grain behind a headline that blurs in.",
-      "category": "Heroes",
+      "name": "spoke-loader",
+      "title": "Spoke Loader",
+      "description": "A plain spinner falls into a single dot. The dot drops, bounces, and opens like an eye onto your page.",
+      "category": "Intros",
       "tier": "free",
       "dependencies": [
         "motion"
       ]
-    },
-    {
-      "name": "particle-hero",
-      "title": "Particle Hero",
-      "description": "Canvas particle network that scatters away from the cursor.",
-      "category": "Heroes",
-      "tier": "pro",
-      "dependencies": []
-    },
-    {
-      "name": "orbit-hero",
-      "title": "Orbit Hero",
-      "description": "Tilted 3D orbital rings with glowing satellites. Pure CSS 3D.",
-      "category": "Heroes",
-      "tier": "pro",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
-      "name": "halftone-image",
-      "title": "Halftone Image",
-      "description": "Any photo rendered as a live dot matrix. Dots swell around the cursor.",
-      "category": "Heroes",
-      "tier": "pro",
-      "dependencies": []
     },
     {
       "name": "ascii-image",
@@ -167,21 +131,21 @@
       ]
     },
     {
-      "name": "word-window",
-      "title": "Word Window",
-      "description": "A window opens inside a word and flips through photos.",
-      "category": "Text",
+      "name": "scene-reel",
+      "title": "Scene Reel",
+      "description": "A title sequence for your hero. Each line is a scene, and every cut is a camera move with real motion blur.",
+      "category": "Heroes",
       "tier": "free",
       "dependencies": [
         "motion"
       ]
     },
     {
-      "name": "text-vortex",
-      "title": "Text Vortex",
-      "description": "Concentric rings of type spinning in opposite directions around a pulsing core.",
+      "name": "word-window",
+      "title": "Word Window",
+      "description": "A window opens inside a word and flips through photos.",
       "category": "Text",
-      "tier": "pro",
+      "tier": "free",
       "dependencies": [
         "motion"
       ]
@@ -197,16 +161,6 @@
       ]
     },
     {
-      "name": "letter-scatter",
-      "title": "Letter Scatter",
-      "description": "Letters fly to the corners and snap back together on a loop.",
-      "category": "Text",
-      "tier": "free",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "echo-type",
       "title": "Echo Type",
       "description": "A word echoes outward from the center into a pulsing grid.",
@@ -217,29 +171,11 @@
       ]
     },
     {
-      "name": "stripe-marquee",
-      "title": "Stripe Marquee",
-      "description": "Tilted rows of giant type sliding in opposite directions, every other row inverted.",
-      "category": "Text",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
       "name": "inline-image-text",
       "title": "Inline Image Text",
       "description": "A sentence with photos tucked between words. Words light up as it scrolls in.",
       "category": "Text",
       "tier": "pro",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
-      "name": "image-type",
-      "title": "Image Type",
-      "description": "Huge display type filled with a slowly panning photo.",
-      "category": "Text",
-      "tier": "free",
       "dependencies": [
         "motion"
       ]
@@ -263,14 +199,6 @@
       "dependencies": [
         "motion"
       ]
-    },
-    {
-      "name": "scramble-text",
-      "title": "Scramble Text",
-      "description": "Decoder-style text that scrambles between phrases. Replays on hover.",
-      "category": "Text",
-      "tier": "pro",
-      "dependencies": []
     },
     {
       "name": "count-up",
@@ -345,9 +273,95 @@
       ]
     },
     {
+      "name": "typo-text",
+      "title": "Typo Text",
+      "description": "Types like a person. It slips, notices the squiggle, selects the word and fixes it.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "wave-word",
+      "title": "Wave Word",
+      "description": "A voice recording whose bars grow into the word being said. Point at the word and it turns back into sound.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "whip-text",
+      "title": "Whip Text",
+      "description": "Words thrown into place from both sides, smeared by their own speed.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "morph-glyph",
+      "title": "Morph Glyph",
+      "description": "A sentence with a shape in it that melts into the next shape while the words change around it.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "hand-write",
+      "title": "Hand Write",
+      "description": "Any text written out by hand, stroke by stroke. The letters are built in, so there is no font to load.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "ring-write",
+      "title": "Ring Write",
+      "description": "Circles of type that write themselves around the middle, heavy on the outside and light within.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "marker-text",
+      "title": "Marker Text",
+      "description": "Hand-drawn circles, underlines and highlighter strokes that draw themselves around your words.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "gravity-text",
+      "title": "Gravity Text",
+      "description": "Letters with weight. They fall, pile up, and you can pick them up and throw them.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "flap-board",
+      "title": "Flap Board",
+      "description": "A station departure board. Every tile flips through the alphabet until it lands on its letter.",
+      "category": "Text",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "folder-fan",
       "title": "Folder Fan",
-      "description": "Tabbed folders. Hover one and its photos spring out in a fan while the rest go quiet.",
+      "description": "Three folders with pictures tucked in. Hover one: the pocket tips open and they fan out.",
       "category": "Galleries",
       "tier": "pro",
       "dependencies": [
@@ -378,16 +392,6 @@
       "name": "card-fan",
       "title": "Card Fan",
       "description": "A shuffling deck between two lines of text, then it fans open. Hover to toggle.",
-      "category": "Galleries",
-      "tier": "free",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
-      "name": "blur-morph-slideshow",
-      "title": "Blur Morph Slideshow",
-      "description": "Full-bleed slideshow where each photo melts into the next through blur and scale.",
       "category": "Galleries",
       "tier": "free",
       "dependencies": [
@@ -437,15 +441,17 @@
     {
       "name": "image-compare",
       "title": "Image Compare",
-      "description": "Before/after slider. Drag, click or use arrow keys. Horizontal or vertical.",
+      "description": "One picture in two states. The divider has weight and stretches with speed. Drag, or use arrow keys.",
       "category": "Galleries",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "page-flip-book",
       "title": "Page Flip Book",
-      "description": "A sketchbook spread that riffles open, then turns page by page in 3D. Click, arrows or keys.",
+      "description": "A hardback that lies on the table. Pages bend as they turn, the paper block thins out. Click, drag or use arrows.",
       "category": "Galleries",
       "tier": "pro",
       "dependencies": [
@@ -455,7 +461,7 @@
     {
       "name": "desk-modes",
       "title": "Desk Modes",
-      "description": "A desk of photos that reshuffles between messy, tidy and stacked layouts.",
+      "description": "A desk full of real things that goes from mess to neat to pile. Pick anything up and throw it.",
       "category": "Galleries",
       "tier": "pro",
       "dependencies": [
@@ -487,6 +493,16 @@
       "category": "Sliders",
       "tier": "pro",
       "dependencies": []
+    },
+    {
+      "name": "swipe-deck",
+      "title": "Swipe Deck",
+      "description": "A deck you decide on one card at a time. Throw it left or right, or use the buttons.",
+      "category": "Sliders",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "image-trail",
@@ -529,16 +545,6 @@
       ]
     },
     {
-      "name": "rgb-split-image",
-      "title": "RGB Split Image",
-      "description": "Chromatic glitch on hover: red and cyan channels tear apart, a scanline sweeps.",
-      "category": "Hover",
-      "tier": "free",
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "sticker-trail",
       "title": "Sticker Trail",
       "description": "Stickers pop out of the cursor, fling past it with a little overshoot, then shrink away.",
@@ -551,18 +557,70 @@
     {
       "name": "side-folder",
       "title": "Side Folder",
-      "description": "Glassy folder on its side. Hover and the pocket swings open as documents slide out.",
+      "description": "A folder standing on its side. The cover swings open like a door and the prints fan out of it.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "aperture-reveal",
+      "title": "Aperture Reveal",
+      "description": "A camera iris. The metal blades twist apart and the picture comes through.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion-smear",
+      "title": "Motion Smear",
+      "description": "Wrap anything and throw it. It blurs and stretches along its path like a film frame.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "liquid-image",
+      "title": "Liquid Image",
+      "description": "Drag the pointer through a picture and it smears like wet paint, then settles.",
       "category": "Hover",
       "tier": "free",
       "dependencies": []
     },
     {
+      "name": "lens-image",
+      "title": "Lens Image",
+      "description": "A magnifying glass over a picture. The rest loses its color while you look closer.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "spin-badge",
+      "title": "Spin Badge",
+      "description": "Text on a turning ring. Scrolling winds it up, hovering speeds it up or stops it.",
+      "category": "Hover",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "spotlight-card",
       "title": "Spotlight Card",
-      "description": "Cursor-tracking radial glow plus a lit border. Zero re-renders.",
+      "description": "A card in the dark and a torch in your hand. The beam trails the pointer and brings out what is hidden there.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "tilt-card",
@@ -575,17 +633,9 @@
       ]
     },
     {
-      "name": "beam-border",
-      "title": "Beam Border",
-      "description": "A light beam that laps the card edge. Single or dual.",
-      "category": "Cards",
-      "tier": "pro",
-      "dependencies": []
-    },
-    {
       "name": "paper-fold",
       "title": "Paper Fold",
-      "description": "A letter folded in thirds that opens one fold at a time, in real 3D, with grain and crease shading.",
+      "description": "A sealed letter. The wax lifts off, the sheet opens one fold at a time in real 3D and settles with a little spring.",
       "category": "Cards",
       "tier": "pro",
       "dependencies": [
@@ -603,58 +653,72 @@
     {
       "name": "team-invite",
       "title": "Team Invite",
-      "description": "A cursor drags a teammate into an empty slot and the dashed line turns solid.",
+      "description": "Someone picks up a face, swings it over and drops it into the empty seat. The row makes room.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "logo-cluster",
       "title": "Logo Cluster",
-      "description": "Logos bounce out of a center disc, then the ring turns slowly.",
+      "description": "Logos burst out of the middle into a loose, turning ring. Reach in and they scatter, bump and drift home.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "frost-cloud",
-      "title": "Frost Cloud",
-      "description": "Frosted cloud with eyes that floats, blinks and follows the pointer. Click it.",
-      "category": "Cards",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "tab-overload",
-      "title": "Tab Overload",
-      "description": "Three overlapping browser windows. The highlight follows the one you hover.",
-      "category": "Cards",
-      "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "ghosted-chat",
       "title": "Ghosted Chat",
-      "description": "Unanswered messages arrive one by one, marked Read. Hover for the reply.",
+      "description": "Messages left on read. They wait, they turn into ghosts, and they float away. Then the reply comes.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
-      "name": "lead-sourcing",
-      "title": "Lead Sourcing",
-      "description": "A center tile linked to two apps, with a colored shine running along the line.",
+      "name": "flip-coin",
+      "title": "Flip Coin",
+      "description": "A thick metal coin with your picture on one side and an engraving on the other. Click to flip it, or drag to spin it.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
-      "name": "enrichment-orbit",
-      "title": "Enrichment Orbit",
-      "description": "Comets circle two rings while data nodes orbit, staying upright.",
+      "name": "morph-card",
+      "title": "Morph Card",
+      "description": "Cards that grow into a dialog. The picture never leaves the screen, it only changes size.",
       "category": "Cards",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "drag-bento",
+      "title": "Drag Bento",
+      "description": "A bento grid your visitors can rearrange. Drag a tile, or focus it and use the arrow keys.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "avatar-stack",
+      "title": "Avatar Stack",
+      "description": "A pile of faces that makes room for the one you point at.",
+      "category": "Cards",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "roll-link",
@@ -689,6 +753,36 @@
       "category": "Buttons",
       "tier": "free",
       "dependencies": []
+    },
+    {
+      "name": "hold-button",
+      "title": "Hold Button",
+      "description": "For actions you cannot take back. Hold and it fills with ink, let go and it drains.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "splat-button",
+      "title": "Splat Button",
+      "description": "Every click throws ink out of the button. Drops stretch, fuse and fall.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "status-button",
+      "title": "Status Button",
+      "description": "One button that carries the whole request: ask, wait, done or failed. Give it a promise.",
+      "category": "Buttons",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "pinned-panels",
@@ -767,6 +861,16 @@
       ]
     },
     {
+      "name": "zoom-through",
+      "title": "Zoom Through",
+      "description": "Scroll flies the camera through the hole in a letter and out into the next scene.",
+      "category": "Scroll",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "pill-nav",
       "title": "Pill Nav",
       "description": "Tab bar with a spring indicator that follows hover. Pill, underline or invert.",
@@ -807,6 +911,146 @@
       ]
     },
     {
+      "name": "progress-tracker",
+      "title": "Progress Tracker",
+      "description": "A checklist that fills up like a glass. Every tick pours a little more in and sets it rocking.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "title": "Notification Stack",
+      "description": "Notices piled like cards. Tap to fan them out, throw one sideways to be done with it.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "title": "Reaction Bar",
+      "description": "Fat reaction buttons. A tap throws a handful of the same shape, rolls the number and fills the pill.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "description": "A switch whose pill stretches ahead of itself. Letters change color exactly where it passes. Drag it or use the arrow keys.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "proximity-finder",
+      "title": "Proximity Finder",
+      "description": "Hot and cold. An arrow points at something hidden, counts down the distance and warms up as you get close.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "trail-clock",
+      "title": "Trail Clock",
+      "description": "An analog clock with the real time. Wind it and the hands race round, smear, and settle back on now.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "unfold-window",
+      "title": "Unfold Window",
+      "description": "A picture window you can throw around. Details fold out of its side and a voice note drops from below.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "wave-player",
+      "title": "Wave Player",
+      "description": "A voice note you can play, scrub and speed up. The bars jump as the playhead passes.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "select-toolbar",
+      "title": "Select Toolbar",
+      "description": "Select any text and get handles you can drag and a toolbar to copy or highlight it.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "viewfinder",
+      "title": "Viewfinder",
+      "description": "A camera for a picture you already have. Tap to focus, zoom, press the shutter and the shot drops into the roll.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "title": "Theme Toggle",
+      "description": "Light and dark, with the new theme wiping over the whole page as a circle or running down like ink.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "code-input",
+      "title": "Code Input",
+      "description": "One-time code field with digits that pop in. Paste and phone autofill work, wrong codes shake.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "title": "Elastic Slider",
+      "description": "A slider made of rubber. It swells under your finger and stretches when you pull past the end.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "scrub-chart",
+      "title": "Scrub Chart",
+      "description": "A line chart that draws itself, then lets you scrub through it with the pointer or the arrow keys.",
+      "category": "Interface",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "name": "menu-overlay",
       "title": "Menu Overlay",
       "description": "Full-screen menu that wipes down, staggers huge links and previews an image per link.",
@@ -837,12 +1081,44 @@
       ]
     },
     {
-      "name": "grid-background",
-      "title": "Grid Background",
-      "description": "Grid, dot or line pattern with vignette and accent glow.",
-      "category": "Backgrounds",
+      "name": "iris-stage",
+      "title": "Iris Stage",
+      "description": "Scenes that open out of the exact point you click, through a soft round shutter.",
+      "category": "Navigation",
       "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "morph-menu",
+      "title": "Morph Menu",
+      "description": "The button does not open a menu, it becomes the menu. Works from the keyboard too.",
+      "category": "Navigation",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "gooey-tabs",
+      "title": "Gooey Tabs",
+      "description": "The highlight is a drop of ink. It stretches, thins and snaps to the next tab.",
+      "category": "Navigation",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "section-rail",
+      "title": "Section Rail",
+      "description": "Reading progress as a ruler. Ticks swell where you are, long ones jump to a section.",
+      "category": "Navigation",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "dot-field",
@@ -853,57 +1129,49 @@
       "dependencies": []
     },
     {
+      "name": "ink-flow",
+      "title": "Ink Flow",
+      "description": "Three inks folding into each other like paint in water. A WebGL shader the pointer can push around.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "dither-field",
+      "title": "Dither Field",
+      "description": "Drifting clouds printed in one-bit pixels, halftone dots or engraved lines. Darkens around the pointer.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "contour-map",
+      "title": "Contour Map",
+      "description": "A living topographic map. A hill rises under the pointer and the lines close in around it.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "ink-blobs",
+      "title": "Ink Blobs",
+      "description": "Flat blobs that swim, touch and fuse into new colors. One of them sticks to the pointer.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
+      "name": "pixel-ripple",
+      "title": "Pixel Ripple",
+      "description": "A wall of tiles. Click anywhere and a ring of ink runs through it.",
+      "category": "Backgrounds",
+      "tier": "free",
+      "dependencies": []
+    },
+    {
       "name": "thinking-loader",
       "title": "Thinking Loader",
       "description": "The model-is-working chip. Phases roll through, the chip glides to fit, a check draws when done.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "decision-inbox",
-      "title": "Decision Inbox",
-      "description": "Decisions an agent needs from you. Answer one and it confirms, folds away and opens the next.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "progress-tracker",
-      "title": "Progress Tracker",
-      "description": "Onboarding checklist. Checks pop and draw, labels strike through, the bar fills with a shine.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "notification-stack",
-      "title": "Notification Stack",
-      "description": "Notices stacked like cards. Dismiss the front one and the next slides up.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "reaction-bar",
-      "title": "Reaction Bar",
-      "description": "Like, comment, repost, share. Icons pop, counts roll digit by digit, chips glide to fit.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "tool-call-card",
-      "title": "Tool Call Card",
-      "description": "One agent tool call. Live timer while it runs, check pops when done, opens to highlighted JSON.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "segmented-control",
-      "title": "Segmented Control",
-      "description": "Switch with a sliding indicator whose leading edge runs ahead. Drag it, or use the arrow keys.",
       "category": "AI",
       "tier": "free",
       "dependencies": []
@@ -919,31 +1187,55 @@
     {
       "name": "model-wheel",
       "title": "Model Wheel",
-      "description": "AI model names on a 3D drum that ticks to the next one. Flick it to spin.",
+      "description": "Big names on a heavy drum. Flick it, use the arrow keys, or let it turn.",
       "category": "AI",
       "tier": "free",
-      "dependencies": []
-    },
-    {
-      "name": "integration-beam",
-      "title": "Integration Beam",
-      "description": "Tools wired to your product with light pulses running along curved beams. Click a tool to pause it.",
-      "category": "AI",
-      "tier": "free",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "name": "agent-team",
       "title": "Agent Team",
-      "description": "A prompt types itself, then lines branch out to three agents that pop in with their tools.",
+      "description": "A job drips out of the prompt as three agents. They do their part, flow back in, and the prompt turns into the answer.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "bubble-chat",
+      "title": "Bubble Chat",
+      "description": "What you type lifts out of the box and becomes a bubble, and the typing dots turn into the answer.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "title": "Prompt Box",
+      "description": "Chat input for an AI product. It grows, suggests ideas, switches tools and can stop a running answer.",
+      "category": "AI",
+      "tier": "free",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "stream-text",
+      "title": "Stream Text",
+      "description": "An answer that arrives the way a model writes it. Feed it a live stream and only new words animate.",
       "category": "AI",
       "tier": "free",
       "dependencies": []
     },
     {
-      "name": "layer-stack",
-      "title": "Layer Stack",
-      "description": "Isometric stack where the chosen entry lifts its layer out in color.",
+      "name": "voice-orb",
+      "title": "Voice Orb",
+      "description": "A living orb for voice agents: idle, listening, thinking, speaking. Feed it a live audio level.",
       "category": "AI",
       "tier": "free",
       "dependencies": []

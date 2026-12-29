@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gooey-tabs",
+  "type": "registry:component",
+  "title": "Gooey Tabs",
+  "description": "The highlight is a drop of ink. It stretches, thins and snaps to the next tab.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://twirlui.vercel.app/r/twirl-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/twirl/gooey-tabs.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\nimport { motion } from \"motion/react\";\nimport { useId, useLayoutEffect, useRef, useState } from \"react\";\n\nexport type GooeyTabsProps = {\n  tabs?: string[];\n  /** Selected index. Leave out to let the tabs keep it themselves. */\n  value?: number;\n  onChange?: (index: number) => void;\n  color?: string;\n  /** How sticky the ink is: the blur of the melt, in px. */\n  goo?: number;\n  size?: \"sm\" | \"md\" | \"lg\";\n  className?: string;\n};\n\nconst SIZES = { sm: \"h-10 px-5 text-sm\", md: \"h-12 px-4 text-base sm:h-14 sm:px-7 sm:text-lg\", lg: \"h-14 px-5 text-xl sm:h-20 sm:px-10 sm:text-3xl\" };\n\n/** Tabs where the highlight is a drop of ink: it stretches, thins and snaps to the next one. */\nexport function GooeyTabs({ tabs = [\"Shape\", \"Color\", \"Motion\", \"Sound\"], value, onChange, color = \"var(--twirl-accent,#ff5a1f)\", goo = 9, size = \"md\", className = \"\" }: GooeyTabsProps) {\n  const [own, setOwn] = useState(0);\n  const i = Math.min(value ?? own, tabs.length - 1);\n  const list = useRef<HTMLDivElement>(null), id = `goo${useId().replace(/\\W/g, \"\")}`;\n  const [box, setBox] = useState<{ x: number; w: number } | null>(null);\n  useLayoutEffect(() => {\n    const read = () => { const b = list.current!.children[i] as HTMLElement; setBox({ x: b.offsetLeft, w: b.offsetWidth }); };\n    read();\n    const ro = new ResizeObserver(read);\n    ro.observe(list.current!);\n    return () => ro.disconnect();\n  }, [i, tabs.length, size]);\n  const pick = (n: number) => { setOwn(n); onChange?.(n); };\n  return (\n    <div className={`relative isolate max-w-full overflow-x-auto rounded-full bg-[var(--twirl-bg,#f6f6f6)] p-2 [scrollbar-width:none] ${className}`}>\n      <svg aria-hidden className=\"absolute h-0 w-0\"><filter id={id} x=\"-20%\" y=\"-60%\" width=\"140%\" height=\"220%\"><feGaussianBlur stdDeviation={goo} /><feColorMatrix values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9\" /><feComposite in=\"SourceGraphic\" operator=\"over\" /></filter></svg>\n      <div className=\"relative\">\n        {box && (\n          <div aria-hidden className=\"absolute inset-0 -z-10\" style={{ filter: `url(#${id})`, color }}>\n            {/* The quick drop leads, the slow ones trail. The filter fuses them into one neck of ink. */}\n            {[[520, 34, 0], [210, 25, 4], [110, 19, 10]].map(([stiffness, damping, inset], k) => (\n              <motion.span key={k} className=\"absolute rounded-full bg-current\" style={{ top: inset, bottom: inset }} initial={false} animate={{ left: box.x + inset, width: Math.max(box.w - inset * 2, 8) }} transition={{ type: \"spring\", stiffness, damping }} />\n            ))}\n          </div>\n        )}\n        <div ref={list} role=\"tablist\" className=\"flex\">\n          {tabs.map((t, n) => (\n            <button\n              key={t} role=\"tab\" type=\"button\" aria-selected={n === i} tabIndex={n === i ? 0 : -1}\n              onClick={() => pick(n)}\n              onKeyDown={(e) => {\n                const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];\n                if (!d) return;\n                e.preventDefault();\n                const to = (n + d + tabs.length) % tabs.length;\n                pick(to); (list.current!.children[to] as HTMLElement).focus();\n              }}\n              className={`relative rounded-full font-bold tracking-[-0.02em] transition-colors duration-300 ${SIZES[size]} ${n === i ? \"text-[var(--twirl-ink,#1a1a1a)]\" : \"text-[var(--twirl-muted,#666)] hover:text-[var(--twirl-fg,#1a1a1a)]\"}`}\n            >{t}</button>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "exportName": "GooeyTabs"
+  }
+}

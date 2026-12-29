@@ -1,11 +1,17 @@
 import { Suspense, useEffect, useRef, useState } from "react";
-import { aiPrompt, installCmd, registry, shadcnCmd, type Control, type Entry } from "../../registry/meta";
+import { aiPrompt, installCmd, registry, shadcnCmd, SITE, type Control, type Entry } from "../../registry/meta";
 import { GooeyText } from "../../registry/free/gooey-text";
-import { defaults, getComponent, getSource } from "./lib";
-import { Badge, Code, CopyButton, PreviewBoundary, Tabs } from "./ui";
+import { Tile } from "./Gallery";
+import { defaults, getComponent, getSource, navigate } from "./lib";
+import { clean, fromUrl, passed, shuffle, toQuery } from "./props";
+import { Badge, Code, CopyButton, Heart, PreviewBoundary, Tabs } from "./ui";
 
 // Illustrations size to their container, so give them a sensible width
-const WIDE = new Set(["integration-beam", "agent-team", "layer-stack", "team-invite", "logo-cluster", "frost-cloud", "tab-overload", "ghosted-chat", "lead-sourcing", "enrichment-orbit", "side-folder", "model-wheel"]);
+const WIDE = new Set(["agent-team", "team-invite", "ghosted-chat", "model-wheel", "side-folder"]);
+
+// Buttons and loaders are tiny on a 1200px share image, so they are drawn at twice the size.
+const SMALL = new Set(["capsule-loader", "fill-button", "magnetic-button", "shimmer-button", "shimmer-loader", "thinking-loader", "number-ticker", "blur-text-reveal", "pill-nav", "reaction-bar", "segmented-control", "dock", "hold-button", "splat-button", "status-button", "morph-menu", "gooey-tabs", "theme-toggle", "code-input", "elastic-slider", "avatar-stack", "wave-player"]);
+const TALL = new Set(["liquid-image", "lens-image", "swipe-deck", "viewfinder", "unfold-window", "notification-stack", "progress-tracker", "spotlight-card", "paper-fold"]);
 
 function ControlInput({ c, value, onChange }: { c: Control; value: unknown; onChange: (v: unknown) => void }) {
   const base = "w-full rounded-md border border-[var(--twirl-border)] bg-transparent px-2 py-1.5 text-sm outline-none focus:border-[var(--twirl-accent)]";
@@ -45,51 +51,112 @@ function usage(e: Entry, props: Record<string, unknown>) {
   return `import { ${e.exportName} } from "@/components/twirl/${e.name}";\n\nexport default function Demo() {\n  return <${e.exportName}${p.length ? " " + p.join(" ") : ""} />;\n}`;
 }
 
-export function Preview({ entry, props, height = "min-h-[460px]" }: { entry: Entry; props: Record<string, unknown>; height?: string }) {
+const BOX = "rounded-[var(--twirl-radius)] border border-[var(--twirl-border)]";
+
+/** bare drops the box around it, for the full-screen and phone views. */
+export function Preview({ entry, props: all, height = "min-h-[460px]", bare }: { entry: Entry; props: Record<string, unknown>; height?: string; bare?: boolean }) {
   const C = getComponent(entry);
+  const props = passed(entry, all), box = bare ? "" : BOX;
   const scroller = useRef<HTMLDivElement>(null);
   if (!C) {
     return (
-      <div className={`grid place-items-center rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)] ${height}`}>
-        <div className="text-center">
-          <p className="label text-[var(--twirl-accent)]">Pro</p>
-          <p className="mt-2 font-medium">Pro component</p>
-          <p className="text-sm text-[var(--twirl-muted)]">Get a license to preview and install it.</p>
-        </div>
-      </div>
+      <figure className="overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-surface)]">
+        <img src={`/og/${entry.name}.jpg`} alt={`Still of the ${entry.title} component`} width={1200} height={630} className="h-auto w-full" />
+        <figcaption className="p-4 text-center text-sm text-[var(--twirl-muted)]">Still image. Pro components play live once installed.</figcaption>
+      </figure>
     );
   }
   if (entry.frame === "scroll") {
     return (
-      <div ref={scroller} className="relative h-[520px] overflow-y-auto rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)]">
+      <div ref={scroller} className={`relative overflow-y-auto bg-[var(--twirl-bg)] ${bare ? "h-screen" : "h-[520px]"} ${box}`}>
         <p className="label pt-8 text-center text-[var(--twirl-muted)]">Scroll inside</p>
-        <C {...props} container={scroller} />
+        <C {...props} container={scroller} className={entry.name === "clip-reveal-image" ? "mx-auto mt-10" : undefined} />
         <div className="h-40" />
       </div>
     );
   }
   if (entry.frame === "full") {
-    return <div className={`relative flex items-center overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] bg-[var(--twirl-bg)] ${height}`}><C {...props} /></div>;
+    return <div className={`relative flex items-center overflow-hidden bg-[var(--twirl-bg)] ${box} ${bare ? "fill h-screen overflow-y-auto" : height}`}><C {...props} /></div>;
   }
   return (
     <div
-      className={`grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-5 md:p-10 ${height}`}
+      className={`grid grid-cols-[minmax(0,1fr)] justify-items-center overflow-hidden p-5 md:p-10 ${entry.name === "morph-menu" ? "items-start" : "items-center"} ${box} ${height}`}
       style={{ background: "var(--twirl-surface)" }}
     >
-      <div className={`flex w-full justify-center ${entry.name === "spotlight-card" || entry.name === "beam-border" ? "mx-auto max-w-sm" : WIDE.has(entry.name) ? "mx-auto max-w-xl" : ""}`}><C {...props} /></div>
+      <div className={`flex w-full justify-center ${WIDE.has(entry.name) ? "mx-auto max-w-xl" : ""}`}><C {...props} /></div>
     </div>
   );
 }
 
+/** 1200x630 share image. Rendered in dev only, captured by scripts/og.mjs. */
+export function OgCard({ entry }: { entry: Entry }) {
+  return (
+    <div className="h-[630px] w-[1200px] overflow-hidden p-5">
+      <div style={{ zoom: SMALL.has(entry.name) ? 2 : TALL.has(entry.name) ? 0.8 : 1 }}><Suspense><Preview entry={entry} props={defaults(entry)} height={SMALL.has(entry.name) ? "h-[260px]" : TALL.has(entry.name) ? "h-[650px]" : "h-[520px]"} /></Suspense></div>
+      <div className="flex h-[90px] items-center justify-between px-2 text-[40px] font-extrabold tracking-[-0.03em]">
+        <span>{entry.title}</span><span className="text-[var(--twirl-muted)]">Twirl UI</span>
+      </div>
+    </div>
+  );
+}
+
+/** One component alone on the page. The settings come from the address, then live from the page that embeds it. */
+export function Frame({ entry }: { entry: Entry }) {
+  const [props, setProps] = useState(() => fromUrl(entry));
+  useEffect(() => {
+    const on = (e: MessageEvent) => { if (e.origin === location.origin && e.source === parent && e.data?.twirl) setProps(clean(entry, e.data.twirl)); };
+    addEventListener("message", on);
+    return () => removeEventListener("message", on);
+  }, [entry]);
+  return <PreviewBoundary><Suspense><Preview bare entry={entry} props={props} height="min-h-screen" /></Suspense></PreviewBoundary>;
+}
+
+const frameUrl = (e: Entry, props: Record<string, unknown>) => { const q = toQuery(e, props); return `/?frame=${e.name}${q && `&${q}`}`; };
+
+/** A real 390px page in an iframe, so breakpoints and touch layouts behave like on a phone. */
+function Phone({ entry, props }: { entry: Entry; props: Record<string, unknown> }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [src] = useState(() => frameUrl(entry, props));
+  const send = () => ref.current?.contentWindow?.postMessage({ twirl: props }, location.origin);
+  useEffect(send, [props]);
+  return (
+    <div className="grid place-items-center rounded-[var(--twirl-radius)] bg-[var(--twirl-surface)] p-5">
+      <iframe ref={ref} src={src} onLoad={send} title={`${entry.title} on a phone`} className="h-[700px] w-full max-w-[406px] rounded-[44px] border-8 border-[var(--twirl-ink)] bg-[var(--twirl-bg)]" />
+    </div>
+  );
+}
+
+const pill = "label rounded-full bg-[var(--twirl-surface)] px-4 py-2 transition hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]";
+const VIEWS = ["preview", "phone", "code"] as const;
+const RUNNERS = { npm: "npx", pnpm: "pnpm dlx", bun: "bunx" };
+
 export function ComponentPage({ entry }: { entry: Entry }) {
-  const [props, setProps] = useState<Record<string, unknown>>(() => defaults(entry));
-  const [view, setView] = useState<"preview" | "code">("preview");
-  const [inst, setInst] = useState<"cli" | "shadcn">("cli");
+  const [props, setProps] = useState(() => fromUrl(entry));
+  const [view, setView] = useState<(typeof VIEWS)[number]>("preview");
+  const [inst, setInst] = useState<keyof typeof RUNNERS | "shadcn">("npm");
   const [replay, setReplay] = useState(0);
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => { getSource(entry)?.then(setSrc); }, [entry]);
   const idx = registry.indexOf(entry);
-  const next = registry[(idx + 1) % registry.length];
+  const next = registry[(idx + 1) % registry.length], prev = registry[(idx - 1 + registry.length) % registry.length];
+  const query = toQuery(entry, props);
+  const playable = !!getComponent(entry);
+  const related = registry.filter((e) => e.category === entry.category && e !== entry);
+  const at = related.findIndex((e) => registry.indexOf(e) > idx);
+  const near = [...related.slice(Math.max(at, 0)), ...related].filter((e, i, all) => all.indexOf(e) === i).slice(0, 3);
+
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable) return;
+      if (e.key === "j") navigate(`/c/${next.name}`);
+      if (e.key === "k") navigate(`/c/${prev.name}`);
+      if (e.key === "r") setReplay((r) => r + 1);
+      if (e.key === "s" && entry.controls.length) setProps(shuffle(entry));
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  }, [entry, next, prev]);
 
   return (
     <article className="max-w-5xl">
@@ -98,14 +165,16 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         <GooeyText as="h1" trigger="mount" duration={0.9} text={entry.title} className="text-5xl md:text-[84px]" />
         <Badge tier={entry.tier} />
         {entry.isNew && <span className="label rounded-full bg-[var(--twirl-fg)] px-2.5 py-0.5 !text-xs text-[var(--twirl-bg)]">New</span>}
+        <Heart name={entry.name} title={entry.title} className="bg-[var(--twirl-surface)]" />
       </div>
       <p className="mt-4 max-w-2xl text-lg text-[var(--twirl-muted)]">{entry.description}</p>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <Tabs tabs={["preview", "code"]} value={view} onChange={setView} />
+        <Tabs tabs={VIEWS.filter((v) => v !== "phone" || playable)} value={view} onChange={setView} />
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => setReplay((r) => r + 1)} className="label rounded-full bg-[var(--twirl-surface)] px-4 py-2 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Replay</button>
-          <button onClick={() => setProps(defaults(entry))} className="label rounded-full bg-[var(--twirl-surface)] px-4 py-2 hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Reset</button>
+          {entry.controls.length > 0 && <button title="Random settings (S)" onClick={() => setProps(shuffle(entry))} className={pill}>Shuffle</button>}
+          <button title="Play again (R)" onClick={() => setReplay((r) => r + 1)} className={pill}>Replay</button>
+          <button onClick={() => setProps(defaults(entry))} className={pill}>Reset</button>
           <CopyButton text={aiPrompt(entry, props)} label="Copy prompt" className="!border-[var(--twirl-accent)] !bg-[var(--twirl-accent)] !text-[var(--twirl-ink)]" />
         </div>
       </div>
@@ -114,6 +183,8 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         <div key={replay} className="min-w-0">
           {view === "preview" ? (
             <PreviewBoundary><Suspense fallback={<div className="min-h-[460px] animate-pulse rounded-[var(--twirl-radius)] bg-[var(--twirl-surface)]" />}><Preview entry={entry} props={props} /></Suspense></PreviewBoundary>
+          ) : view === "phone" ? (
+            <Phone entry={entry} props={props} />
           ) : entry.tier === "free" ? (
             src ? <Code code={src} maxH="max-h-[460px]" /> : <div className="min-h-[460px] animate-pulse rounded-[var(--twirl-radius)] bg-[#1a1a1a]" />
           ) : (
@@ -121,7 +192,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
               <div>
                 <p className="text-lg font-medium">Pro source is delivered by the CLI</p>
                 <p className="mt-2 text-sm text-[var(--twirl-muted)]">Set <code className="font-mono text-[var(--twirl-fg)]">TWIRL_LICENSE</code> and run the install command below.</p>
-                <a href="#/" onClick={() => setTimeout(() => document.getElementById("pricing")?.scrollIntoView(), 50)} className="mt-5 inline-block rounded-full bg-[var(--twirl-fg)] px-5 py-2 text-sm font-medium text-[var(--twirl-bg)]">Get Pro</a>
+                <a href="/#pricing" className="mt-5 inline-block rounded-full bg-[var(--twirl-fg)] px-5 py-2 text-sm font-medium text-[var(--twirl-bg)]">Get Pro</a>
               </div>
             </div>
           )}
@@ -137,12 +208,17 @@ export function ComponentPage({ entry }: { entry: Entry }) {
               </label>
             ))}
           </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <CopyButton text={`${SITE.url}/c/${entry.name}${query && `?${query}`}`} label="Copy link" />
+            {playable && <a href={frameUrl(entry, props)} target="_blank" className="label rounded-full border border-[var(--twirl-border)] px-3 py-1.5 transition hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Full screen</a>}
+            {entry.tier === "free" && <a href={`https://v0.app/chat/api/open?url=${encodeURIComponent(`${SITE.url}/r/${entry.name}.json`)}`} target="_blank" rel="noreferrer" className="label rounded-full border border-[var(--twirl-border)] px-3 py-1.5 transition hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">Open in v0</a>}
+          </div>
         </div>
       </div>
 
       <h2 className="mt-12 text-3xl font-extrabold tracking-[-0.03em]">Installation</h2>
-      <div className="mt-3"><Tabs tabs={["cli", "shadcn"]} value={inst} onChange={setInst} /></div>
-      <div className="mt-3"><Code lang="bash" code={inst === "cli" ? (entry.tier === "pro" ? `export TWIRL_LICENSE=your-key\n${installCmd(entry)}` : installCmd(entry)) : shadcnCmd(entry)} /></div>
+      <div className="mt-3"><Tabs tabs={[...(Object.keys(RUNNERS) as (keyof typeof RUNNERS)[]), "shadcn"]} value={inst} onChange={setInst} /></div>
+      <div className="mt-3"><Code lang="bash" code={inst === "shadcn" ? shadcnCmd(entry) : `${entry.tier === "pro" ? "export TWIRL_LICENSE=your-key\n" : ""}${installCmd(entry).replace("npx", RUNNERS[inst])}`} /></div>
       {entry.tier === "pro" && inst === "shadcn" && <p className="mt-2 text-xs text-[var(--twirl-muted)]">The shadcn registry serves free components only. Use the Twirl CLI for Pro.</p>}
 
       <h2 className="mt-10 text-3xl font-extrabold tracking-[-0.03em]">Usage</h2>
@@ -166,10 +242,17 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         </table>
       </div>
 
-      <a href={`#/c/${next.name}`} className="mt-12 flex items-center justify-between rounded-[var(--twirl-radius)] border border-[var(--twirl-border)] p-5 transition hover:bg-[var(--twirl-fg)]/[0.03]">
-        <span className="text-sm text-[var(--twirl-muted)]">Next</span>
-        <span className="font-medium">{next.title} →</span>
-      </a>
+      <h2 className="mt-14 text-3xl font-extrabold tracking-[-0.03em]">More {entry.category.toLowerCase().replace("ai", "AI")}</h2>
+      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{near.map((e) => <Tile key={e.name} entry={e} />)}</div>
+
+      <nav aria-label="Previous and next component" className="mt-12 grid gap-3 sm:grid-cols-2">
+        {[[prev, "Previous", "K"], [next, "Next", "J"]].map(([e, label, key]) => (
+          <a key={label as string} href={`/c/${(e as Entry).name}`} className="flex items-center justify-between rounded-[var(--twirl-radius)] bg-[var(--twirl-surface)] p-5 transition hover:bg-[var(--twirl-fg)] hover:text-[var(--twirl-bg)]">
+            <span><span className="block text-sm opacity-60">{label as string}</span><span className="text-xl font-extrabold tracking-[-0.02em]">{(e as Entry).title}</span></span>
+            <kbd className="hidden rounded border border-current px-1.5 font-mono text-xs opacity-50 md:block">{key as string}</kbd>
+          </a>
+        ))}
+      </nav>
     </article>
   );
 }
